@@ -33,6 +33,25 @@
             <li>Дождитесь завершения установки (5-10 минут)</li>
             <li>Перезагрузите компьютер</li>
         </ol>
+        <div class="media-block video-block">
+            <h3>Видеоурок: Установка КОМПАС-3D</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/e929656d788606e104b1501898e017af/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 2. Пошаговая установка программы</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Совет</h4>
+            <p>После установки запустите КОМПАС-3D и пройдите начальную настройку интерфейса. 
+            Выберите профиль "Инженерное проектирование" для оптимального расположения панелей инструментов.</p>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="intro.php" class="btn">← Введение в КОМПАС-3D</a>
+        <a href="interface.php" class="btn">Интерфейс программы →</a>
+    </nav>
     </section>
 </div>
 
