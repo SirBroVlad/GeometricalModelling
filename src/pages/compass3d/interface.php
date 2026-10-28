@@ -68,8 +68,8 @@
     </section>
     <section class="content-section">
         
-        <h3>Мини-тест: Проверь себя</h3>
-        <p>Ответьте на вопросы, чтобы закрепить материал об интерфейсе:</p>
+        <h3>Мини-опрос: Проверь себя</h3>
+        <p>Ответьте на вопросы, чтобы закрепить материал об интерфейсе и перейти на следующий пункт:</p>
         
         <div class="quiz-block" id="quiz-interface">
             <div class="quiz-question">
@@ -97,6 +97,10 @@
             <div class="quiz-result" id="quiz-result"></div>
         </div>
     </section>
+    <nav class="section-nav">
+        <a href="installation.php" class="btn">← Установка КОМПАС-3D</a>
+        <a href="#" id="next-btn" class="btn disabled">Основы эскизов →</a>
+    </nav>
 </div>
 
 <?php include '../../includes/footer.php'; ?>
