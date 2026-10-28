@@ -232,6 +232,15 @@ body {
     border: 1px solid #f5c6cb;
 }
 
+.btn.disabled {
+    background: #95a5a6 !important;
+    color: #ecf0f1 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important; /* Полностью отключает клики */
+    opacity: 0.6 !important;
+    text-decoration: none !important;
+}
+
 /* Медиа-блоки (картинки и видео) */
 .media-block {
     margin: 2rem 0;
@@ -258,7 +267,7 @@ body {
 
 .video-container {
     position: relative;
-    padding-bottom: 56.25%; /* 16:9 */
+    padding-bottom: 56.25%;
     height: 0;
     overflow: hidden;
     border-radius: 5px;
@@ -286,7 +295,7 @@ body {
     margin-bottom: 0.5rem;
 }
 
-/* ===== ДОБАВЛЕНО: Стили для контента страниц и навигации ===== */
+/* ===== Стили для контента страниц и навигации ===== */
 .content-section {
     background: white;
     padding: 2rem;

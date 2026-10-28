@@ -42,3 +42,11 @@ function checkQuiz() {
         resultDiv.className = 'quiz-result show fail';
     }
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+    const nextBtn = document.getElementById('next-btn');
+    if (nextBtn) {
+        nextBtn.classList.add('disabled');
+        nextBtn.href = '#';
+    }
+});
