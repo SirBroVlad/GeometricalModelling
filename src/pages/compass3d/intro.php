@@ -14,6 +14,10 @@
             <li>Создание чертежей по ЕСКД</li>
             <li>Параметрическое проектирование</li>
         </ul>
+        <div class="media-block">
+            <img src="/assets/img/compass3d_interface.png" alt="Интерфейс КОМПАС-3D" class="content-img">
+            <p class="img-caption">Рис. 1. Общий вид интерфейса КОМПАС-3D</p>
+        </div>
     </section>
     <nav class="section-nav">
         <a href="/" class="btn">← На главную</a>
