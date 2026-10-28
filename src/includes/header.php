@@ -10,7 +10,7 @@
     <header class="site-header">
         <div class="container">
             <h1 class="logo">
-                <a href="/">📐 Геомоделирование</a>
+                <a href="/">Геометрическое моделирование</a>
             </h1>
             <nav class="main-nav">
                 <ul>
