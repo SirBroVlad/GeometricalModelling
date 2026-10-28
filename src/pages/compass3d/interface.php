@@ -66,6 +66,37 @@
             </tbody>
         </table>
     </section>
+    <section class="content-section">
+        
+        <h3>Мини-тест: Проверь себя</h3>
+        <p>Ответьте на вопросы, чтобы закрепить материал об интерфейсе:</p>
+        
+        <div class="quiz-block" id="quiz-interface">
+            <div class="quiz-question">
+                <p><strong>1. Где отображается история создания элементов детали?</strong></p>
+                <label><input type="radio" name="q1" value="a"> В главном меню</label>
+                <label><input type="radio" name="q1" value="b"> В дереве модели</label>
+                <label><input type="radio" name="q1" value="c"> В панели свойств</label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>2. Какая клавиша используется для вращения модели?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Средняя кнопка мыши (СКМ)</label>
+                <label><input type="radio" name="q2" value="b"> Пробел</label>
+                <label><input type="radio" name="q2" value="c"> F5</label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>3. Где вводятся точные размеры при создании операции?</strong></p>
+                <label><input type="radio" name="q3" value="a"> В главном меню</label>
+                <label><input type="radio" name="q3" value="b"> В дереве модели</label>
+                <label><input type="radio" name="q3" value="c"> На панели свойств</label>
+            </div>
+            
+            <button class="btn quiz-check" onclick="checkQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result"></div>
+        </div>
+    </section>
 </div>
 
 <?php include '../../includes/footer.php'; ?>
