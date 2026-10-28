@@ -1,42 +1,35 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Геометрическое моделирование</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            background: #f5f5f5;
-        }
-        h1 { color: #2c3e50; }
-        .status {
-            background: #27ae60;
-            color: white;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 20px 0;
-        }
-    </style>
-</head>
-<body>
-    <h1>🎉 Пособие по геометрическому моделированию</h1>
-    
-    <div class="status">
-        ✅ Сайт работает!<br>
-        PHP версия: <?php echo phpversion(); ?><br>
-        Сервер: <?php echo $_SERVER['SERVER_SOFTWARE'] ?? 'CLI'; ?>
-    </div>
+<?php $pageTitle = 'Главная — Геометрическое моделирование'; ?>
+<?php include 'includes/header.php'; ?>
 
-    <h2>Разделы:</h2>
-    <ul>
-        <li>Раздел 1: КОМПАС-3D (в разработке)</li>
-        <li>Раздел 2: Blender (в разработке)</li>
-    </ul>
+<div class="container">
+    <section class="hero">
+        <h2>Добро пожаловать в пособие по геометрическому моделированию</h2>
+        <p>Интерактивное руководство по работе с КОМПАС-3D и Blender</p>
+    </section>
 
-    <p><em>Дата: <?php echo date('d.m.Y H:i'); ?></em></p>
-</body>
-</html>
+    <section class="sections-grid">
+        <div class="section-card">
+            <h3> Раздел 1: КОМПАС-3D</h3>
+            <p>САПР для инженерного проектирования и 3D-моделирования</p>
+            <ul>
+                <li>Интерфейс и основные инструменты</li>
+                <li>Создание эскизов и 3D-моделей</li>
+                <li>Сборки и чертежи</li>
+            </ul>
+            <a href="/pages/compass3d/intro.php" class="btn">Перейти к разделу →</a>
+        </div>
+
+        <div class="section-card">
+            <h3>Раздел 2: Blender</h3>
+            <p>Профессиональный инструмент для 3D-моделирования и анимации</p>
+            <ul>
+                <li>Интерфейс и навигация</li>
+                <li>Моделирование и текстурирование</li>
+                <li>Освещение и рендеринг</li>
+            </ul>
+            <a href="/pages/blender/intro.php" class="btn">Перейти к разделу →</a>
+        </div>
+    </section>
+</div>
+
+<?php include 'includes/footer.php'; ?>
