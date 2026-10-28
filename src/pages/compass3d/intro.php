@@ -31,7 +31,7 @@
 
     <nav class="section-nav">
         <a href="/" class="btn">← На главную</a>
-        <a href="sketch.php" class="btn">Создание эскизов →</a>
+        <a href="installation.php" class="btn">Установка и запуск →</a>
     </nav>
 </div>
 
