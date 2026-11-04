@@ -59,7 +59,37 @@
             <p>При проектировании сложных деталей начинайте с базового тела (например, параллелепипеда), а затем добавляйте или вычитайте элементы с помощью последующих операций выдавливания. Это делает модель параметрической и легко редактируемой.</p>
         </div>
     </section>
-    
+    <section class="content-section">
+        <h3>Мини-тест: Операция выдавливания</h3>
+        <p>Ответьте на вопросы, чтобы закрепить материал и разблокировать переход к следующей теме:</p>
+        
+        <div class="quiz-block" id="quiz-extrude">
+            <div class="quiz-question">
+                <p><strong>1. Какой эскиз необходим для выполнения операции выдавливания?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Любой, даже незамкнутый</label>
+                <label><input type="radio" name="q1" value="b"> Замкнутый контур без разрывов</label>
+                <label><input type="radio" name="q1" value="c"> Только окружность</label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>2. Что создаёт параметр «Тонкая стенка»?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Массивное тело</label>
+                <label><input type="radio" name="q2" value="b"> Полое тело с заданной толщиной</label>
+                <label><input type="radio" name="q2" value="c"> Плоский чертёж</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Что такое симметричное выдавливание?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Выдавливание только вверх</label>
+                <label><input type="radio" name="q3" value="b"> Выдавливание на равные расстояния в обе стороны от плоскости эскиза</label>
+                <label><input type="radio" name="q3" value="c"> Выдавливание с углом наклона</label>
+            </div>
+
+            <button class="btn quiz-check" onclick="checkExtrudeQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-extrude"></div>
+        </div>
+    </section>
+
     <nav class="section-nav">
         <a href="constraints.php" class="btn">← Геометрические зависимости</a>
         <a href="#" id="next-btn-extrude" class="btn disabled">Операция вращения →</a>
