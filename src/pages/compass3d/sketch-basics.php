@@ -43,6 +43,27 @@
         </div>
 
     </section>
+    <section class="content-section">
+        <h3> Мини-тест: Проверь свои знания об эскизах</h3>
+            <div class="quiz-block" id="quiz-sketch">
+                <div class="quiz-question">
+                    <p><strong>1. Что необходимо создать перед операцией выдавливания?</strong></p>
+                    <label><input type="radio" name="q1" value="a"> Сборку</label>
+                    <label><input type="radio" name="q1" value="b"> Эскиз</label>
+                    <label><input type="radio" name="q1" value="c"> Чертеж</label>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>2. Сколько базовых плоскостей по умолчанию есть в новой детали?</strong></p>
+                    <label><input type="radio" name="q2" value="a"> Одна</label>
+                    <label><input type="radio" name="q2" value="b"> Две</label>
+                    <label><input type="radio" name="q2" value="c"> Три</label>
+                </div>
+
+                <button class="btn quiz-check" onclick="checkSketchQuiz()">Проверить ответы</button>
+                <div class="quiz-result" id="quiz-result-sketch"></div>
+            </div>
+    </section>
 
     <nav class="section-nav">
         <a href="interface.php" class="btn">← Интерфейс программы</a>
