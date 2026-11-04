@@ -68,7 +68,34 @@
             </tbody>
         </table>
     </section>
+    <section class="content-section">
+        <h3>Мини-тест-1: Проверь знания о зависимостях</h3>
+        <div class="quiz-block" id="quiz-constraints">
+            <div class="quiz-question">
+                <p><strong>1. Какая зависимость делает две линии параллельными?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Перпендикулярность</label>
+                <label><input type="radio" name="q1" value="b"> Параллельность</label>
+                <label><input type="radio" name="q1" value="c"> Касание</label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>2. Что означает черный цвет линий эскиза?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Эскиз не определен</label>
+                <label><input type="radio" name="q2" value="b"> Эскиз определен (готов к операции)</label>
+                <label><input type="radio" name="q2" value="c"> Ошибка в эскизе</label>
+            </div>
 
+            <div class="quiz-question">
+                <p><strong>3. Какая зависимость нужна, чтобы две окружности имели общий центр?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Концентричность</label>
+                <label><input type="radio" name="q3" value="b"> Равенство</label>
+                <label><input type="radio" name="q3" value="c"> Симметрия</label>
+            </div>
+
+            <button class="btn quiz-check" onclick="checkConstraintsQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-constraints"></div>
+        </div>
+    </section>
     <nav class="section-nav">
         <a href="dimensions.php" class="btn">← Размеры и допуски</a>
         <a href="#" id="next-btn-constraints" class="btn disabled">Операция выдавливания →</a>
