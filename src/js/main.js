@@ -150,3 +150,51 @@ function checkPrimitivesQuiz() {
         resultDiv.className = 'quiz-result show fail';
     }
 }
+
+// Проверка теста на странице dimensions.php
+function checkDimensionsQuiz() {
+    const answers = {
+        q1: 'b', // ⌀ (диаметр)
+        q2: 'b', // Модель автоматически обновляется
+        q3: 'b'  // Диаметр может быть от 49.9 до 50.1 мм
+    };
+    
+    let score = 0;
+    let total = Object.keys(answers).length;
+    let allAnswered = true;
+    
+    for (let question in answers) {
+        const selected = document.querySelector(`input[name="${question}"]:checked`);
+        if (!selected) {
+            allAnswered = false;
+            break;
+        }
+        if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+    
+    const resultDiv = document.getElementById('quiz-result-dimensions');
+    const nextBtn = document.getElementById('next-btn-dimensions');
+    
+    if (!allAnswered) {
+        resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
+        resultDiv.className = 'quiz-result show fail';
+        return;
+    }
+    
+    const percent = Math.round((score / total) * 100);
+    
+    if (score === total) {
+        resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        resultDiv.className = 'quiz-result show success';
+        
+        if (nextBtn) {
+            nextBtn.classList.remove('disabled');
+            nextBtn.href = 'constraints.php';
+        }
+    } else {
+        resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Нужно 100% для перехода. Попробуйте ещё раз.`;
+        resultDiv.className = 'quiz-result show fail';
+    }
+}
