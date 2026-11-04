@@ -96,6 +96,36 @@
             <div class="quiz-result" id="quiz-result-constraints"></div>
         </div>
     </section>
+    <section class="content-section">
+        <h3>Мини-тест: Геометрические зависимости</h3>
+        <p>Ответьте на вопросы, чтобы закрепить материал и разблокировать переход к следующей теме:</p>
+        
+        <div class="quiz-block" id="quiz-constraints">
+            <div class="quiz-question">
+                <p><strong>1. Какого цвета отображается полностью определенный эскиз в КОМПАС-3D?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Синий</label>
+                <label><input type="radio" name="q1" value="b"> Черный</label>
+                <label><input type="radio" name="q1" value="c"> Красный</label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>2. Какая связь заставляет два отрезка лежать на одной прямой?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Коллинеарность</label>
+                <label><input type="radio" name="q2" value="b"> Касательность</label>
+                <label><input type="radio" name="q2" value="c"> Симметрия</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Что произойдет, если наложить связь «Параллельность» на два пересекающихся отрезка?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Они станут параллельными</label>
+                <label><input type="radio" name="q3" value="b"> Система выдаст ошибку</label>
+                <label><input type="radio" name="q3" value="c"> Один из отрезков удалится</label>
+            </div>
+
+            <button class="btn quiz-check" onclick="checkConstraintsQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-constraints"></div>
+        </div>
+    </section>
     <nav class="section-nav">
         <a href="dimensions.php" class="btn">← Размеры и допуски</a>
         <a href="#" id="next-btn-constraints" class="btn disabled">Операция выдавливания →</a>
