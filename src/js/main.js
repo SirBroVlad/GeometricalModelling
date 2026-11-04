@@ -102,3 +102,51 @@ function checkSketchQuiz() {
         resultDiv.className = 'quiz-result show fail';
     }
 }
+
+// Проверка теста на странице primitives.php
+function checkPrimitivesQuiz() {
+    const answers = {
+        q1: 'b', // Прямоугольник
+        q2: 'b', // Центр и радиус
+        q3: 'c'  // Многоугольник
+    };
+    
+    let score = 0;
+    let total = Object.keys(answers).length;
+    let allAnswered = true;
+    
+    for (let question in answers) {
+        const selected = document.querySelector(`input[name="${question}"]:checked`);
+        if (!selected) {
+            allAnswered = false;
+            break;
+        }
+        if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+    
+    const resultDiv = document.getElementById('quiz-result-primitives');
+    const nextBtn = document.getElementById('next-btn-primitives');
+    
+    if (!allAnswered) {
+        resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
+        resultDiv.className = 'quiz-result show fail';
+        return;
+    }
+    
+    const percent = Math.round((score / total) * 100);
+    
+    if (score === total) {
+        resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        resultDiv.className = 'quiz-result show success';
+        
+        if (nextBtn) {
+            nextBtn.classList.remove('disabled');
+            nextBtn.href = 'dimensions.php';
+        }
+    } else {
+        resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Нужно 100% для перехода. Попробуйте ещё раз.`;
+        resultDiv.className = 'quiz-result show fail';
+    }
+}
