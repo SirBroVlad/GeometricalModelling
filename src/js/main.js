@@ -198,3 +198,93 @@ function checkDimensionsQuiz() {
         resultDiv.className = 'quiz-result show fail';
     }
 }
+
+// Проверка первого теста (проверочный, без разблокировки)
+function checkConstraintsQuiz1() {
+    const answers = {
+        q1: 'b', // Параллельность
+        q2: 'b', // Эскиз определен
+        q3: 'a'  // Концентричность
+    };
+    
+    let score = 0;
+    let total = Object.keys(answers).length;
+    let allAnswered = true;
+    
+    for (let question in answers) {
+        const selected = document.querySelector(`#quiz-constraints-1 input[name="${question}"]:checked`);
+        if (!selected) {
+            allAnswered = false;
+            break;
+        }
+        if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+    
+    const resultDiv = document.getElementById('quiz-result-constraints-1');
+    
+    if (!allAnswered) {
+        resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
+        resultDiv.className = 'quiz-result show fail';
+        return;
+    }
+    
+    const percent = Math.round((score / total) * 100);
+    
+    if (score === total) {
+        resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%).`;
+        resultDiv.className = 'quiz-result show success';
+    } else {
+        resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Попробуйте ещё раз.`;
+        resultDiv.className = 'quiz-result show fail';
+    }
+}
+
+// Проверка второго теста (основной, с разблокировкой перехода)
+function checkConstraintsQuiz() {
+    const answers = {
+        q1: 'b', // Черный
+        q2: 'a', // Коллинеарность
+        q3: 'b'  // Ошибка
+    };
+    
+    let score = 0;
+    let total = Object.keys(answers).length;
+    let allAnswered = true;
+    
+    for (let question in answers) {
+        const selected = document.querySelector(`#quiz-constraints input[name="${question}"]:checked`);
+        if (!selected) {
+            allAnswered = false;
+            break;
+        }
+        if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+    
+    const resultDiv = document.getElementById('quiz-result-constraints');
+    const nextBtn = document.getElementById('next-btn-constraints');
+    
+    if (!allAnswered) {
+        resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
+        resultDiv.className = 'quiz-result show fail';
+        return;
+    }
+    
+    const percent = Math.round((score / total) * 100);
+    
+    if (score === total) {
+        resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        resultDiv.className = 'quiz-result show success';
+        
+        if (nextBtn) {
+            nextBtn.classList.remove('disabled');
+            nextBtn.href = 'extrude.php';
+        }
+    } else {
+        resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Нужно 100% для перехода. Попробуйте ещё раз.`;
+        resultDiv.className = 'quiz-result show fail';
+    }
+}
