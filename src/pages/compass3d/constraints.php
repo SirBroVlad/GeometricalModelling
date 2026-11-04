@@ -70,7 +70,7 @@
     </section>
     <section class="content-section">
         <h3>Мини-тест-1: Проверь знания о зависимостях</h3>
-        <div class="quiz-block" id="quiz-constraints">
+        <div class="quiz-block" id="quiz-constraints-1">
             <div class="quiz-question">
                 <p><strong>1. Какая зависимость делает две линии параллельными?</strong></p>
                 <label><input type="radio" name="q1" value="a"> Перпендикулярность</label>
@@ -92,8 +92,8 @@
                 <label><input type="radio" name="q3" value="c"> Симметрия</label>
             </div>
 
-            <button class="btn quiz-check" onclick="checkConstraintsQuiz()">Проверить ответы</button>
-            <div class="quiz-result" id="quiz-result-constraints"></div>
+            <button class="btn quiz-check" onclick="checkConstraintsQuiz1()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-constraints-1"></div>
         </div>
     </section>
     <section class="content-section">
