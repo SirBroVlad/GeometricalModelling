@@ -65,7 +65,36 @@
             <p>При создании валов или втулок всегда начинайте с осевой линии. Это не только требование для операции вращения, но и отличный способ обеспечить симметрию будущего чертежа.</p>
         </div>
     </section>
+    <section class="content-section">
+        <h3>Мини-тест: Операция вращения</h3>
+        <p>Ответьте на вопросы, чтобы закрепить материал и разблокировать переход к следующей теме:</p>
+        
+        <div class="quiz-block" id="quiz-revolve">
+            <div class="quiz-question">
+                <p><strong>1. Какой элемент обязательно должен присутствовать в эскизе для операции вращения?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Окружность</label>
+                <label><input type="radio" name="q1" value="b"> Осевая линия</label>
+                <label><input type="radio" name="q1" value="c"> Размерная линия</label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>2. Где должен располагаться профиль детали относительно оси вращения?</strong></p>
+                <label><input type="radio" name="q2" value="a"> По обе стороны от оси</label>
+                <label><input type="radio" name="q2" value="b"> Строго по одну сторону от оси</label>
+                <label><input type="radio" name="q2" value="c"> Пересекать ось под углом 45 градусов</label>
+            </div>
 
+            <div class="quiz-question">
+                <p><strong>3. Какой угол по умолчанию используется для создания полного тела вращения?</strong></p>
+                <label><input type="radio" name="q3" value="a"> 180 градусов</label>
+                <label><input type="radio" name="q3" value="b"> 270 градусов</label>
+                <label><input type="radio" name="q3" value="c"> 360 градусов</label>
+            </div>
+
+            <button class="btn quiz-check" onclick="checkRevolveQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-revolve"></div>
+        </div>
+    </section>
     <nav class="section-nav">
         <a href="extrude.php" class="btn">← Операция выдавливания</a>
         <a href="#" id="next-btn-revolve" class="btn disabled">Вырезание и отверстия →</a>
