@@ -20,6 +20,28 @@
             <li><strong>XZ (Фронтальная)</strong> — вид спереди (используется чаще всего).</li>
             <li><strong>YZ (Профильная)</strong> — вид слева.</li>
         </ul>
+
+        <h3>Пошаговое создание первого эскиза</h3>
+        <div class="media-block">
+            <img src="/assets/img/compass3d_new_sketch.png" alt="Создание нового эскиза" class="content-img">
+            <p class="img-caption">Рис. 7. Кнопка создания нового эскиза на панели инструментов</p>
+        </div>
+        <ol>
+            <li>Нажмите кнопку <strong>«Создать эскиз»</strong> на панели инструментов или в дереве модели.</li>
+            <li>Укажите одну из базовых плоскостей (например, XY).</li>
+            <li>Интерфейс переключится в режим редактирования эскиза: дерево модели скроется, а панель свойств покажет инструменты рисования.</li>
+            <li>Используйте инструменты <strong>«Отрезок»</strong>, <strong>«Окружность»</strong> или <strong>«Прямоугольник»</strong> для создания геометрии.</li>
+            <li>Нажмите кнопку <strong>«Выйти из режима редактирования эскиза»</strong> (зеленая галочка), чтобы завершить работу.</li>
+        </ol>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Создание и редактирование эскиза</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/b76168ac4bedaf96ab909ae2042746fe/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 3. Практический пример создания эскиза с нуля</p>
+        </div>
+
     </section>
 
     <nav class="section-nav">
