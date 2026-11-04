@@ -51,7 +51,7 @@
         <p>В реальном производстве невозможно изготовить деталь с абсолютной точностью. Поэтому на чертежах указывают <strong>допуски</strong> — допустимые отклонения от номинального размера. Например, размер ⌀50±0.1 мм означает, что диаметр может быть от 49.9 до 50.1 мм.</p>
         
         <div class="info-block">
-            <h4>🔧 Типы допусков в КОМПАС-3D</h4>
+            <h4>Типы допусков в КОМПАС-3D</h4>
             <ul>
                 <li><strong>Симметричный допуск</strong> — ±0.1 мм (отклонение в обе стороны одинаково).</li>
                 <li><strong>Несимметричный допуск</strong> — +0.2/-0.1 мм (разные отклонения).</li>
@@ -59,7 +59,35 @@
             </ul>
         </div>
     </section>
+    <section class="content-section">
+        <h3>Мини-тест: Проверь знания о размерах</h3>
+        <div class="quiz-block" id="quiz-dimensions">
+            <div class="quiz-question">
+                <p><strong>1. Какой символ используется для обозначения диаметра?</strong></p>
+                <label><input type="radio" name="q1" value="a"> R</label>
+                <label><input type="radio" name="q1" value="b"> ⌀</label>
+                <label><input type="radio" name="q1" value="c"> Ø</label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>2. Что происходит с моделью при изменении размера в параметрической системе?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Ничего, нужно перестраивать вручную</label>
+                <label><input type="radio" name="q2" value="b"> Модель автоматически обновляется</label>
+                <label><input type="radio" name="q2" value="c"> Программа выдает ошибку</label>
+            </div>
 
+            <div class="quiz-question">
+                <p><strong>3. Что означает запись размера ⌀50±0.1 мм?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Диаметр должен быть ровно 50 мм</label>
+                <label><input type="radio" name="q3" value="b"> Диаметр может быть от 49.9 до 50.1 мм</label>
+                <label><input type="radio" name="q3" value="c"> Диаметр должен быть больше 50 мм</label>
+            </div>
+
+            <button class="btn quiz-check" onclick="checkDimensionsQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-dimensions"></div>
+        </div>
+    </section>
+    
     <nav class="section-nav">
         <a href="primitives.php" class="btn">← Геометрические примитивы</a>
         <a href="#" id="next-btn-dimensions" class="btn disabled">Геометрические зависимости →</a>
