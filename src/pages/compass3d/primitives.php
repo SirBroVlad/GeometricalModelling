@@ -54,6 +54,34 @@
         <h3>2. Окружность</h3>
         <p>Строится по центру и радиусу (или диаметру). Окружности часто используются для создания отверстий, валов и других цилиндрических элементов.</p>
     </section>
+    <section class="content-section">
+        <h3>Мини-тест: Проверь знания о примитивах</h3>
+            <div class="quiz-block" id="quiz-primitives">
+                <div class="quiz-question">
+                    <p><strong>1. Какой примитив строится по двум противоположным углам?</strong></p>
+                    <label><input type="radio" name="q1" value="a"> Окружность</label>
+                    <label><input type="radio" name="q1" value="b"> Прямоугольник</label>
+                    <label><input type="radio" name="q1" value="c"> Эллипс</label>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>2. Что нужно указать для построения окружности?</strong></p>
+                    <label><input type="radio" name="q2" value="a"> Две точки</label>
+                    <label><input type="radio" name="q2" value="b"> Центр и радиус</label>
+                    <label><input type="radio" name="q2" value="c"> Три точки</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>3. Какой примитив используется для создания правильных многоугольников (шестиугольник, пятиугольник)?</strong></p>
+                    <label><input type="radio" name="q3" value="a"> Отрезок</label>
+                    <label><input type="radio" name="q3" value="b"> Прямоугольник</label>
+                    <label><input type="radio" name="q3" value="c"> Многоугольник</label>
+                </div>
+
+                <button class="btn quiz-check" onclick="checkPrimitivesQuiz()">Проверить ответы</button>
+                <div class="quiz-result" id="quiz-result-primitives"></div>
+            </div>
+    </section>
 
     <nav class="section-nav">
         <a href="sketch-basics.php" class="btn">← Основы эскизов</a>
