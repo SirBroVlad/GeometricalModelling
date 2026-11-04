@@ -1,4 +1,13 @@
-// Мини-тест для страницы интерфейса КОМПАС-3D
+// Блокировка кнопки при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    const nextBtn = document.getElementById('next-btn');
+    if (nextBtn) {
+        nextBtn.classList.add('disabled');
+        nextBtn.href = '#';
+    }
+});
+
+// Проверка теста на странице interface.php
 function checkQuiz() {
     const answers = {
         q1: 'b',
@@ -22,9 +31,10 @@ function checkQuiz() {
     }
     
     const resultDiv = document.getElementById('quiz-result');
+    const nextBtn = document.getElementById('next-btn');
     
     if (!allAnswered) {
-        resultDiv.textContent = '️ Пожалуйста, ответьте на все вопросы!';
+        resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
@@ -32,30 +42,25 @@ function checkQuiz() {
     const percent = Math.round((score / total) * 100);
     
     if (score === total) {
-        resultDiv.textContent = ` Отлично! Все ответы верны! ${score} из ${total} (${percent}%)`;
+        resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         resultDiv.className = 'quiz-result show success';
-    } else if (score >= total / 2) {
-        resultDiv.textContent = `Неплохо! Правильных ответов: ${score} из ${total} (${percent}%). Перечитайте материал.`;
-        resultDiv.className = 'quiz-result show success';
+        
+        // Разблокируем кнопку
+        if (nextBtn) {
+            nextBtn.classList.remove('disabled');
+            nextBtn.href = 'sketch-basics.php';
+        }
     } else {
-        resultDiv.textContent = `Пока слабовато. Правильных ответов: ${score} из ${total} (${percent}%). Рекомендуем повторить раздел.`;
+        resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Нужно 100% для перехода. Попробуйте ещё раз.`;
         resultDiv.className = 'quiz-result show fail';
     }
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    const nextBtn = document.getElementById('next-btn');
-    if (nextBtn) {
-        nextBtn.classList.add('disabled');
-        nextBtn.href = '#';
-    }
-});
-
-// Мини-тест для страницы эскизов
+// Проверка теста на странице sketch-basics.php
 function checkSketchQuiz() {
     const answers = {
-        q1: 'b', // Эскиз
-        q2: 'c'  // Три
+        q1: 'b',
+        q2: 'c'
     };
     
     let score = 0;
@@ -77,7 +82,7 @@ function checkSketchQuiz() {
     const nextBtn = document.getElementById('next-btn-sketch');
     
     if (!allAnswered) {
-        resultDiv.textContent = ' Пожалуйста, ответьте на все вопросы!';
+        resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
@@ -85,7 +90,7 @@ function checkSketchQuiz() {
     const percent = Math.round((score / total) * 100);
     
     if (score === total) {
-        resultDiv.textContent = ` Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -93,7 +98,7 @@ function checkSketchQuiz() {
             nextBtn.href = 'primitives.php';
         }
     } else {
-        resultDiv.textContent = ` Пока слабовато. Правильных ответов: ${score} из ${total} (${percent}%). Попробуйте ещё раз.`;
+        resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Нужно 100% для перехода. Попробуйте ещё раз.`;
         resultDiv.className = 'quiz-result show fail';
     }
 }
