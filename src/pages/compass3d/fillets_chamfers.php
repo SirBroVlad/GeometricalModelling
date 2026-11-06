@@ -63,6 +63,14 @@
                     <p><strong>Применение:</strong> литейные уклоны, специфические посадочные места.</p>
                 </div>
             </div>
+
+            <div class="media-block video-block">
+                <h3>Видеоурок: Фаска на практике</h3>
+                <div class="video-container">
+                    <iframe src="https://rutube.ru/play/embed/ae7ac6398ee6afa7d70a8b1280b1c3df/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+                </div>
+                <p class="img-caption">Видео 11. Применение фаски к 3D-модели</p>
+            </div>
         </div>
             
         <h3>Пошаговое применение скругления или фаски</h3>
