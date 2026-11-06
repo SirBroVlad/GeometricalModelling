@@ -57,7 +57,7 @@
         </div>
     </section>
 
-        <section class="content-section">
+    <section class="content-section">
         <h3>Мини-тест: Вырезание и создание отверстий</h3>
         <p>Ответьте на вопросы, чтобы закрепить материал и разблокировать переход к следующей теме:</p>
         
@@ -87,7 +87,7 @@
             <div class="quiz-result" id="quiz-result-cuts"></div>
         </div>
     </section>
-    
+
     <nav class="section-nav">
         <a href="revolve.php" class="btn">Операция вращения</a>
         <a href="#" id="next-btn-cuts" class="btn disabled">Скругления и фаски</a>
