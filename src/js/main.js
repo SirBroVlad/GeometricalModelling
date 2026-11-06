@@ -432,3 +432,16 @@ function checkCutsQuiz() {
         resultDiv.className = 'quiz-result show fail';
     }
 }
+
+// Логика аккордеона
+document.querySelectorAll('.accordion-header').forEach(button => {
+    button.addEventListener('click', () => {
+        const content = button.nextElementSibling;
+        button.classList.toggle('active');
+        if (button.classList.contains('active')) {
+            content.style.maxHeight = content.scrollHeight + "px";
+        } else {
+            content.style.maxHeight = 0;
+        }
+    });
+});
