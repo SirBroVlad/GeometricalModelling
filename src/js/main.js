@@ -557,3 +557,51 @@ document.querySelectorAll('.assembly-part').forEach(part => {
         }
     });
 });
+
+// Проверка теста на странице assemblies.php
+function checkAssembliesQuiz() {
+    const answers = {
+        q1: 'b', // Деталь или подсборка
+        q2: 'b', // 6 степеней свободы
+        q3: 'c'  // Соосность
+    };
+    
+    let score = 0;
+    let total = Object.keys(answers).length;
+    let allAnswered = true;
+    
+    for (let question in answers) {
+        const selected = document.querySelector(`#quiz-assemblies input[name="${question}"]:checked`);
+        if (!selected) {
+            allAnswered = false;
+            break;
+        }
+        if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+    
+    const resultDiv = document.getElementById('quiz-result-assemblies');
+    const nextBtn = document.getElementById('next-btn-assemblies');
+    
+    if (!allAnswered) {
+        resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
+        resultDiv.className = 'quiz-result show fail';
+        return;
+    }
+    
+    const percent = Math.round((score / total) * 100);
+    
+    if (score === total) {
+        resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        resultDiv.className = 'quiz-result show success';
+        
+        if (nextBtn) {
+            nextBtn.classList.remove('disabled');
+            nextBtn.href = 'export_import.php';
+        }
+    } else {
+        resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Нужно 100% для перехода. Попробуйте ещё раз.`;
+        resultDiv.className = 'quiz-result show fail';
+    }
+}
