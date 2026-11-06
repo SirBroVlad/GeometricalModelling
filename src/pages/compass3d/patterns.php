@@ -81,7 +81,37 @@
             <h4>Практический совет</h4>
             <p>При создании массивов с большим количеством копий (более 50-100) система может начать работать медленнее при перестроении. В таких случаях рекомендуется создавать массивы на самых последних этапах проектирования детали, после того как все основные размеры уже утверждены.</p>
         </div>
+    </section>
 
+    <section class="content-section">
+        <h3>Мини-тест: Массивы элементов</h3>
+        <p>Ответьте на вопросы, чтобы закрепить материал и разблокировать переход к следующей теме:</p>
+        
+        <div class="quiz-block" id="quiz-patterns">
+            <div class="quiz-question">
+                <p><strong>1. Какой тип массива лучше всего подходит для создания отверстий под болты на круглом фланце?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Прямоугольная сетка</label>
+                <label><input type="radio" name="q1" value="b"> Концентрическая окружность</label>
+                <label><input type="radio" name="q1" value="c"> Зеркальный массив</label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>2. Что произойдет с копиями в массиве, если изменить размер исходного элемента?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Ничего, копии останутся прежними</label>
+                <label><input type="radio" name="q2" value="b"> Все копии автоматически обновятся</label>
+                <label><input type="radio" name="q2" value="c"> Программа выдаст ошибку параметризации</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Какой параметр необходим для создания полного кругового массива?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Угол 360 градусов</label>
+                <label><input type="radio" name="q3" value="b"> Угол 180 градусов</label>
+                <label><input type="radio" name="q3" value="c"> Шаг 90 градусов</label>
+            </div>
+
+            <button class="btn quiz-check" onclick="checkPatternsQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-patterns"></div>
+        </div>
     </section>
 
     <nav class="section-nav">
