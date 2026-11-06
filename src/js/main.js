@@ -605,3 +605,105 @@ function checkAssembliesQuiz() {
         resultDiv.className = 'quiz-result show fail';
     }
 }
+
+// Проверка итогового теста
+
+function checkFinalTest() {
+    const answers = {
+        q1: 'b', q2: 'b', q3: 'c', q4: 'a', q5: 'b',
+        q6: 'b', q7: 'b', q8: 'b', q9: 'a', q10: 'a',
+        q11: 'b', q12: 'b', q13: 'a', q14: 'b', q15: 'a',
+        q16: 'b', q17: 'b', q18: 'b', q19: 'b', q20: 'b'
+    };
+    
+    let score = 0;
+    let total = Object.keys(answers).length;
+    let allAnswered = true;
+    let errors = [];
+    
+    for (let question in answers) {
+        const selected = document.querySelector(`input[name="${question}"]:checked`);
+        if (!selected) {
+            allAnswered = false;
+            break;
+        }
+        if (selected.value === answers[question]) {
+            score++;
+            selected.closest('.final-quiz-question').classList.add('correct');
+        } else {
+            selected.closest('.final-quiz-question').classList.add('incorrect');
+            errors.push({
+                question: question,
+                yourAnswer: selected.value,
+                correctAnswer: answers[question]
+            });
+        }
+    }
+    
+    const resultDiv = document.getElementById('final-test-result');
+    
+    if (!allAnswered) {
+        resultDiv.innerHTML = '<h3>Внимание!</h3><p class="message">Пожалуйста, ответьте на все 20 вопросов перед завершением теста.</p>';
+        resultDiv.className = 'fail';
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+    }
+    
+    const percent = Math.round((score / total) * 100);
+    const passed = percent >= 80;
+    
+    let resultHTML = '';
+    
+    if (passed) {
+        resultHTML = '<h3>Поздравляем! Тест успешно пройден!</h3>' +
+            '<div class="score">' + score + ' из ' + total + ' (' + percent + '%)</div>' +
+            '<p class="message">Вы отлично усвоили материал модуля "КОМПАС-3D" и готовы переходить к следующему разделу.</p>';
+        resultDiv.className = 'success';
+        
+        localStorage.setItem('compass3d_module_completed', 'true');
+        localStorage.setItem('compass3d_test_score', percent);
+        
+        // Разблокируем кнопку "На главную"
+        const homeBtn = document.getElementById('home-btn-test');
+        if (homeBtn) {
+            homeBtn.classList.remove('disabled');
+            homeBtn.href = '../../index.php';
+        }
+    } else {
+        resultHTML = '<h3>Тест не пройден</h3>' +
+            '<div class="score">' + score + ' из ' + total + ' (' + percent + '%)</div>' +
+            '<p class="message">Для успешного завершения модуля необходимо набрать минимум 80% (16 из 20 правильных ответов). Рекомендуем повторить материал и пройти тест снова.</p>';
+        resultDiv.className = 'fail';
+    }
+    
+    if (errors.length > 0) {
+        resultHTML += '<div class="error-review"><h4>Разбор ошибок (' + errors.length + ' неправильных ответов):</h4>';
+        errors.forEach(function(error) {
+            const questionDiv = document.querySelector('input[name="' + error.question + '"]').closest('.final-quiz-question');
+            const questionText = questionDiv.querySelector('p').textContent;
+            resultHTML += '<div class="error-item">' +
+                '<div class="question-text">' + questionText + '</div>' +
+                '<div class="your-answer">Ваш ответ: ' + getAnswerText(error.question, error.yourAnswer) + '</div>' +
+                '<div class="correct-answer">Правильный ответ: ' + getAnswerText(error.question, error.correctAnswer) + '</div>' +
+                '</div>';
+        });
+        resultHTML += '</div>';
+    }
+    
+    resultDiv.innerHTML = resultHTML;
+    resultDiv.style.display = 'block';
+    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    const submitBtn = document.querySelector('button[onclick="checkFinalTest()"]');
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.5';
+        submitBtn.style.cursor = 'not-allowed';
+    }
+}
+
+function getAnswerText(question, value) {
+    const label = document.querySelector('input[name="' + question + '"][value="' + value + '"]').parentElement;
+    return label.textContent.trim();
+}
