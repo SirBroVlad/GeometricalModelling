@@ -407,3 +407,59 @@ body {
     color: #555;
     line-height: 1.6;
 }
+
+/* Интерактивная схема сборки */
+.assembly-diagram {
+    margin: 2rem 0;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 2px solid #e0e0e0;
+    position: relative;
+}
+
+.assembly-svg {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.assembly-part {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.assembly-part:hover {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+}
+
+.assembly-part:hover rect,
+.assembly-part:hover polygon,
+.assembly-part:hover ellipse {
+    stroke: #e74c3c;
+    stroke-width: 3;
+}
+
+.assembly-tooltip {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: white;
+    border-left: 4px solid #3498db;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.assembly-tooltip h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.assembly-tooltip p {
+    margin: 0;
+    color: #555;
+    line-height: 1.6;
+}

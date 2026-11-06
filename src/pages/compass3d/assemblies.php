@@ -35,51 +35,51 @@
         <p>Наведите курсор на элементы сборки, чтобы увидеть информацию о них:</p>
         
         <div class="assembly-diagram">
-            <svg viewBox="0 0 400 500" class="assembly-svg">
-                <!-- Верхняя пластина -->
-                <g class="assembly-part" data-part="Верхняя пластина" data-info="Деталь 1: Стальная пластина 100x60x10 мм">
-                    <rect x="100" y="50" width="200" height="60" fill="#4a90e2" stroke="#2c3e50" stroke-width="2"/>
-                    <text x="200" y="85" text-anchor="middle" fill="white" font-size="12">Пластина 1</text>
-                </g>
-                
-                <!-- Нижняя пластина -->
-                <g class="assembly-part" data-part="Нижняя пластина" data-info="Деталь 2: Стальная пластина 100x60x10 мм">
-                    <rect x="100" y="150" width="200" height="60" fill="#4a90e2" stroke="#2c3e50" stroke-width="2"/>
-                    <text x="200" y="185" text-anchor="middle" fill="white" font-size="12">Пластина 2</text>
-                </g>
-                
-                <!-- Шайба -->
-                <g class="assembly-part" data-part="Шайба" data-info="Стандартная шайба ГОСТ 11371-78, диаметр 10 мм">
-                    <ellipse cx="200" cy="120" rx="25" ry="8" fill="#f5a623" stroke="#2c3e50" stroke-width="2"/>
-                    <ellipse cx="200" cy="120" rx="10" ry="3" fill="white" stroke="#2c3e50" stroke-width="1"/>
-                    <text x="200" y="125" text-anchor="middle" fill="#2c3e50" font-size="10">Шайба</text>
-                </g>
-                
-                <!-- Гайка -->
-                <g class="assembly-part" data-part="Гайка" data-info="Шестигранная гайка ГОСТ 5915-70, М10">
-                    <polygon points="200,220 215,228 215,244 200,252 185,244 185,228" fill="#e74c3c" stroke="#2c3e50" stroke-width="2"/>
-                    <text x="200" y="240" text-anchor="middle" fill="white" font-size="10">Гайка</text>
-                </g>
-                
-                <!-- Болт -->
-                <g class="assembly-part" data-part="Болт" data-info="Болт ГОСТ 7798-70, М10х60, класс прочности 8.8">
-                    <!-- Головка болта -->
-                    <polygon points="200,20 215,28 215,44 200,52 185,44 185,28" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/>
-                    <!-- Стержень болта -->
-                    <rect x="192" y="52" width="16" height="170" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/>
-                    <!-- Резьба -->
-                    <line x1="194" y1="90" x2="206" y2="90" stroke="#2c3e50" stroke-width="1"/>
-                    <line x1="194" y1="95" x2="206" y2="95" stroke="#2c3e50" stroke-width="1"/>
-                    <line x1="194" y1="100" x2="206" y2="100" stroke="#2c3e50" stroke-width="1"/>
-                    <line x1="194" y1="105" x2="206" y2="105" stroke="#2c3e50" stroke-width="1"/>
-                    <line x1="194" y1="110" x2="206" y2="110" stroke="#2c3e50" stroke-width="1"/>
-                    <text x="200" y="38" text-anchor="middle" fill="white" font-size="10">Болт</text>
-                </g>
-                
-                <!-- Размерные линии -->
-                <line x1="320" y1="50" x2="320" y2="110" stroke="#27ae60" stroke-width="1" stroke-dasharray="5,5"/>
-                <text x="330" y="80" fill="#27ae60" font-size="11">Толщина пакета</text>
-            </svg>
+        <svg viewBox="0 0 500 500" class="assembly-svg">
+            <!-- Болт (рисуем первым, чтобы был на заднем плане) -->
+            <g class="assembly-part" data-part="Болт" data-info="Болт ГОСТ 7798-70, М10х60, класс прочности 8.8">
+                <!-- Головка болта -->
+                <polygon points="200,20 215,28 215,44 200,52 185,44 185,28" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/>
+                <!-- Стержень болта -->
+                <rect x="192" y="52" width="16" height="170" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/>
+                <!-- Резьба -->
+                <line x1="194" y1="90" x2="206" y2="90" stroke="#2c3e50" stroke-width="1"/>
+                <line x1="194" y1="95" x2="206" y2="95" stroke="#2c3e50" stroke-width="1"/>
+                <line x1="194" y1="100" x2="206" y2="100" stroke="#2c3e50" stroke-width="1"/>
+                <line x1="194" y1="105" x2="206" y2="105" stroke="#2c3e50" stroke-width="1"/>
+                <line x1="194" y1="110" x2="206" y2="110" stroke="#2c3e50" stroke-width="1"/>
+                <text x="200" y="38" text-anchor="middle" fill="white" font-size="10">Болт</text>
+            </g>
+            
+            <!-- Верхняя пластина (рисуем поверх болта) -->
+            <g class="assembly-part" data-part="Верхняя пластина" data-info="Деталь 1: Стальная пластина 100x60x10 мм">
+                <rect x="100" y="50" width="200" height="60" fill="#4a90e2" stroke="#2c3e50" stroke-width="2"/>
+                <text x="150" y="85" text-anchor="middle" fill="white" font-size="12">Пластина 1</text>
+            </g>
+            
+            <!-- Нижняя пластина -->
+            <g class="assembly-part" data-part="Нижняя пластина" data-info="Деталь 2: Стальная пластина 100x60x10 мм">
+                <rect x="100" y="150" width="200" height="60" fill="#4a90e2" stroke="#2c3e50" stroke-width="2"/>
+                <text x="150" y="185" text-anchor="middle" fill="white" font-size="12">Пластина 2</text>
+            </g>
+            
+            <!-- Шайба -->
+            <g class="assembly-part" data-part="Шайба" data-info="Стандартная шайба ГОСТ 11371-78, диаметр 10 мм">
+                <ellipse cx="200" cy="120" rx="25" ry="8" fill="#f5a623" stroke="#2c3e50" stroke-width="2"/>
+                <ellipse cx="200" cy="120" rx="10" ry="3" fill="white" stroke="#2c3e50" stroke-width="1"/>
+                <text x="200" y="125" text-anchor="middle" fill="#2c3e50" font-size="10">Шайба</text>
+            </g>
+            
+            <!-- Гайка -->
+            <g class="assembly-part" data-part="Гайка" data-info="Шестигранная гайка ГОСТ 5915-70, М10">
+                <polygon points="200,220 215,228 215,244 200,252 185,244 185,228" fill="#e74c3c" stroke="#2c3e50" stroke-width="2"/>
+                <text x="200" y="240" text-anchor="middle" fill="white" font-size="10">Гайка</text>
+            </g>
+            
+            <!-- Размерные линии -->
+            <line x1="320" y1="50" x2="320" y2="110" stroke="#27ae60" stroke-width="1" stroke-dasharray="5,5"/>
+            <text x="330" y="85" fill="#27ae60" font-size="11">Толщина пакета</text>
+        </svg>
             
             <div class="assembly-tooltip" id="assembly-tooltip">
                 <h4 id="tooltip-title">Наведите на деталь</h4>
@@ -91,7 +91,7 @@
             <h4>Как читать схему?</h4>
             <p>На схеме показано типовое болтовое соединение двух пластин. Обратите внимание на порядок компонентов: болт проходит через обе пластины, снизу устанавливается шайба (для увеличения площади опоры), затем навинчивается гайка. Все сопряжения (соосность отверстия и болта, совпадение граней гайки и шайбы) накладываются автоматически при вставке стандартных изделий.</p>
         </div>
-        
+
     <nav class="section-nav">
         <a href="patterns.php" class="btn">Массивы элементов</a>
         <a href="#" id="next-btn-assemblies" class="btn disabled">Экспорт и импорт форматов</a>

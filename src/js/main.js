@@ -541,3 +541,19 @@ function checkPatternsQuiz() {
         resultDiv.className = 'quiz-result show fail';
     }
 }
+
+// Интерактивность для SVG-схемы сборки
+document.querySelectorAll('.assembly-part').forEach(part => {
+    part.addEventListener('mouseenter', function() {
+        const title = this.getAttribute('data-part');
+        const info = this.getAttribute('data-info');
+        const tooltip = document.getElementById('assembly-tooltip');
+        const tooltipTitle = document.getElementById('tooltip-title');
+        const tooltipInfo = document.getElementById('tooltip-info');
+        
+        if (tooltip && tooltipTitle && tooltipInfo) {
+            tooltipTitle.textContent = title;
+            tooltipInfo.textContent = info;
+        }
+    });
+});
