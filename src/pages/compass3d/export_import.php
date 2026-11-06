@@ -20,11 +20,66 @@
             <li><strong>Parasolid (.x_t, .x_b)</strong> – формат ядра Parasolid, на котором построены SolidWorks, NX и другие системы. Отлично сохраняет геометрию при передаче между системами на одном ядре.</li>
             <li><strong>STL (.stl)</strong> – формат для 3D-печати. Представляет модель как сетку треугольников. Не сохраняет точные размеры и кривизну, только приближенную форму.</li>
         </ul>
+
+        <h3>Сравнительная таблица форматов</h3>
+        <table class="hotkeys-table">
+            <thead>
+                <tr>
+                    <th>Формат</th>
+                    <th>Расширение</th>
+                    <th>Для чего лучше всего подходит</th>
+                    <th>Сохраняет параметрику?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>STEP</td><td>.stp, .step</td><td>Передача точной 3D-геометрии между разными CAD (SolidWorks, Inventor, NX)</td><td>Нет</td></tr>
+                <tr><td>IGES</td><td>.igs, .iges</td><td>Обмен поверхностными моделями, устаревший, но универсальный стандарт</td><td>Нет</td></tr>
+                <tr><td>Parasolid</td><td>.x_t, .x_b</td><td>Передача между системами на ядре Parasolid (SolidWorks, NX)</td><td>Нет</td></tr>
+                <tr><td>STL</td><td>.stl</td><td>3D-печать и рендеринг (модель разбивается на треугольники)</td><td>Нет</td></tr>
+                <tr><td>DXF / DWG</td><td>.dxf, .dwg</td><td>Передача 2D-чертежей в AutoCAD и другие системы черчения</td><td>Частично</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Как экспортировать и импортировать файлы</h3>
+        <div class="media-block">
+            <img src="/assets/img/compass3d_export_settings.png" alt="Настройки экспорта в КОМПАС-3D" class="content-img">
+            <p class="img-caption">Рис. 18. Диалоговое окно настроек экспорта в формат STEP</p>
+        </div>
+
+        <h4>Экспорт (Сохранение в другой формат):</h4>
+        <ol>
+            <li>Откройте нужную деталь или сборку в КОМПАС-3D.</li>
+            <li>Перейдите в меню Файл -> Сохранить как... (или Экспорт).</li>
+            <li>В поле "Тип файла" выберите нужный формат (например, STEP).</li>
+            <li>Нажмите кнопку "Параметры", чтобы настроить точность экспорта (важно для STL перед 3D-печатью).</li>
+            <li>Нажмите "Сохранить".</li>
+        </ol>
+
+        <h4>Импорт (Открытие чужого файла):</h4>
+        <ol>
+            <li>Перейдите в меню Файл -> Открыть.</li>
+            <li>В окне выбора файла в правом нижнем углу выберите нужный тип формата (например, Parasolid).</li>
+            <li>Выберите файл и нажмите "Открыть".</li>
+            <li>Система импортирует геометрию. Обратите внимание, что в дереве построения будет только одна операция "Импортированное тело", без истории эскизов и выдавливаний.</li>
+        </ol>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Обмен данными между CAD-системами</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/b76168ac4bedaf96ab909ae2042746fe/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 14. Практика экспорта и импорта 3D-моделей</p>
+        </div>        
     </section>
+
+        <div class="info-block" style="text-align: center; border: 2px solid #27ae60; background: #f0fff4;">
+            <h3 style="color: #27ae60; margin-bottom: 1rem;">🎉 Модуль "КОМПАС-3D" успешно завершен!</h3>
+            <p style="margin-bottom: 1.5rem;">Вы изучили все базовые операции: от создания эскизов и примитивов до построения сборок и экспорта моделей. Теперь ваши знания готовы к проверке.</p>
+            <a href="final_test.php" class="btn" style="background: #27ae60; color: white; padding: 12px 24px; font-size: 1.1rem; text-decoration: none; display: inline-block;">Перейти к итоговому тестированию</a>
+        </div>
 
     <nav class="section-nav">
         <a href="assemblies.php" class="btn">Основы сборок</a>
-        <a href="#" id="next-btn-export" class="btn disabled">Раздел Blender →</a>
     </nav>
 </div>
 
