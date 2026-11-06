@@ -57,6 +57,37 @@
         </div>
     </section>
 
+        <section class="content-section">
+        <h3>Мини-тест: Вырезание и создание отверстий</h3>
+        <p>Ответьте на вопросы, чтобы закрепить материал и разблокировать переход к следующей теме:</p>
+        
+        <div class="quiz-block" id="quiz-cuts">
+            <div class="quiz-question">
+                <p><strong>1. Что делает параметр «Сквозь всё» при вырезании?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Вырезает отверстие глубиной 1 мм</label>
+                <label><input type="radio" name="q1" value="b"> Вырез проходит через всю деталь независимо от её толщины</label>
+                <label><input type="radio" name="q1" value="c"> Создаёт сквозное отверстие только в тонких стенках</label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>2. Какая логическая операция используется по умолчанию при вырезании?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Добавить</label>
+                <label><input type="radio" name="q2" value="b"> Вычесть</label>
+                <label><input type="radio" name="q2" value="c"> Пересечь</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Для чего предназначена специализированная команда «Отверстие»?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Для создания произвольных вырезов любой формы</label>
+                <label><input type="radio" name="q3" value="b"> Для удаления целых тел из сборки</label>
+                <label><input type="radio" name="q3" value="c"> Для создания стандартных крепежных отверстий с учётом требований ЕСКД</label>
+            </div>
+
+            <button class="btn quiz-check" onclick="checkCutsQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-cuts"></div>
+        </div>
+    </section>
+    
     <nav class="section-nav">
         <a href="revolve.php" class="btn">Операция вращения</a>
         <a href="#" id="next-btn-cuts" class="btn disabled">Скругления и фаски</a>
