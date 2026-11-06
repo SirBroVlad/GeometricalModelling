@@ -445,3 +445,51 @@ document.querySelectorAll('.accordion-header').forEach(button => {
         }
     });
 });
+
+// Проверка теста на странице fillets_chamfers.php
+function checkFilletsQuiz() {
+    const answers = {
+        q1: 'b', // Два параметра
+        q2: 'c', // В самом конце
+        q3: 'a'  // Обрезает соседние грани
+    };
+    
+    let score = 0;
+    let total = Object.keys(answers).length;
+    let allAnswered = true;
+    
+    for (let question in answers) {
+        const selected = document.querySelector(`#quiz-fillets input[name="${question}"]:checked`);
+        if (!selected) {
+            allAnswered = false;
+            break;
+        }
+        if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+    
+    const resultDiv = document.getElementById('quiz-result-fillets');
+    const nextBtn = document.getElementById('next-btn-fillets');
+    
+    if (!allAnswered) {
+        resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
+        resultDiv.className = 'quiz-result show fail';
+        return;
+    }
+    
+    const percent = Math.round((score / total) * 100);
+    
+    if (score === total) {
+        resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        resultDiv.className = 'quiz-result show success';
+        
+        if (nextBtn) {
+            nextBtn.classList.remove('disabled');
+            nextBtn.href = 'patterns.php';
+        }
+    } else {
+        resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Нужно 100% для перехода. Попробуйте ещё раз.`;
+        resultDiv.className = 'quiz-result show fail';
+    }
+}
