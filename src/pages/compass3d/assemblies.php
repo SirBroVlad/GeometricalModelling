@@ -29,7 +29,6 @@
             <li><strong>Касательность</strong> – поверхности компонентов касаются друг друга.</li>
             <li><strong>Соосность</strong> – оси цилиндрических поверхностей совпадают.</li>
         </ul>
-    </section>
 
             <h3>Интерактивная схема болтового соединения</h3>
         <p>Наведите курсор на элементы сборки, чтобы увидеть информацию о них:</p>
@@ -118,6 +117,38 @@
             <h4>Практический совет</h4>
             <p>При создании сложных сборок всегда начинайте с самой крупной и сложной детали и фиксируйте её. Это предотвратит случайное перемещение всей конструкции при добавлении новых компонентов и наложении сопряжений.</p>
         </div>
+    </section>
+    
+    <section class="content-section">
+        <h3>Мини-тест: Основы работы со сборками</h3>
+        <p>Ответьте на вопросы, чтобы закрепить материал и разблокировать переход к следующей теме:</p>
+        
+        <div class="quiz-block" id="quiz-assemblies">
+            <div class="quiz-question">
+                <p><strong>1. Что такое компонент в контексте сборки?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Только отдельная деталь</label>
+                <label><input type="radio" name="q1" value="b"> Деталь или подсборка, входящая в состав сборки</label>
+                <label><input type="radio" name="q1" value="c"> Только стандартное изделие (болт, гайка)</label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>2. Сколько степеней свободы имеет любой компонент в трехмерном пространстве до наложения сопряжений?</strong></p>
+                <label><input type="radio" name="q2" value="a"> 3 (только перемещения)</label>
+                <label><input type="radio" name="q2" value="b"> 6 (3 перемещения и 3 вращения)</label>
+                <label><input type="radio" name="q2" value="c"> 12 (по 6 на каждую ось)</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Какой тип сопряжения используется для совмещения осей двух цилиндрических поверхностей (например, вала и отверстия)?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Совпадение</label>
+                <label><input type="radio" name="q3" value="b"> Касательность</label>
+                <label><input type="radio" name="q3" value="c"> Соосность</label>
+            </div>
+
+            <button class="btn quiz-check" onclick="checkAssembliesQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-assemblies"></div>
+        </div>
+    </section>
 
     <nav class="section-nav">
         <a href="patterns.php" class="btn">Массивы элементов</a>
