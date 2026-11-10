@@ -707,3 +707,106 @@ function getAnswerText(question, value) {
     const label = document.querySelector('input[name="' + question + '"][value="' + value + '"]').parentElement;
     return label.textContent.trim();
 }
+
+// Боковая панель навигации
+
+// Сворачивание/разворачивание панели
+const sidebarToggle = document.getElementById('sidebar-toggle');
+const sidebar = document.getElementById('sidebar-nav');
+
+if (sidebarToggle && sidebar) {
+    sidebarToggle.addEventListener('click', function() {
+        sidebar.classList.toggle('collapsed');
+        const span = this.querySelector('span');
+        span.textContent = sidebar.classList.contains('collapsed') ? '>' : '<';
+    });
+}
+
+// Отслеживание прогресса и подсветка ссылок
+function updateSidebarProgress() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    if (navLinks.length === 0) return;
+    
+    const pages = [
+        'interface', 'sketch', 'primitives', 'dimensions',
+        'constraints', 'extrude', 'revolve', 'cuts',
+        'fillets', 'patterns', 'assemblies', 'export', 'final_test'
+    ];
+    
+    // Ключи localStorage для каждой страницы (устанавливаются при прохождении теста)
+    const progressKeys = {
+        'interface': 'quiz_interface_passed',
+        'sketch': 'quiz_sketch_passed',
+        'primitives': 'quiz_primitives_passed',
+        'dimensions': 'quiz_dimensions_passed',
+        'constraints': 'quiz_constraints_passed',
+        'extrude': 'quiz_extrude_passed',
+        'revolve': 'quiz_revolve_passed',
+        'cuts': 'quiz_cuts_passed',
+        'fillets': 'quiz_fillets_passed',
+        'patterns': 'quiz_patterns_passed',
+        'assemblies': 'quiz_assemblies_passed',
+        'export': null,
+        'final_test': 'compass3d_module_completed'
+    };
+    
+    // Определяем текущую страницу
+    const currentPath = window.location.pathname;
+    let currentPageKey = '';
+    
+    navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (currentPath.includes(href)) {
+            currentPageKey = link.getAttribute('data-page');
+            link.classList.add('active');
+        }
+    });
+    
+    // Разблокируем ссылки на основе прогресса
+    let allPreviousPassed = true;
+    let completedCount = 0;
+    
+    pages.forEach((pageKey, index) => {
+        const link = document.querySelector(`.nav-link[data-page="${pageKey}"]`);
+        if (!link) return;
+        
+        const storageKey = progressKeys[pageKey];
+        const isPassed = storageKey ? localStorage.getItem(storageKey) === 'true' : false;
+        
+        // Первая страница всегда доступна
+        if (index === 0) {
+            link.classList.remove('locked');
+            if (isPassed) {
+                link.classList.add('completed');
+                completedCount++;
+            }
+            return;
+        }
+        
+        if (allPreviousPassed) {
+            link.classList.remove('locked');
+            link.href = link.getAttribute('href');
+        }
+        
+        if (isPassed) {
+            link.classList.add('completed');
+            completedCount++;
+        } else {
+            allPreviousPassed = false;
+        }
+    });
+    
+    // Обновляем прогресс-бар
+    const progressBar = document.getElementById('module-progress-bar');
+    const progressText = document.getElementById('module-progress-text');
+    
+    if (progressBar && progressText) {
+        const percent = Math.round((completedCount / pages.length) * 100);
+        progressBar.style.width = percent + '%';
+        progressText.textContent = percent + '% пройдено';
+    }
+}
+
+// Запускаем при загрузке страницы
+document.addEventListener('DOMContentLoaded', updateSidebarProgress);
+
