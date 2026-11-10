@@ -166,3 +166,5 @@
         <a href="../../index.php" class="btn disabled">На главную</a>
     </nav>
 </div>
+
+<?php include '../../includes/footer.php'; ?>
