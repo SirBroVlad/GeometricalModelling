@@ -1,3 +1,7 @@
+<?php 
+$currentPage = basename($_SERVER['PHP_SELF']);
+$showSidebar = ($currentPage !== 'index.php');
+?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,6 +11,7 @@
     <link rel="stylesheet" href="/css/main.css">
 </head>
 <body>
+    <?php if ($showSidebar): ?>
     <aside class="sidebar-nav" id="sidebar-nav">
         <div class="sidebar-header">
             <h3>Прогресс модуля по КОМПАС-3D</h3>
@@ -36,22 +41,25 @@
             <span>&lt;</span>
         </button>
     </aside>
-
     <div class="main-content-wrapper">
-        <header class="site-header">
-            <div class="container">
-                <h1 class="logo">
-                    <a href="/">Геометрическое моделирование</a>
-                </h1>
-                <nav class="main-nav">
-                    <ul>
-                        <li><a href="/">Главная</a></li>
-                        <li><a href="/pages/compass3d/intro.php">КОМПАС-3D</a></li>
-                        <li><a href="/pages/blender/intro.php">Blender</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </header>
-        <main class="site-main"></main>
-    </div>
+    <?php endif; ?>
+
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo">
+                <a href="/">Геометрическое моделирование</a>
+            </h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/pages/compass3d/intro.php">КОМПАС-3D</a></li>
+                    <li><a href="/pages/blender/intro.php">Blender</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="site-main"></main>
+    <?php if ($showSidebar): ?>
+    </div> <!-- Закрывает .main-content-wrapper -->
+    <?php endif; ?>
 </body>
