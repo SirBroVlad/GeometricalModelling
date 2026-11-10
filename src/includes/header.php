@@ -22,19 +22,19 @@ $showSidebar = ($currentPage !== 'index.php');
         </div>
         
         <nav class="sidebar-links">
-            <a href="interface.php" class="nav-link" data-page="interface">Интерфейс</a>
-            <a href="sketch-basics.php" class="nav-link locked" data-page="sketch">Основы эскизов</a>
-            <a href="primitives.php" class="nav-link locked" data-page="primitives">Геометрические примитивы</a>
-            <a href="dimensions.php" class="nav-link locked" data-page="dimensions">Размеры и допуски</a>
-            <a href="constraints.php" class="nav-link locked" data-page="constraints">Геометрические зависимости</a>
-            <a href="extrude.php" class="nav-link locked" data-page="extrude">Операция выдавливания</a>
-            <a href="revolve.php" class="nav-link locked" data-page="revolve">Операция вращения</a>
-            <a href="cuts_holes.php" class="nav-link locked" data-page="cuts">Вырезание и отверстия</a>
-            <a href="fillets_chamfers.php" class="nav-link locked" data-page="fillets">Скругления и фаски</a>
-            <a href="patterns.php" class="nav-link locked" data-page="patterns">Массивы элементов</a>
-            <a href="assemblies.php" class="nav-link locked" data-page="assemblies">Основы сборок</a>
-            <a href="export_import.php" class="nav-link locked" data-page="export">Экспорт и импорт</a>
-            <a href="final_test.php" class="nav-link locked" data-page="final_test">Итоговое тестирование</a>
+            <a href="interface.php" data-href="interface.php" class="nav-link" data-page="interface">Интерфейс</a>
+            <a href="sketch-basics.php" data-href="sketch-basics.php" class="nav-link locked" data-page="sketch">Основы эскизов</a>
+            <a href="primitives.php" data-href="primitives.php" class="nav-link locked" data-page="primitives">Геометрические примитивы</a>
+            <a href="dimensions.php" data-href="dimensions.php" class="nav-link locked" data-page="dimensions">Размеры и допуски</a>
+            <a href="constraints.php" data-href="constraints.php" class="nav-link locked" data-page="constraints">Геометрические зависимости</a>
+            <a href="extrude.php" data-href="extrude.php" class="nav-link locked" data-page="extrude">Операция выдавливания</a>
+            <a href="revolve.php" data-href="revolve.php" class="nav-link locked" data-page="revolve">Операция вращения</a>
+            <a href="cuts_holes.php" data-href="cuts_holes.php" class="nav-link locked" data-page="cuts">Вырезание и отверстия</a>
+            <a href="fillets_chamfers.php" data-href="fillets_chamfers.php" class="nav-link locked" data-page="fillets">Скругления и фаски</a>
+            <a href="patterns.php" data-href="patterns.php" class="nav-link locked" data-page="patterns">Массивы элементов</a>
+            <a href="assemblies.php" data-href="assemblies.php" class="nav-link locked" data-page="assemblies">Основы сборок</a>
+            <a href="export_import.php" data-href="export_import.php" class="nav-link locked" data-page="export">Экспорт и импорт</a>
+            <a href="final_test.php" data-href="final_test.php" class="nav-link locked" data-page="final_test">Итоговое тестирование</a>
         </nav>
         
         <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Свернуть панель">
@@ -60,6 +60,6 @@ $showSidebar = ($currentPage !== 'index.php');
     </header>
     <main class="site-main"></main>
     <?php if ($showSidebar): ?>
-    </div> <!-- Закрывает .main-content-wrapper -->
+    </div>
     <?php endif; ?>
 </body>

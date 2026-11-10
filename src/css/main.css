@@ -698,6 +698,7 @@ button[onclick="checkFinalTest()"]:hover {
     color: #7f8c8d;
     cursor: not-allowed;
     opacity: 0.6;
+    pointer-events: none;
 }
 
 .nav-link.locked:hover {
@@ -712,14 +713,16 @@ button[onclick="checkFinalTest()"]:hover {
 }
 
 .nav-link.completed {
-    border-left-color: #27ae60;
-    color: #2ecc71;
+    color: #2ecc71 !important;
+    border-left: 3px solid #27ae60 !important;
+    font-weight: 600 !important;
 }
 
 .nav-link.completed::after {
-    content: ' ✓';
+    content: ' ✓' !important;
     float: right;
-    color: #27ae60;
+    color: #27ae60 !important;
+    font-weight: bold !important;
 }
 
 .sidebar-toggle {

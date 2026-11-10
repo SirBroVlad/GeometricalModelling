@@ -44,6 +44,7 @@ function checkQuiz() {
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_interface_passed', 'true');
+        
         resultDiv.className = 'quiz-result show success';
         
         // Разблокируем кнопку
@@ -92,7 +93,7 @@ function checkSketchQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_sketch_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -141,7 +142,7 @@ function checkPrimitivesQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_primitives_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -190,7 +191,7 @@ function checkDimensionsQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_dimensions_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -238,7 +239,7 @@ function checkConstraintsQuiz1() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%).`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_constraints_passed', 'true');
         resultDiv.className = 'quiz-result show success';
     } else {
         resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Попробуйте ещё раз.`;
@@ -282,7 +283,7 @@ function checkConstraintsQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_constraints_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -331,7 +332,7 @@ function checkExtrudeQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_extrude_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -380,7 +381,7 @@ function checkRevolveQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_revolve_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -429,7 +430,7 @@ function checkCutsQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_cuts_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -491,7 +492,7 @@ function checkFilletsQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_fillets_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -540,7 +541,7 @@ function checkPatternsQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_patterns_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -605,7 +606,7 @@ function checkAssembliesQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
-        localStorage.setItem('quiz_interface_passed', 'true');
+        localStorage.setItem('quiz_assemblies_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -745,7 +746,6 @@ function updateSidebarProgress() {
         'fillets', 'patterns', 'assemblies', 'export', 'final_test'
     ];
     
-    // Ключи localStorage для каждой страницы (устанавливаются при прохождении теста)
     const progressKeys = {
         'interface': 'quiz_interface_passed',
         'sketch': 'quiz_sketch_passed',
@@ -762,20 +762,21 @@ function updateSidebarProgress() {
         'final_test': 'compass3d_module_completed'
     };
     
-    // Определяем текущую страницу
     const currentPath = window.location.pathname;
-    let currentPageKey = '';
     
-    navLinks.forEach(link => {
+    // 1. Находим индекс текущей страницы
+    let currentIndex = -1;
+    navLinks.forEach((link, index) => {
         const href = link.getAttribute('href');
+        link.classList.remove('active', 'locked', 'completed');
         if (currentPath.includes(href)) {
-            currentPageKey = link.getAttribute('data-page');
+            currentIndex = index;
             link.classList.add('active');
         }
     });
     
-    // Разблокируем ссылки на основе прогресса
-    let allPreviousPassed = true;
+    // 2. Разблокируем всё до текущей страницы включительно
+    // 3. Блокируем всё после текущей, если предыдущая не пройдена
     let completedCount = 0;
     
     pages.forEach((pageKey, index) => {
@@ -785,30 +786,32 @@ function updateSidebarProgress() {
         const storageKey = progressKeys[pageKey];
         const isPassed = storageKey ? localStorage.getItem(storageKey) === 'true' : false;
         
-        // Первая страница всегда доступна
-        if (index === 0) {
-            link.classList.remove('locked');
-            if (isPassed) {
-                link.classList.add('completed');
-                completedCount++;
-            }
-            return;
-        }
-        
-        if (allPreviousPassed) {
-            link.classList.remove('locked');
-            link.href = link.getAttribute('href');
-        }
-        
         if (isPassed) {
             link.classList.add('completed');
             completedCount++;
+        }
+        
+        // Разблокируем: если индекс <= текущего ИЛИ страница пройдена
+        if (index <= currentIndex || isPassed) {
+            link.classList.remove('locked');
+            link.href = link.getAttribute('href') || link.dataset.href || link.getAttribute('data-href');
         } else {
-            allPreviousPassed = false;
+            // Блокируем только если предыдущая не пройдена
+            const prevKey = pages[index - 1];
+            const prevPassed = prevKey && progressKeys[prevKey] 
+                ? localStorage.getItem(progressKeys[prevKey]) === 'true' 
+                : false;
+            
+            if (!prevPassed && index > 0) {
+                link.classList.add('locked');
+                link.href = '#';
+            } else {
+                link.classList.remove('locked');
+            }
         }
     });
     
-    // Обновляем прогресс-бар
+    // 4. Обновляем прогресс-бар
     const progressBar = document.getElementById('module-progress-bar');
     const progressText = document.getElementById('module-progress-text');
     
