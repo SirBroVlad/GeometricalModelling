@@ -43,6 +43,7 @@ function checkQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         // Разблокируем кнопку
@@ -91,6 +92,7 @@ function checkSketchQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -139,6 +141,7 @@ function checkPrimitivesQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -187,6 +190,7 @@ function checkDimensionsQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -234,6 +238,7 @@ function checkConstraintsQuiz1() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%).`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
     } else {
         resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Попробуйте ещё раз.`;
@@ -277,6 +282,7 @@ function checkConstraintsQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -325,6 +331,7 @@ function checkExtrudeQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -373,6 +380,7 @@ function checkRevolveQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -421,6 +429,7 @@ function checkCutsQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -482,6 +491,7 @@ function checkFilletsQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -530,6 +540,7 @@ function checkPatternsQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
@@ -594,6 +605,7 @@ function checkAssembliesQuiz() {
     
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        localStorage.setItem('quiz_interface_passed', 'true');
         resultDiv.className = 'quiz-result show success';
         
         if (nextBtn) {
