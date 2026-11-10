@@ -617,3 +617,163 @@ button[onclick="checkFinalTest()"]:hover {
     border-color: #dc3545;
     background: #fff5f5;
 }
+
+/*   Боковая панель навигации  */
+
+.sidebar-nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: #2c3e50;
+    color: white;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-nav.collapsed {
+    transform: translateX(-280px);
+}
+
+.sidebar-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #34495e;
+}
+
+.sidebar-header h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.2rem;
+    color: #ecf0f1;
+}
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: #34495e;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+    transition: width 0.5s ease;
+    border-radius: 4px;
+}
+
+.progress-text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #bdc3c7;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    padding: 0.8rem 1rem;
+    color: #ecf0f1;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    border-left: 3px solid transparent;
+}
+
+.nav-link:hover {
+    background: #34495e;
+    border-left-color: #3498db;
+}
+
+.nav-link.locked {
+    color: #7f8c8d;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.nav-link.locked:hover {
+    background: transparent;
+    border-left-color: transparent;
+}
+
+.nav-link.active {
+    background: #3498db;
+    border-left-color: #2980b9;
+    font-weight: 600;
+}
+
+.nav-link.completed {
+    border-left-color: #27ae60;
+    color: #2ecc71;
+}
+
+.nav-link.completed::after {
+    content: ' ✓';
+    float: right;
+    color: #27ae60;
+}
+
+.sidebar-toggle {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 60px;
+    background: #2c3e50;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar-toggle:hover {
+    background: #34495e;
+}
+
+.sidebar-nav.collapsed .sidebar-toggle span {
+    transform: rotate(180deg);
+}
+
+/* Обертка для основного контента */
+.main-content-wrapper {
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar-nav.collapsed + .main-content-wrapper {
+    margin-left: 0;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .sidebar-nav {
+        transform: translateX(-280px);
+    }
+    
+    .sidebar-nav.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .main-content-wrapper {
+        margin-left: 280px;
+        max-width: calc(100% - 320px);
+    }
+    
+    .sidebar-toggle {
+        right: -40px;
+    }
+}

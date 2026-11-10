@@ -7,10 +7,9 @@
     <link rel="stylesheet" href="/css/main.css">
 </head>
 <body>
-
     <aside class="sidebar-nav" id="sidebar-nav">
         <div class="sidebar-header">
-            <h3>Прогресс модуля</h3>
+            <h3>Прогресс модуля по КОМПАС-3D</h3>
             <div class="progress-container">
                 <div class="progress-bar" id="module-progress-bar" style="width: 0%;"></div>
             </div>
