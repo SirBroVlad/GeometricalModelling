@@ -1,4 +1,4 @@
-<?php $pageTitle = 'Главная — Геометрическое моделирование'; ?>
+<?php $pageTitle = 'Главная – Геометрическое моделирование'; ?>
 <?php include 'includes/header.php'; ?>
 
 <div class="container">

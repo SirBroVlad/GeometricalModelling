@@ -125,6 +125,122 @@ body {
     background: #2980b9;
 }
 
+/* Таблица горячих клавиш */
+.hotkeys-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.hotkeys-table th {
+    background: #2c3e50;
+    color: white;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.hotkeys-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.hotkeys-table tr:last-child td {
+    border-bottom: none;
+}
+
+.hotkeys-table tr:hover {
+    background: #f8f9fa;
+}
+
+.hotkeys-table kbd {
+    background: #2c3e50;
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+/* Блок теста */
+.quiz-block {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin: 2rem 0;
+    border: 2px solid #3498db;
+}
+
+.quiz-question {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed #ddd;
+}
+
+.quiz-question:last-of-type {
+    border-bottom: none;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.quiz-question label:hover {
+    color: #3498db;
+}
+
+.quiz-question input[type="radio"] {
+    margin-right: 0.5rem;
+}
+
+.quiz-check {
+    margin-top: 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+}
+
+.quiz-result {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    display: none;
+}
+
+.quiz-result.show {
+    display: block;
+}
+
+.quiz-result.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.quiz-result.fail {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.btn.disabled {
+    background: #95a5a6 !important;
+    color: #ecf0f1 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important; /* Полностью отключает клики */
+    opacity: 0.6 !important;
+    text-decoration: none !important;
+}
+
 /* Медиа-блоки (картинки и видео) */
 .media-block {
     margin: 2rem 0;
@@ -151,7 +267,7 @@ body {
 
 .video-container {
     position: relative;
-    padding-bottom: 56.25%; /* 16:9 */
+    padding-bottom: 56.25%;
     height: 0;
     overflow: hidden;
     border-radius: 5px;
@@ -179,7 +295,7 @@ body {
     margin-bottom: 0.5rem;
 }
 
-/* ===== ДОБАВЛЕНО: Стили для контента страниц и навигации ===== */
+/* ===== Стили для контента страниц и навигации ===== */
 .content-section {
     background: white;
     padding: 2rem;
@@ -229,4 +345,438 @@ body {
     text-align: center;
     padding: 1.5rem 0;
     margin-top: 2rem;
+}
+
+/* Аккордеон */
+.accordion {
+    margin: 1.5rem 0;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    width: 100%;
+    text-align: left;
+    padding: 1rem 1.5rem;
+    background: #f8f9fa;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    transition: background 0.3s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-header:hover {
+    background: #e9ecef;
+}
+
+.accordion-header::after {
+    content: '+';
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.accordion-header.active::after {
+    content: '-';
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background: white;
+}
+
+.accordion-content p {
+    padding: 1rem 1.5rem;
+    margin: 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Интерактивная схема сборки */
+.assembly-diagram {
+    margin: 2rem 0;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 2px solid #e0e0e0;
+    position: relative;
+}
+
+.assembly-svg {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.assembly-part {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.assembly-part:hover {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+}
+
+.assembly-part:hover rect,
+.assembly-part:hover polygon,
+.assembly-part:hover ellipse {
+    stroke: #e74c3c;
+    stroke-width: 3;
+}
+
+.assembly-tooltip {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: white;
+    border-left: 4px solid #3498db;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.assembly-tooltip h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.assembly-tooltip p {
+    margin: 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Стили для итогового тестирования */
+
+.final-quiz-question {
+    background: white;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.final-quiz-question:hover {
+    border-color: #3498db;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.1);
+}
+
+.final-quiz-question label {
+    display: block;
+    padding: 0.8rem 1rem;
+    margin: 0.5rem 0;
+    background: #f8f9fa;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.final-quiz-question label:hover {
+    background: #e9ecef;
+    border-color: #3498db;
+}
+
+.final-quiz-question input[type="radio"] {
+    margin-right: 0.8rem;
+    cursor: pointer;
+}
+
+.final-quiz-question input[type="radio"]:checked + label,
+.final-quiz-question label:has(input:checked) {
+    background: #d4edda;
+    border-color: #28a745;
+    font-weight: 600;
+}
+
+/* Стили для результатов */
+#final-test-result {
+    padding: 2rem;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    animation: slideIn 0.5s ease;
+}
+
+#final-test-result.success {
+    background: #d4edda;
+    border: 3px solid #28a745;
+    color: #155724;
+}
+
+#final-test-result.fail {
+    background: #f8d7da;
+    border: 3px solid #dc3545;
+    color: #721c24;
+}
+
+#final-test-result h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+#final-test-result .score {
+    font-size: 2rem;
+    margin: 1rem 0;
+}
+
+#final-test-result .message {
+    font-size: 1.1rem;
+    margin-top: 1rem;
+}
+
+/* Разбор ошибок */
+.error-review {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    border-radius: 8px;
+}
+
+.error-review h4 {
+    color: #856404;
+    margin-bottom: 1rem;
+}
+
+.error-item {
+    padding: 1rem;
+    margin: 0.8rem 0;
+    background: white;
+    border-left: 4px solid #dc3545;
+    border-radius: 6px;
+}
+
+.error-item .question-text {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.error-item .your-answer {
+    color: #dc3545;
+    font-size: 0.95rem;
+}
+
+.error-item .correct-answer {
+    color: #28a745;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Анимация появления результата */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Кнопка завершения теста */
+.final-quiz-question button[type="submit"],
+button[onclick="checkFinalTest()"] {
+    transition: all 0.3s ease;
+}
+
+button[onclick="checkFinalTest()"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+/* Подсветка правильных/неправильных ответов после проверки */
+.final-quiz-question.correct {
+    border-color: #28a745;
+    background: #f0fff4;
+}
+
+.final-quiz-question.incorrect {
+    border-color: #dc3545;
+    background: #fff5f5;
+}
+
+/*   Боковая панель навигации  */
+
+.sidebar-nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: #2c3e50;
+    color: white;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-nav.collapsed {
+    transform: translateX(-280px);
+}
+
+.sidebar-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #34495e;
+}
+
+.sidebar-header h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.2rem;
+    color: #ecf0f1;
+}
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: #34495e;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+    transition: width 0.5s ease;
+    border-radius: 4px;
+}
+
+.progress-text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #bdc3c7;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    padding: 0.8rem 1rem;
+    color: #ecf0f1;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    border-left: 3px solid transparent;
+}
+
+.nav-link:hover {
+    background: #34495e;
+    border-left-color: #3498db;
+}
+
+.nav-link.locked {
+    color: #7f8c8d;
+    cursor: not-allowed;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.nav-link.locked:hover {
+    background: transparent;
+    border-left-color: transparent;
+}
+
+.nav-link.active {
+    background: #3498db;
+    border-left-color: #2980b9;
+    font-weight: 600;
+}
+
+.nav-link.completed {
+    color: #2ecc71 !important;
+    border-left: 3px solid #27ae60 !important;
+    font-weight: 600 !important;
+}
+
+.nav-link.completed::after {
+    content: ' ✓' !important;
+    float: right;
+    color: #27ae60 !important;
+    font-weight: bold !important;
+}
+
+.sidebar-toggle {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 60px;
+    background: #2c3e50;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar-toggle:hover {
+    background: #34495e;
+}
+
+.sidebar-nav.collapsed .sidebar-toggle span {
+    transform: rotate(180deg);
+}
+
+/* Обертка для основного контента */
+.main-content-wrapper {
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar-nav.collapsed + .main-content-wrapper {
+    margin-left: 0;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .sidebar-nav {
+        transform: translateX(-280px);
+    }
+    
+    .sidebar-nav.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .main-content-wrapper {
+        margin-left: 280px;
+        max-width: calc(100% - 320px);
+    }
+    
+    .sidebar-toggle {
+        right: -40px;
+    }
 }
