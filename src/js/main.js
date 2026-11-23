@@ -1,13 +1,82 @@
-// Блокировка кнопки при загрузке страницы
+// Блокировка кнопки при загрузке страницы[cite: 4]
 document.addEventListener('DOMContentLoaded', function() {
     const nextBtn = document.getElementById('next-btn');
     if (nextBtn) {
         nextBtn.classList.add('disabled');
         nextBtn.href = '#';
     }
+
+    document.querySelectorAll('[id^="next-btn-"]').forEach(function(btn) {
+        btn.classList.add('disabled');
+        btn.href = '#';
+    });
 });
 
-// Проверка теста на странице interface.php
+// Универсальная проверка мини-теста с разблокировкой перехода при 100%
+function evaluateMiniQuiz(options) {
+    const {
+        containerId,
+        resultId,
+        nextBtnId,
+        nextHref,
+        storageKey,
+        answers
+    } = options;
+
+    const scope = containerId ? document.getElementById(containerId) : document;
+    let score = 0;
+    const total = Object.keys(answers).length;
+    let allAnswered = true;
+
+    for (let question in answers) {
+        const selector = scope
+            ? `#${containerId} input[name="${question}"]:checked`
+            : `input[name="${question}"]:checked`;
+        const selected = document.querySelector(selector);
+        if (!selected) {
+            allAnswered = false;
+            break;
+        }
+        if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const resultDiv = document.getElementById(resultId);
+    const nextBtn = nextBtnId ? document.getElementById(nextBtnId) : null;
+
+    if (!resultDiv) return;
+
+    if (!allAnswered) {
+        resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
+        resultDiv.className = 'quiz-result show fail';
+        return;
+    }
+
+    const percent = Math.round((score / total) * 100);
+
+    if (score === total) {
+        resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+        if (storageKey) {
+            localStorage.setItem(storageKey, 'true');
+        }
+        resultDiv.className = 'quiz-result show success';
+
+        if (nextBtn && nextHref) {
+            nextBtn.classList.remove('disabled');
+            nextBtn.href = nextHref;
+        }
+
+        if (typeof updateSidebarProgress === 'function') {
+            updateSidebarProgress();
+        }
+    } else {
+        resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Нужно 100% для перехода. Попробуйте ещё раз.`;
+        resultDiv.className = 'quiz-result show fail';
+    }
+}
+
+// Проверка теста на странице interface.php[cite: 4]
 function checkQuiz() {
     const answers = {
         q1: 'b',
@@ -47,7 +116,7 @@ function checkQuiz() {
         
         resultDiv.className = 'quiz-result show success';
         
-        // Разблокируем кнопку
+        // Разблокируем кнопку[cite: 4]
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'sketch-basics.php';
@@ -58,7 +127,7 @@ function checkQuiz() {
     }
 }
 
-// Проверка теста на странице sketch-basics.php
+// Проверка теста на странице sketch-basics.php[cite: 4]
 function checkSketchQuiz() {
     const answers = {
         q1: 'b',
@@ -106,12 +175,12 @@ function checkSketchQuiz() {
     }
 }
 
-// Проверка теста на странице primitives.php
+// Проверка теста на странице primitives.php[cite: 4]
 function checkPrimitivesQuiz() {
     const answers = {
-        q1: 'b', // Прямоугольник
-        q2: 'b', // Центр и радиус
-        q3: 'c'  // Многоугольник
+        q1: 'b', // Прямоугольник[cite: 4]
+        q2: 'b', // Центр и радиус[cite: 4]
+        q3: 'c'  // Многоугольник[cite: 4]
     };
     
     let score = 0;
@@ -155,12 +224,12 @@ function checkPrimitivesQuiz() {
     }
 }
 
-// Проверка теста на странице dimensions.php
+// Проверка теста на странице dimensions.php[cite: 4]
 function checkDimensionsQuiz() {
     const answers = {
-        q1: 'b', // ⌀ (диаметр)
-        q2: 'b', // Модель автоматически обновляется
-        q3: 'b'  // Диаметр может быть от 49.9 до 50.1 мм
+        q1: 'b', // ⌀ (диаметр)[cite: 4]
+        q2: 'b', // Модель автоматически обновляется[cite: 4]
+        q3: 'b'  // Диаметр может быть от 49.9 до 50.1 мм[cite: 4]
     };
     
     let score = 0;
@@ -204,12 +273,12 @@ function checkDimensionsQuiz() {
     }
 }
 
-// Проверка первого теста (проверочный, без разблокировки)
+// Проверка первого теста (проверочный, без разблокировки)[cite: 4]
 function checkConstraintsQuiz1() {
     const answers = {
-        q1: 'b', // Параллельность
-        q2: 'b', // Эскиз определен
-        q3: 'a'  // Концентричность
+        q1: 'b', // Параллельность[cite: 4]
+        q2: 'b', // Эскиз определен[cite: 4]
+        q3: 'a'  // Концентричность[cite: 4]
     };
     
     let score = 0;
@@ -247,12 +316,12 @@ function checkConstraintsQuiz1() {
     }
 }
 
-// Проверка второго теста (основной, с разблокировкой перехода)
+// Проверка второго теста (основной, с разблокировкой перехода)[cite: 4]
 function checkConstraintsQuiz() {
     const answers = {
-        q1: 'b', // Черный
-        q2: 'a', // Коллинеарность
-        q3: 'b'  // Ошибка
+        q1: 'b', // Черный[cite: 4]
+        q2: 'a', // Коллинеарность[cite: 4]
+        q3: 'b'  // Ошибка[cite: 4]
     };
     
     let score = 0;
@@ -296,12 +365,12 @@ function checkConstraintsQuiz() {
     }
 }
 
-// Проверка теста на странице extrude.php
+// Проверка теста на странице extrude.php[cite: 4]
 function checkExtrudeQuiz() {
     const answers = {
-        q1: 'b', // Замкнутый контур
-        q2: 'b', // Полое тело
-        q3: 'b'  // Симметричное выдавливание
+        q1: 'b', // Замкнутый контур[cite: 4]
+        q2: 'b', // Полое тело[cite: 4]
+        q3: 'b'  // Симметричное выдавливание[cite: 4]
     };
     
     let score = 0;
@@ -345,12 +414,12 @@ function checkExtrudeQuiz() {
     }
 }
 
-// Проверка теста на странице revolve.php
+// Проверка теста на странице revolve.php[cite: 4]
 function checkRevolveQuiz() {
     const answers = {
-        q1: 'b', // Осевая линия
-        q2: 'b', // Строго по одну сторону от оси
-        q3: 'c'  // 360 градусов
+        q1: 'b', // Осевая линия[cite: 4]
+        q2: 'b', // Строго по одну сторону от оси[cite: 4]
+        q3: 'c'  // 360 градусов[cite: 4]
     };
     
     let score = 0;
@@ -394,12 +463,12 @@ function checkRevolveQuiz() {
     }
 }
 
-// Проверка теста на странице cuts_holes.php
+// Проверка теста на странице cuts_holes.php[cite: 4]
 function checkCutsQuiz() {
     const answers = {
-        q1: 'b', // Вырез проходит через всю деталь
-        q2: 'b', // Вычесть
-        q3: 'c'  // Стандартные крепежные отверстия по ЕСКД
+        q1: 'b', // Вырез проходит через всю деталь[cite: 4]
+        q2: 'b', // Вычесть[cite: 4]
+        q3: 'c'  // Стандартные крепежные отверстия по ЕСКД[cite: 4]
     };
     
     let score = 0;
@@ -443,7 +512,7 @@ function checkCutsQuiz() {
     }
 }
 
-// Логика аккордеона
+// Логика аккордеона[cite: 4]
 document.querySelectorAll('.accordion-header').forEach(button => {
     button.addEventListener('click', () => {
         const content = button.nextElementSibling;
@@ -456,12 +525,12 @@ document.querySelectorAll('.accordion-header').forEach(button => {
     });
 });
 
-// Проверка теста на странице fillets_chamfers.php
+// Проверка теста на странице fillets_chamfers.php[cite: 4]
 function checkFilletsQuiz() {
     const answers = {
-        q1: 'b', // Два параметра
-        q2: 'c', // В самом конце
-        q3: 'a'  // Обрезает соседние грани
+        q1: 'b', // Два параметра[cite: 4]
+        q2: 'c', // В самом конце[cite: 4]
+        q3: 'a'  // Обрезает соседние грани[cite: 4]
     };
     
     let score = 0;
@@ -505,12 +574,12 @@ function checkFilletsQuiz() {
     }
 }
 
-// Проверка теста на странице patterns.php
+// Проверка теста на странице patterns.php[cite: 4]
 function checkPatternsQuiz() {
     const answers = {
-        q1: 'b', // Концентрическая окружность
-        q2: 'b', // Все копии автоматически обновятся
-        q3: 'a'  // Угол 360 градусов
+        q1: 'b', // Концентрическая окружность[cite: 4]
+        q2: 'b', // Все копии автоматически обновятся[cite: 4]
+        q3: 'a'  // Угол 360 градусов[cite: 4]
     };
     
     let score = 0;
@@ -554,7 +623,7 @@ function checkPatternsQuiz() {
     }
 }
 
-// Интерактивность для SVG-схемы сборки
+// Интерактивность для SVG-схемы сборки[cite: 4]
 document.querySelectorAll('.assembly-part').forEach(part => {
     part.addEventListener('mouseenter', function() {
         const title = this.getAttribute('data-part');
@@ -570,12 +639,12 @@ document.querySelectorAll('.assembly-part').forEach(part => {
     });
 });
 
-// Проверка теста на странице assemblies.php
+// Проверка теста на странице assemblies.php[cite: 4]
 function checkAssembliesQuiz() {
     const answers = {
-        q1: 'b', // Деталь или подсборка
-        q2: 'b', // 6 степеней свободы
-        q3: 'c'  // Соосность
+        q1: 'b', // Деталь или подсборка[cite: 4]
+        q2: 'b', // 6 степеней свободы[cite: 4]
+        q3: 'c'  // Соосность[cite: 4]
     };
     
     let score = 0;
@@ -619,10 +688,150 @@ function checkAssembliesQuiz() {
     }
 }
 
-// Проверка итогового теста
+// Обработчики мини-тестов модуля Blender
+function checkBlenderIntroQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-intro',
+        resultId: 'quiz-result-blender-intro',
+        nextBtnId: 'next-btn-blender-intro',
+        nextHref: 'interface.php',
+        storageKey: 'blender_intro_passed',
+        answers: { q1: 'b', q2: 'a', q3: 'c' }
+    });
+}
 
+function checkBlenderInterfaceQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-interface',
+        resultId: 'quiz-result-blender-interface',
+        nextBtnId: 'next-btn-blender-interface',
+        nextHref: 'objects_transforms.php',
+        storageKey: 'blender_interface_passed',
+        answers: { q1: 'b', q2: 'c', q3: 'a' }
+    });
+}
+
+function checkBlenderTransformsQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-transforms',
+        resultId: 'quiz-result-blender-transforms',
+        nextBtnId: 'next-btn-blender-transforms',
+        nextHref: 'edit_mode_mesh.php',
+        storageKey: 'blender_transforms_passed',
+        answers: { q1: 'a', q2: 'b', q3: 'c' }
+    });
+}
+
+function checkBlenderMeshQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-mesh',
+        resultId: 'quiz-result-blender-mesh',
+        nextBtnId: 'next-btn-blender-mesh',
+        nextHref: 'modifiers.php',
+        storageKey: 'blender_mesh_passed',
+        answers: { q1: 'c', q2: 'b', q3: 'a' }
+    });
+}
+
+function checkBlenderModifiersQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-modifiers',
+        resultId: 'quiz-result-blender-modifiers',
+        nextBtnId: 'next-btn-blender-modifiers',
+        nextHref: 'collections_origin.php',
+        storageKey: 'blender_modifiers_passed',
+        answers: { q1: 'b', q2: 'a', q3: 'c' }
+    });
+}
+
+function checkBlenderCollectionsQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-collections',
+        resultId: 'quiz-result-blender-collections',
+        nextBtnId: 'next-btn-blender-collections',
+        nextHref: 'materials_shading.php',
+        storageKey: 'blender_collections_passed',
+        answers: { q1: 'b', q2: 'c', q3: 'a' }
+    });
+}
+
+function checkBlenderMaterialsQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-materials',
+        resultId: 'quiz-result-blender-materials',
+        nextBtnId: 'next-btn-blender-materials',
+        nextHref: 'lighting_world.php',
+        storageKey: 'blender_materials_passed',
+        answers: { q1: 'a', q2: 'b', q3: 'c' }
+    });
+}
+
+function checkBlenderLightingQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-lighting',
+        resultId: 'quiz-result-blender-lighting',
+        nextBtnId: 'next-btn-blender-lighting',
+        nextHref: 'camera_render.php',
+        storageKey: 'blender_lighting_passed',
+        answers: { q1: 'b', q2: 'a', q3: 'c' }
+    });
+}
+
+function checkBlenderRenderQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-render',
+        resultId: 'quiz-result-blender-render',
+        nextBtnId: 'next-btn-blender-render',
+        nextHref: 'room_stage_1_shell.php',
+        storageKey: 'blender_render_passed',
+        answers: { q1: 'c', q2: 'b', q3: 'a' }
+    });
+}
+
+function checkBlenderRoomShellQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-room-shell',
+        resultId: 'quiz-result-blender-room-shell',
+        nextBtnId: 'next-btn-blender-room-shell',
+        nextHref: 'room_stage_2_furniture.php',
+        storageKey: 'blender_room_shell_passed',
+        answers: { q1: 'b', q2: 'a', q3: 'c' }
+    });
+}
+
+function checkBlenderRoomFurnitureQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-room-furniture',
+        resultId: 'quiz-result-blender-room-furniture',
+        nextBtnId: 'next-btn-blender-room-furniture',
+        nextHref: 'room_stage_3_materials_light.php',
+        storageKey: 'blender_room_furniture_passed',
+        answers: { q1: 'a', q2: 'c', q3: 'b' }
+    });
+}
+
+function checkBlenderRoomLightQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-room-light',
+        resultId: 'quiz-result-blender-room-light',
+        nextBtnId: 'next-btn-blender-room-light',
+        nextHref: 'final_test.php',
+        storageKey: 'blender_room_light_passed',
+        answers: { q1: 'b', q2: 'a', q3: 'c' }
+    });
+}
+
+// Проверка итогового теста[cite: 4]
 function checkFinalTest() {
-    const answers = {
+    const isBlender = document.body.getAttribute('data-module') === 'blender' ||
+        window.location.pathname.includes('/pages/blender/');
+
+    const answers = isBlender ? {
+        q1: 'b', q2: 'a', q3: 'c', q4: 'b', q5: 'a',
+        q6: 'c', q7: 'b', q8: 'a', q9: 'c', q10: 'b',
+        q11: 'a', q12: 'c', q13: 'b', q14: 'a', q15: 'c',
+        q16: 'b', q17: 'a', q18: 'c', q19: 'b', q20: 'a'
+    } : {
         q1: 'b', q2: 'b', q3: 'c', q4: 'a', q5: 'b',
         q6: 'b', q7: 'b', q8: 'b', q9: 'a', q10: 'a',
         q11: 'b', q12: 'b', q13: 'a', q14: 'b', q15: 'a',
@@ -669,20 +878,28 @@ function checkFinalTest() {
     let resultHTML = '';
     
     if (passed) {
+        const moduleTitle = isBlender ? 'Blender' : 'КОМПАС-3D';
         resultHTML = '<h3>Поздравляем! Тест успешно пройден!</h3>' +
             '<div class="score">' + score + ' из ' + total + ' (' + percent + '%)</div>' +
-            '<p class="message">Вы отлично усвоили материал модуля "КОМПАС-3D" и готовы переходить к следующему разделу.</p>';
+            '<p class="message">Вы отлично усвоили материал модуля "' + moduleTitle + '" и готовы переходить к следующему разделу.</p>';
         resultDiv.className = 'success';
         
-        localStorage.setItem('compass3d_module_completed', 'true');
-        localStorage.setItem('compass3d_test_score', percent);
+        if (isBlender) {
+            localStorage.setItem('blender_module_completed', 'true');
+            localStorage.setItem('blender_test_score', percent);
+        } else {
+            localStorage.setItem('compass3d_module_completed', 'true');
+            localStorage.setItem('compass3d_test_score', percent);
+        }
         
-        // Разблокируем кнопку "На главную"
+        // Разблокируем кнопку "На главную"[cite: 4]
         const homeBtn = document.getElementById('home-btn-test');
         if (homeBtn) {
             homeBtn.classList.remove('disabled');
             homeBtn.href = '../../index.php';
         }
+
+        updateSidebarProgress();
     } else {
         resultHTML = '<h3>Тест не пройден</h3>' +
             '<div class="score">' + score + ' из ' + total + ' (' + percent + '%)</div>' +
@@ -721,9 +938,9 @@ function getAnswerText(question, value) {
     return label.textContent.trim();
 }
 
-// Боковая панель навигации
+// Боковая панель навигации[cite: 4]
 
-// Сворачивание/разворачивание панели
+// Сворачивание/разворачивание панели[cite: 4]
 const sidebarToggle = document.getElementById('sidebar-toggle');
 const sidebar = document.getElementById('sidebar-nav');
 
@@ -735,18 +952,39 @@ if (sidebarToggle && sidebar) {
     });
 }
 
-// Отслеживание прогресса и подсветка ссылок
+// Отслеживание прогресса и подсветка ссылок[cite: 4]
 function updateSidebarProgress() {
     const navLinks = document.querySelectorAll('.nav-link');
     if (navLinks.length === 0) return;
+
+    const isBlender = document.body.getAttribute('data-module') === 'blender' ||
+        window.location.pathname.includes('/pages/blender/');
     
-    const pages = [
+    const pages = isBlender ? [
+        'intro', 'interface', 'transforms', 'mesh', 'modifiers',
+        'collections', 'materials', 'lighting', 'render',
+        'room_shell', 'room_furniture', 'room_light', 'final_test'
+    ] : [
         'interface', 'sketch', 'primitives', 'dimensions',
         'constraints', 'extrude', 'revolve', 'cuts',
         'fillets', 'patterns', 'assemblies', 'export', 'final_test'
     ];
     
-    const progressKeys = {
+    const progressKeys = isBlender ? {
+        'intro': 'blender_intro_passed',
+        'interface': 'blender_interface_passed',
+        'transforms': 'blender_transforms_passed',
+        'mesh': 'blender_mesh_passed',
+        'modifiers': 'blender_modifiers_passed',
+        'collections': 'blender_collections_passed',
+        'materials': 'blender_materials_passed',
+        'lighting': 'blender_lighting_passed',
+        'render': 'blender_render_passed',
+        'room_shell': 'blender_room_shell_passed',
+        'room_furniture': 'blender_room_furniture_passed',
+        'room_light': 'blender_room_light_passed',
+        'final_test': 'blender_module_completed'
+    } : {
         'interface': 'quiz_interface_passed',
         'sketch': 'quiz_sketch_passed',
         'primitives': 'quiz_primitives_passed',
@@ -764,25 +1002,26 @@ function updateSidebarProgress() {
     
     const currentPath = window.location.pathname;
     
-    // 1. Находим индекс текущей страницы
+    // 1. Находим индекс текущей страницы[cite: 4]
     let currentIndex = -1;
     navLinks.forEach((link, index) => {
-        const href = link.getAttribute('href');
+        const href = link.getAttribute('data-href') || link.getAttribute('href');
         link.classList.remove('active', 'locked', 'completed');
-        if (currentPath.includes(href)) {
+        if (href && href !== '#' && currentPath.includes(href)) {
             currentIndex = index;
             link.classList.add('active');
         }
     });
     
-    // 2. Разблокируем всё до текущей страницы включительно
-    // 3. Блокируем всё после текущей, если предыдущая не пройдена
+    // 2. Разблокируем всё до текущей страницы включительно[cite: 4]
+    // 3. Блокируем всё после текущей, если предыдущая не пройдена[cite: 4]
     let completedCount = 0;
     
     pages.forEach((pageKey, index) => {
         const link = document.querySelector(`.nav-link[data-page="${pageKey}"]`);
         if (!link) return;
-        
+
+        const targetHref = link.getAttribute('data-href') || link.getAttribute('href');
         const storageKey = progressKeys[pageKey];
         const isPassed = storageKey ? localStorage.getItem(storageKey) === 'true' : false;
         
@@ -791,12 +1030,14 @@ function updateSidebarProgress() {
             completedCount++;
         }
         
-        // Разблокируем: если индекс <= текущего ИЛИ страница пройдена
+        // Разблокируем: если индекс <= текущего ИЛИ страница пройдена[cite: 4]
         if (index <= currentIndex || isPassed) {
             link.classList.remove('locked');
-            link.href = link.getAttribute('href') || link.dataset.href || link.getAttribute('data-href');
+            if (targetHref && targetHref !== '#') {
+                link.href = targetHref;
+            }
         } else {
-            // Блокируем только если предыдущая не пройдена
+            // Блокируем только если предыдущая не пройдена[cite: 4]
             const prevKey = pages[index - 1];
             const prevPassed = prevKey && progressKeys[prevKey] 
                 ? localStorage.getItem(progressKeys[prevKey]) === 'true' 
@@ -807,11 +1048,14 @@ function updateSidebarProgress() {
                 link.href = '#';
             } else {
                 link.classList.remove('locked');
+                if (targetHref && targetHref !== '#') {
+                    link.href = targetHref;
+                }
             }
         }
     });
     
-    // 4. Обновляем прогресс-бар
+    // 4. Обновляем прогресс-бар[cite: 4]
     const progressBar = document.getElementById('module-progress-bar');
     const progressText = document.getElementById('module-progress-text');
     
@@ -822,6 +1066,5 @@ function updateSidebarProgress() {
     }
 }
 
-// Запускаем при загрузке страницы
+// Запускаем при загрузке страницы[cite: 4]
 document.addEventListener('DOMContentLoaded', updateSidebarProgress);
-
