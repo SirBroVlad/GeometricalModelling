@@ -72,6 +72,42 @@ include '../../includes/header.php';
             <p>Перед добавлением <strong>Mirror</strong> или <strong>Bevel</strong> проверьте, что опорная точка (<em>Origin</em>) находится там, где нужно (например, по центру симметрии), а масштаб объекта применён через <kbd>Ctrl + A → Scale</kbd> – так ширина фаски и зеркальное отражение не будут искажены.</p>
         </div>
     </section>
+
+    <section class="content-section">
+        <h3>Мини-тест: Модификаторы</h3>
+        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
+
+        <div class="quiz-block" id="quiz-blender-modifiers">
+            <div class="quiz-question">
+                <p><strong>1. Какой модификатор плавно подразделяет полигоны и сглаживает сетку?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Solidify</label>
+                <label><input type="radio" name="q1" value="b"> Subdivision Surface</label>
+                <label><input type="radio" name="q1" value="c"> Array</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Какой модификатор придаёт толщину плоским или однослойным поверхностям?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Solidify</label>
+                <label><input type="radio" name="q2" value="b"> Mirror</label>
+                <label><input type="radio" name="q2" value="c"> Bevel</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. В каком порядке вычисляются модификаторы в стеке?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Снизу вверх</label>
+                <label><input type="radio" name="q3" value="b"> Одновременно без порядка</label>
+                <label><input type="radio" name="q3" value="c"> Сверху вниз</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkBlenderModifiersQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-modifiers"></div>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="edit_mode_mesh.php" class="btn">Режим редактирования меша</a>
+        <a href="#" id="next-btn-blender-modifiers" class="btn disabled">Коллекции и Origin</a>
+    </nav>
 </div>
 
 <?php include '../../includes/footer.php'; ?>
