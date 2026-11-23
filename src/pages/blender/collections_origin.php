@@ -90,6 +90,42 @@ include '../../includes/header.php';
             <p>Если нужно вращать элемент вокруг определённого края или шарнира, перейдите в <strong>Edit Mode</strong>, выделите нужные вершины или ребро, нажмите <kbd>Shift + S → Cursor to Selected</kbd>, вернитесь в <strong>Object Mode</strong> и выберите <kbd>ПКМ → Set Origin → Origin to 3D Cursor</kbd>.</p>
         </div>
     </section>
+
+    <section class="content-section">
+        <h3>Мини-тест: Коллекции и Origin</h3>
+        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
+
+        <div class="quiz-block" id="quiz-blender-collections">
+            <div class="quiz-question">
+                <p><strong>1. Какая клавиша в Object Mode открывает меню перемещения выделенных объектов в коллекцию?</strong></p>
+                <label><input type="radio" name="q1" value="a"> C</label>
+                <label><input type="radio" name="q1" value="b"> M</label>
+                <label><input type="radio" name="q1" value="c"> G</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Какое сочетание клавиш открывает круговое меню привязок 3D-курсора и выделения?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Ctrl + A</label>
+                <label><input type="radio" name="q2" value="b"> Alt + R</label>
+                <label><input type="radio" name="q2" value="c"> Shift + S</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Что определяет опорная точка (Origin) объекта в Blender?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Локальный центр координат, вокруг которого объект вращается и масштабируется</label>
+                <label><input type="radio" name="q3" value="b"> Максимальное количество полигонов при рендере</label>
+                <label><input type="radio" name="q3" value="c"> Направление основного источника освещения сцены</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkBlenderCollectionsQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-collections"></div>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="modifiers.php" class="btn">Модификаторы</a>
+        <a href="#" id="next-btn-blender-collections" class="btn disabled">Материалы и шейдеры</a>
+    </nav>
 </div>
 
 <?php include '../../includes/footer.php'; ?>
