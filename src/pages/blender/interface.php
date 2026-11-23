@@ -30,7 +30,7 @@ include '../../includes/header.php';
             <li><strong>Приближение / отдаление (Zoom)</strong> – крутить колёсико мыши или нажать <code>Ctrl + СКМ</code> и вести мышь вверх/вниз.</li>
             <li><strong>Вид с осей и ортографический режим</strong> – клавиши Numpad (<code>1</code> – спереди, <code>3</code> – справа, <code>7</code> – сверху, <code>5</code> – перспективный/ортографический режим) или гизмо осей в правом верхнем углу вьюпорта.</li>
         </ul>
-        
+
         <h3>Горячие клавиши навигации и отображения</h3>
         <table class="hotkeys-table">
             <thead>
@@ -68,6 +68,19 @@ include '../../includes/header.php';
                 </tr>
             </tbody>
         </table>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Знакомство с интерфейсом Blender</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/c87e7a309cd27f760e97d24d5491000a/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 1. Обзор окон, панелей и навигации в 3D-вьюпорте Blender</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Практический совет</h4>
+            <p>Если на клавиатуре нет цифрового блока (Numpad), откройте <strong>Edit → Preferences → Input</strong> и включите опцию <strong>Emulate Numpad</strong> – тогда переключать виды спереди, сбоку и сверху можно обычными верхними цифрами.</p>
+        </div>
     </section>
 </div>
 
