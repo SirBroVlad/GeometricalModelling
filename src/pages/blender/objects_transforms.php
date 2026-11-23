@@ -80,6 +80,42 @@ include '../../includes/header.php';
             <p>Перед тем как ставить мебель на пол в практическом проекте комнаты, проверьте значение <strong>Scale</strong> в боковой панели <kbd>N</kbd> (вкладка <em>Item</em>) – если там не единицы, примените <strong>Scale</strong> через <kbd>Ctrl + A</kbd>, чтобы толщина ножек, полок и фасок вела себя предсказуемо.</p>
         </div>
     </section>
+
+    <section class="content-section">
+        <h3>Мини-тест: Объекты и трансформации</h3>
+        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
+
+        <div class="quiz-block" id="quiz-blender-transforms">
+            <div class="quiz-question">
+                <p><strong>1. Какая клавиша запускает перемещение объекта в 3D-вьюпорте Blender?</strong></p>
+                <label><input type="radio" name="q1" value="a"> G</label>
+                <label><input type="radio" name="q1" value="b"> R</label>
+                <label><input type="radio" name="q1" value="c"> S</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Какое сочетание клавиш применяет масштаб и поворот объекта, возвращая Scale к 1.0?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Alt + G</label>
+                <label><input type="radio" name="q2" value="b"> Ctrl + A</label>
+                <label><input type="radio" name="q2" value="c"> Shift + S</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Какая ось в Blender отвечает за высоту (направление вверх / вниз)?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Ось X</label>
+                <label><input type="radio" name="q3" value="b"> Ось Y</label>
+                <label><input type="radio" name="q3" value="c"> Ось Z</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkBlenderTransformsQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-transforms"></div>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="interface.php" class="btn">Интерфейс и навигация</a>
+        <a href="#" id="next-btn-blender-transforms" class="btn disabled">Режим редактирования меша</a>
+    </nav>
 </div>
 
 <?php include '../../includes/footer.php'; ?>
