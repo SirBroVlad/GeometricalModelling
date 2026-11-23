@@ -1,5 +1,7 @@
-<?php 
+<?php
 $currentPage = basename($_SERVER['PHP_SELF']);
+$requestUri = $_SERVER['REQUEST_URI'] ?? '';
+$isBlenderModule = (strpos($requestUri, '/pages/blender/') !== false) || (isset($moduleName) && $moduleName === 'blender');
 $showSidebar = ($currentPage !== 'index.php');
 ?>
 <!DOCTYPE html>
@@ -10,17 +12,34 @@ $showSidebar = ($currentPage !== 'index.php');
     <title><?php echo $pageTitle ?? 'Геометрическое моделирование'; ?></title>
     <link rel="stylesheet" href="/css/main.css">
 </head>
-<body>
+<body data-module="<?php echo $isBlenderModule ? 'blender' : 'compass3d'; ?>">
     <?php if ($showSidebar): ?>
     <aside class="sidebar-nav" id="sidebar-nav">
         <div class="sidebar-header">
-            <h3>Прогресс модуля по КОМПАС-3D</h3>
+            <h3><?php echo $isBlenderModule ? 'Прогресс модуля по Blender' : 'Прогресс модуля по КОМПАС-3D'; ?></h3>
             <div class="progress-container">
                 <div class="progress-bar" id="module-progress-bar" style="width: 0%;"></div>
             </div>
             <p class="progress-text" id="module-progress-text">0% пройдено</p>
         </div>
-        
+
+        <?php if ($isBlenderModule): ?>
+        <nav class="sidebar-links">
+            <a href="intro.php" data-href="intro.php" class="nav-link" data-page="intro">Введение в Blender</a>
+            <a href="interface.php" data-href="interface.php" class="nav-link locked" data-page="interface">Интерфейс и навигация</a>
+            <a href="objects_transforms.php" data-href="objects_transforms.php" class="nav-link locked" data-page="transforms">Объекты и трансформации</a>
+            <a href="edit_mode_mesh.php" data-href="edit_mode_mesh.php" class="nav-link locked" data-page="mesh">Режим редактирования меша</a>
+            <a href="modifiers.php" data-href="modifiers.php" class="nav-link locked" data-page="modifiers">Модификаторы</a>
+            <a href="collections_origin.php" data-href="collections_origin.php" class="nav-link locked" data-page="collections">Коллекции и Origin</a>
+            <a href="materials_shading.php" data-href="materials_shading.php" class="nav-link locked" data-page="materials">Материалы и шейдеры</a>
+            <a href="lighting_world.php" data-href="lighting_world.php" class="nav-link locked" data-page="lighting">Освещение и мир</a>
+            <a href="camera_render.php" data-href="camera_render.php" class="nav-link locked" data-page="render">Камера и рендер</a>
+            <a href="room_stage_1_shell.php" data-href="room_stage_1_shell.php" class="nav-link locked" data-page="room_shell">Практика: коробка комнаты</a>
+            <a href="room_stage_2_furniture.php" data-href="room_stage_2_furniture.php" class="nav-link locked" data-page="room_furniture">Практика: мебель и детали</a>
+            <a href="room_stage_3_materials_light.php" data-href="room_stage_3_materials_light.php" class="nav-link locked" data-page="room_light">Практика: свет и рендер</a>
+            <a href="final_test.php" data-href="final_test.php" class="nav-link locked" data-page="final_test">Итоговое тестирование</a>
+        </nav>
+        <?php else: ?>
         <nav class="sidebar-links">
             <a href="interface.php" data-href="interface.php" class="nav-link" data-page="interface">Интерфейс</a>
             <a href="sketch-basics.php" data-href="sketch-basics.php" class="nav-link locked" data-page="sketch">Основы эскизов</a>
@@ -36,9 +55,10 @@ $showSidebar = ($currentPage !== 'index.php');
             <a href="export_import.php" data-href="export_import.php" class="nav-link locked" data-page="export">Экспорт и импорт</a>
             <a href="final_test.php" data-href="final_test.php" class="nav-link locked" data-page="final_test">Итоговое тестирование</a>
         </nav>
-        
+        <?php endif; ?>
+
         <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Свернуть панель">
-            <span>&lt;</span>
+            <span><</span>
         </button>
     </aside>
     <div class="main-content-wrapper">
@@ -58,8 +78,4 @@ $showSidebar = ($currentPage !== 'index.php');
             </nav>
         </div>
     </header>
-    <main class="site-main"></main>
-    <?php if ($showSidebar): ?>
-    </div>
-    <?php endif; ?>
-</body>
+    <main class="site-main">
