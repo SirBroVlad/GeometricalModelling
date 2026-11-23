@@ -82,6 +82,42 @@ include '../../includes/header.php';
             <p>Если на клавиатуре нет цифрового блока (Numpad), откройте <strong>Edit → Preferences → Input</strong> и включите опцию <strong>Emulate Numpad</strong> – тогда переключать виды спереди, сбоку и сверху можно обычными верхними цифрами.</p>
         </div>
     </section>
+
+    <section class="content-section">
+        <h3>Мини-тест: Интерфейс и навигация</h3>
+        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
+
+        <div class="quiz-block" id="quiz-blender-interface">
+            <div class="quiz-question">
+                <p><strong>1. Какое редакторное окно отвечает за древовидный список всех объектов и коллекций в сцене?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Properties</label>
+                <label><input type="radio" name="q1" value="b"> Outliner</label>
+                <label><input type="radio" name="q1" value="c"> Timeline</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Какое сочетание клавиш смещает камеру вбок / вверх-вниз (панорамирование) в 3D-вьюпорте?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Ctrl + СКМ</label>
+                <label><input type="radio" name="q2" value="b"> Alt + СКМ</label>
+                <label><input type="radio" name="q2" value="c"> Shift + СКМ</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Какая клавиша позволяет быстро сменить режим отображения вьюпорта (например, каркас или солид)?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Z</label>
+                <label><input type="radio" name="q3" value="b"> G</label>
+                <label><input type="radio" name="q3" value="c"> R</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkBlenderInterfaceQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-interface"></div>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="intro.php" class="btn">Введение в Blender</a>
+        <a href="#" id="next-btn-blender-interface" class="btn disabled">Объекты и трансформации</a>
+    </nav>
 </div>
 
 <?php include '../../includes/footer.php'; ?>
