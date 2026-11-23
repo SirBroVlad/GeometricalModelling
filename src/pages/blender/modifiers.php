@@ -25,6 +25,52 @@ include '../../includes/header.php';
             <li><strong>Solidify</strong> – придаёт толщину плоским или однослойным поверхностям, превращая оболочку в объёмную стенку с заданным смещением.</li>
             <li><strong>Array</strong> – создаёт линейный или радиальный массив копий объекта/сетки с настройкой смещения и количества экземпляров.</li>
         </ul>
+
+        <h3>Работа со стеком и быстрые действия</h3>
+        <table class="hotkeys-table">
+            <thead>
+                <tr>
+                    <th>Операция / элемент</th>
+                    <th>Как выполнить</th>
+                    <th>Зачем нужно</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Применение модификатора к сетке</td>
+                    <td><kbd>Ctrl + A</kbd> над модификатором (в Object Mode)</td>
+                    <td>Превращает результат модификатора в реальную геометрию объекта</td>
+                </tr>
+                <tr>
+                    <td>Временное отключение во вьюпорте</td>
+                    <td>Иконка монитора в шапке модификатора</td>
+                    <td>Позволяет оценить исходную сетку или разгрузить вьюпорт</td>
+                </tr>
+                <tr>
+                    <td>Перемещение по стеку</td>
+                    <td>Перетаскивание за «ручки» в шапке модификатора</td>
+                    <td>Меняет последовательность расчёта операций сверху вниз</td>
+                </tr>
+                <tr>
+                    <td>Сглаживание сетки с Subdivision Surface</td>
+                    <td>Shade Smooth + Subdivision Surface</td>
+                    <td>Даёт ровные блики без видимых граней полигонов</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Модификаторы и стек в Blender</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/4dbf689dafdd69c9d550729e9abcb7e6/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 4. Принцип работы стека модификаторов и базовые модификаторы моделирования</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Практический совет</h4>
+            <p>Перед добавлением <strong>Mirror</strong> или <strong>Bevel</strong> проверьте, что опорная точка (<em>Origin</em>) находится там, где нужно (например, по центру симметрии), а масштаб объекта применён через <kbd>Ctrl + A → Scale</kbd> – так ширина фаски и зеркальное отражение не будут искажены.</p>
+        </div>
     </section>
 </div>
 
