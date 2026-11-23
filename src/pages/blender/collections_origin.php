@@ -38,6 +38,57 @@ include '../../includes/header.php';
             <img src="/images/blender/origin_point_cursor.png" alt="Положение опорной точки Origin и 3D-курсора в Blender">
             <p class="img-caption">Рисунок 2. Опорная точка Origin и работа с 3D-курсором при вращении и привязках</p>
         </div>
+
+        <h3>Горячие клавиши для коллекций и Origin</h3>
+        <table class="hotkeys-table">
+            <thead>
+                <tr>
+                    <th>Действие</th>
+                    <th>Сочетание / команда</th>
+                    <th>Назначение</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Переместить объект в коллекцию</td>
+                    <td><kbd>M</kbd> (в Object Mode)</td>
+                    <td>Быстрая сортировка выделенных объектов по коллекциям</td>
+                </tr>
+                <tr>
+                    <td>Связать объект с дополнительной коллекцией</td>
+                    <td><kbd>Shift + M</kbd></td>
+                    <td>Объект одновременно присутствует в двух коллекциях без дублирования геометрии</td>
+                </tr>
+                <tr>
+                    <td>Меню привязок курсора и выделения</td>
+                    <td><kbd>Shift + S</kbd></td>
+                    <td>Перемещение 3D-курсора к выделенному элементу или в центр координат</td>
+                </tr>
+                <tr>
+                    <td>Перенос опорной точки Origin</td>
+                    <td><kbd>ПКМ → Set Origin</kbd></td>
+                    <td>Смена центра вращения и масштабирования объекта</td>
+                </tr>
+                <tr>
+                    <td>Режим прямого сдвига Origin</td>
+                    <td><kbd>Ctrl + .</kbd></td>
+                    <td>Позволяет двигать и вращать только опорную точку, не сдвигая саму сетку</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Коллекции, Origin и 3D-курсор</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/2fccd6c95e0d2962673a7af291043354/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 5. Порядок в Outliner, управление коллекциями и настройка опорной точки Origin</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Практический совет</h4>
+            <p>Если нужно вращать элемент вокруг определённого края или шарнира, перейдите в <strong>Edit Mode</strong>, выделите нужные вершины или ребро, нажмите <kbd>Shift + S → Cursor to Selected</kbd>, вернитесь в <strong>Object Mode</strong> и выберите <kbd>ПКМ → Set Origin → Origin to 3D Cursor</kbd>.</p>
+        </div>
     </section>
 </div>
 
