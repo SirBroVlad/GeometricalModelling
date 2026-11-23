@@ -1,4 +1,4 @@
-// Блокировка кнопки при загрузке страницы[cite: 4]
+// Блокировка кнопки при загрузке страницы
 document.addEventListener('DOMContentLoaded', function() {
     const nextBtn = document.getElementById('next-btn');
     if (nextBtn) {
@@ -76,18 +76,18 @@ function evaluateMiniQuiz(options) {
     }
 }
 
-// Проверка теста на странице interface.php[cite: 4]
+// Проверка теста на странице interface.php
 function checkQuiz() {
     const answers = {
         q1: 'b',
         q2: 'a',
         q3: 'c'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`input[name="${question}"]:checked`);
         if (!selected) {
@@ -98,25 +98,24 @@ function checkQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result');
     const nextBtn = document.getElementById('next-btn');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_interface_passed', 'true');
-        
+
         resultDiv.className = 'quiz-result show success';
-        
-        // Разблокируем кнопку[cite: 4]
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'sketch-basics.php';
@@ -127,17 +126,17 @@ function checkQuiz() {
     }
 }
 
-// Проверка теста на странице sketch-basics.php[cite: 4]
+// Проверка теста на странице sketch-basics.php
 function checkSketchQuiz() {
     const answers = {
         q1: 'b',
         q2: 'c'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`input[name="${question}"]:checked`);
         if (!selected) {
@@ -148,23 +147,23 @@ function checkSketchQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-sketch');
     const nextBtn = document.getElementById('next-btn-sketch');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_sketch_passed', 'true');
         resultDiv.className = 'quiz-result show success';
-        
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'primitives.php';
@@ -175,18 +174,18 @@ function checkSketchQuiz() {
     }
 }
 
-// Проверка теста на странице primitives.php[cite: 4]
+// Проверка теста на странице primitives.php
 function checkPrimitivesQuiz() {
     const answers = {
-        q1: 'b', // Прямоугольник[cite: 4]
-        q2: 'b', // Центр и радиус[cite: 4]
-        q3: 'c'  // Многоугольник[cite: 4]
+        q1: 'b',
+        q2: 'b',
+        q3: 'c'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`input[name="${question}"]:checked`);
         if (!selected) {
@@ -197,23 +196,23 @@ function checkPrimitivesQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-primitives');
     const nextBtn = document.getElementById('next-btn-primitives');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_primitives_passed', 'true');
         resultDiv.className = 'quiz-result show success';
-        
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'dimensions.php';
@@ -224,18 +223,18 @@ function checkPrimitivesQuiz() {
     }
 }
 
-// Проверка теста на странице dimensions.php[cite: 4]
+// Проверка теста на странице dimensions.php
 function checkDimensionsQuiz() {
     const answers = {
-        q1: 'b', // ⌀ (диаметр)[cite: 4]
-        q2: 'b', // Модель автоматически обновляется[cite: 4]
-        q3: 'b'  // Диаметр может быть от 49.9 до 50.1 мм[cite: 4]
+        q1: 'b',
+        q2: 'b',
+        q3: 'b'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`input[name="${question}"]:checked`);
         if (!selected) {
@@ -246,23 +245,23 @@ function checkDimensionsQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-dimensions');
     const nextBtn = document.getElementById('next-btn-dimensions');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_dimensions_passed', 'true');
         resultDiv.className = 'quiz-result show success';
-        
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'constraints.php';
@@ -273,18 +272,18 @@ function checkDimensionsQuiz() {
     }
 }
 
-// Проверка первого теста (проверочный, без разблокировки)[cite: 4]
+// Проверка первого теста
 function checkConstraintsQuiz1() {
     const answers = {
-        q1: 'b', // Параллельность[cite: 4]
-        q2: 'b', // Эскиз определен[cite: 4]
-        q3: 'a'  // Концентричность[cite: 4]
+        q1: 'b',
+        q2: 'b',
+        q3: 'a'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`#quiz-constraints-1 input[name="${question}"]:checked`);
         if (!selected) {
@@ -295,17 +294,17 @@ function checkConstraintsQuiz1() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-constraints-1');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%).`;
         localStorage.setItem('quiz_constraints_passed', 'true');
@@ -316,18 +315,18 @@ function checkConstraintsQuiz1() {
     }
 }
 
-// Проверка второго теста (основной, с разблокировкой перехода)[cite: 4]
+// Проверка второго теста
 function checkConstraintsQuiz() {
     const answers = {
-        q1: 'b', // Черный[cite: 4]
-        q2: 'a', // Коллинеарность[cite: 4]
-        q3: 'b'  // Ошибка[cite: 4]
+        q1: 'b',
+        q2: 'a',
+        q3: 'b'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`#quiz-constraints input[name="${question}"]:checked`);
         if (!selected) {
@@ -338,23 +337,23 @@ function checkConstraintsQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-constraints');
     const nextBtn = document.getElementById('next-btn-constraints');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_constraints_passed', 'true');
         resultDiv.className = 'quiz-result show success';
-        
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'extrude.php';
@@ -365,18 +364,18 @@ function checkConstraintsQuiz() {
     }
 }
 
-// Проверка теста на странице extrude.php[cite: 4]
+// Проверка теста на странице extrude.php
 function checkExtrudeQuiz() {
     const answers = {
-        q1: 'b', // Замкнутый контур[cite: 4]
-        q2: 'b', // Полое тело[cite: 4]
-        q3: 'b'  // Симметричное выдавливание[cite: 4]
+        q1: 'b',
+        q2: 'b',
+        q3: 'b'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`#quiz-extrude input[name="${question}"]:checked`);
         if (!selected) {
@@ -387,23 +386,23 @@ function checkExtrudeQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-extrude');
     const nextBtn = document.getElementById('next-btn-extrude');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_extrude_passed', 'true');
         resultDiv.className = 'quiz-result show success';
-        
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'revolve.php';
@@ -414,18 +413,18 @@ function checkExtrudeQuiz() {
     }
 }
 
-// Проверка теста на странице revolve.php[cite: 4]
+// Проверка теста на странице revolve.php
 function checkRevolveQuiz() {
     const answers = {
-        q1: 'b', // Осевая линия[cite: 4]
-        q2: 'b', // Строго по одну сторону от оси[cite: 4]
-        q3: 'c'  // 360 градусов[cite: 4]
+        q1: 'b',
+        q2: 'b',
+        q3: 'c'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`#quiz-revolve input[name="${question}"]:checked`);
         if (!selected) {
@@ -436,23 +435,23 @@ function checkRevolveQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-revolve');
     const nextBtn = document.getElementById('next-btn-revolve');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_revolve_passed', 'true');
         resultDiv.className = 'quiz-result show success';
-        
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'cuts_holes.php';
@@ -463,18 +462,18 @@ function checkRevolveQuiz() {
     }
 }
 
-// Проверка теста на странице cuts_holes.php[cite: 4]
+// Проверка теста на странице cuts_holes.php
 function checkCutsQuiz() {
     const answers = {
-        q1: 'b', // Вырез проходит через всю деталь[cite: 4]
-        q2: 'b', // Вычесть[cite: 4]
-        q3: 'c'  // Стандартные крепежные отверстия по ЕСКД[cite: 4]
+        q1: 'b',
+        q2: 'b',
+        q3: 'c'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`#quiz-cuts input[name="${question}"]:checked`);
         if (!selected) {
@@ -485,23 +484,23 @@ function checkCutsQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-cuts');
     const nextBtn = document.getElementById('next-btn-cuts');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_cuts_passed', 'true');
         resultDiv.className = 'quiz-result show success';
-        
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'fillets_chamfers.php';
@@ -512,7 +511,7 @@ function checkCutsQuiz() {
     }
 }
 
-// Логика аккордеона[cite: 4]
+// Логика аккордеона
 document.querySelectorAll('.accordion-header').forEach(button => {
     button.addEventListener('click', () => {
         const content = button.nextElementSibling;
@@ -525,18 +524,18 @@ document.querySelectorAll('.accordion-header').forEach(button => {
     });
 });
 
-// Проверка теста на странице fillets_chamfers.php[cite: 4]
+// Проверка теста на странице fillets_chamfers.php
 function checkFilletsQuiz() {
     const answers = {
-        q1: 'b', // Два параметра[cite: 4]
-        q2: 'c', // В самом конце[cite: 4]
-        q3: 'a'  // Обрезает соседние грани[cite: 4]
+        q1: 'b',
+        q2: 'c',
+        q3: 'a'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`#quiz-fillets input[name="${question}"]:checked`);
         if (!selected) {
@@ -547,23 +546,23 @@ function checkFilletsQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-fillets');
     const nextBtn = document.getElementById('next-btn-fillets');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_fillets_passed', 'true');
         resultDiv.className = 'quiz-result show success';
-        
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'patterns.php';
@@ -574,18 +573,18 @@ function checkFilletsQuiz() {
     }
 }
 
-// Проверка теста на странице patterns.php[cite: 4]
+// Проверка теста на странице patterns.php
 function checkPatternsQuiz() {
     const answers = {
-        q1: 'b', // Концентрическая окружность[cite: 4]
-        q2: 'b', // Все копии автоматически обновятся[cite: 4]
-        q3: 'a'  // Угол 360 градусов[cite: 4]
+        q1: 'b',
+        q2: 'b',
+        q3: 'a'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`#quiz-patterns input[name="${question}"]:checked`);
         if (!selected) {
@@ -596,23 +595,23 @@ function checkPatternsQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-patterns');
     const nextBtn = document.getElementById('next-btn-patterns');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_patterns_passed', 'true');
         resultDiv.className = 'quiz-result show success';
-        
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'assemblies.php';
@@ -623,7 +622,7 @@ function checkPatternsQuiz() {
     }
 }
 
-// Интерактивность для SVG-схемы сборки[cite: 4]
+// Интерактивность для SVG-схемы
 document.querySelectorAll('.assembly-part').forEach(part => {
     part.addEventListener('mouseenter', function() {
         const title = this.getAttribute('data-part');
@@ -631,7 +630,7 @@ document.querySelectorAll('.assembly-part').forEach(part => {
         const tooltip = document.getElementById('assembly-tooltip');
         const tooltipTitle = document.getElementById('tooltip-title');
         const tooltipInfo = document.getElementById('tooltip-info');
-        
+
         if (tooltip && tooltipTitle && tooltipInfo) {
             tooltipTitle.textContent = title;
             tooltipInfo.textContent = info;
@@ -639,18 +638,18 @@ document.querySelectorAll('.assembly-part').forEach(part => {
     });
 });
 
-// Проверка теста на странице assemblies.php[cite: 4]
+// Проверка теста на странице assemblies.php
 function checkAssembliesQuiz() {
     const answers = {
-        q1: 'b', // Деталь или подсборка[cite: 4]
-        q2: 'b', // 6 степеней свободы[cite: 4]
-        q3: 'c'  // Соосность[cite: 4]
+        q1: 'b',
+        q2: 'b',
+        q3: 'c'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`#quiz-assemblies input[name="${question}"]:checked`);
         if (!selected) {
@@ -661,23 +660,23 @@ function checkAssembliesQuiz() {
             score++;
         }
     }
-    
+
     const resultDiv = document.getElementById('quiz-result-assemblies');
     const nextBtn = document.getElementById('next-btn-assemblies');
-    
+
     if (!allAnswered) {
         resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
         resultDiv.className = 'quiz-result show fail';
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
-    
+
     if (score === total) {
         resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
         localStorage.setItem('quiz_assemblies_passed', 'true');
         resultDiv.className = 'quiz-result show success';
-        
+
         if (nextBtn) {
             nextBtn.classList.remove('disabled');
             nextBtn.href = 'export_import.php';
@@ -760,9 +759,31 @@ function checkBlenderMaterialsQuiz() {
         containerId: 'quiz-blender-materials',
         resultId: 'quiz-result-blender-materials',
         nextBtnId: 'next-btn-blender-materials',
-        nextHref: 'lighting_world.php',
+        nextHref: 'uv_textures.php',
         storageKey: 'blender_materials_passed',
         answers: { q1: 'a', q2: 'b', q3: 'c' }
+    });
+}
+
+function checkBlenderUvTexturesQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-uv-textures',
+        resultId: 'quiz-result-blender-uv-textures',
+        nextBtnId: 'next-btn-blender-uv-textures',
+        nextHref: 'geometry_nodes.php',
+        storageKey: 'blender_uv_textures_passed',
+        answers: { q1: 'b', q2: 'a', q3: 'c' }
+    });
+}
+
+function checkBlenderGeometryNodesQuiz() {
+    evaluateMiniQuiz({
+        containerId: 'quiz-blender-geometry-nodes',
+        resultId: 'quiz-result-blender-geometry-nodes',
+        nextBtnId: 'next-btn-blender-geometry-nodes',
+        nextHref: 'lighting_world.php',
+        storageKey: 'blender_geometry_nodes_passed',
+        answers: { q1: 'c', q2: 'b', q3: 'a' }
     });
 }
 
@@ -782,46 +803,13 @@ function checkBlenderRenderQuiz() {
         containerId: 'quiz-blender-render',
         resultId: 'quiz-result-blender-render',
         nextBtnId: 'next-btn-blender-render',
-        nextHref: 'room_stage_1_shell.php',
+        nextHref: 'final_test.php',
         storageKey: 'blender_render_passed',
         answers: { q1: 'c', q2: 'b', q3: 'a' }
     });
 }
 
-function checkBlenderRoomShellQuiz() {
-    evaluateMiniQuiz({
-        containerId: 'quiz-blender-room-shell',
-        resultId: 'quiz-result-blender-room-shell',
-        nextBtnId: 'next-btn-blender-room-shell',
-        nextHref: 'room_stage_2_furniture.php',
-        storageKey: 'blender_room_shell_passed',
-        answers: { q1: 'b', q2: 'a', q3: 'c' }
-    });
-}
-
-function checkBlenderRoomFurnitureQuiz() {
-    evaluateMiniQuiz({
-        containerId: 'quiz-blender-room-furniture',
-        resultId: 'quiz-result-blender-room-furniture',
-        nextBtnId: 'next-btn-blender-room-furniture',
-        nextHref: 'room_stage_3_materials_light.php',
-        storageKey: 'blender_room_furniture_passed',
-        answers: { q1: 'a', q2: 'c', q3: 'b' }
-    });
-}
-
-function checkBlenderRoomLightQuiz() {
-    evaluateMiniQuiz({
-        containerId: 'quiz-blender-room-light',
-        resultId: 'quiz-result-blender-room-light',
-        nextBtnId: 'next-btn-blender-room-light',
-        nextHref: 'final_test.php',
-        storageKey: 'blender_room_light_passed',
-        answers: { q1: 'b', q2: 'a', q3: 'c' }
-    });
-}
-
-// Проверка итогового теста[cite: 4]
+// Проверка итогового теста
 function checkFinalTest() {
     const isBlender = document.body.getAttribute('data-module') === 'blender' ||
         window.location.pathname.includes('/pages/blender/');
@@ -837,12 +825,12 @@ function checkFinalTest() {
         q11: 'b', q12: 'b', q13: 'a', q14: 'b', q15: 'a',
         q16: 'b', q17: 'b', q18: 'b', q19: 'b', q20: 'b'
     };
-    
+
     let score = 0;
     let total = Object.keys(answers).length;
     let allAnswered = true;
     let errors = [];
-    
+
     for (let question in answers) {
         const selected = document.querySelector(`input[name="${question}"]:checked`);
         if (!selected) {
@@ -861,9 +849,9 @@ function checkFinalTest() {
             });
         }
     }
-    
+
     const resultDiv = document.getElementById('final-test-result');
-    
+
     if (!allAnswered) {
         resultDiv.innerHTML = '<h3>Внимание!</h3><p class="message">Пожалуйста, ответьте на все 20 вопросов перед завершением теста.</p>';
         resultDiv.className = 'fail';
@@ -871,19 +859,19 @@ function checkFinalTest() {
         resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
     }
-    
+
     const percent = Math.round((score / total) * 100);
     const passed = percent >= 80;
-    
+
     let resultHTML = '';
-    
+
     if (passed) {
         const moduleTitle = isBlender ? 'Blender' : 'КОМПАС-3D';
         resultHTML = '<h3>Поздравляем! Тест успешно пройден!</h3>' +
             '<div class="score">' + score + ' из ' + total + ' (' + percent + '%)</div>' +
             '<p class="message">Вы отлично усвоили материал модуля "' + moduleTitle + '" и готовы переходить к следующему разделу.</p>';
         resultDiv.className = 'success';
-        
+
         if (isBlender) {
             localStorage.setItem('blender_module_completed', 'true');
             localStorage.setItem('blender_test_score', percent);
@@ -891,8 +879,7 @@ function checkFinalTest() {
             localStorage.setItem('compass3d_module_completed', 'true');
             localStorage.setItem('compass3d_test_score', percent);
         }
-        
-        // Разблокируем кнопку "На главную"[cite: 4]
+
         const homeBtn = document.getElementById('home-btn-test');
         if (homeBtn) {
             homeBtn.classList.remove('disabled');
@@ -906,7 +893,7 @@ function checkFinalTest() {
             '<p class="message">Для успешного завершения модуля необходимо набрать минимум 80% (16 из 20 правильных ответов). Рекомендуем повторить материал и пройти тест снова.</p>';
         resultDiv.className = 'fail';
     }
-    
+
     if (errors.length > 0) {
         resultHTML += '<div class="error-review"><h4>Разбор ошибок (' + errors.length + ' неправильных ответов):</h4>';
         errors.forEach(function(error) {
@@ -920,11 +907,11 @@ function checkFinalTest() {
         });
         resultHTML += '</div>';
     }
-    
+
     resultDiv.innerHTML = resultHTML;
     resultDiv.style.display = 'block';
     resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    
+
     const submitBtn = document.querySelector('button[onclick="checkFinalTest()"]');
     if (submitBtn) {
         submitBtn.disabled = true;
@@ -938,9 +925,9 @@ function getAnswerText(question, value) {
     return label.textContent.trim();
 }
 
-// Боковая панель навигации[cite: 4]
+// Боковая панель навигации
 
-// Сворачивание/разворачивание панели[cite: 4]
+// Сворачивание/разворачивание панели
 const sidebarToggle = document.getElementById('sidebar-toggle');
 const sidebar = document.getElementById('sidebar-nav');
 
@@ -952,24 +939,24 @@ if (sidebarToggle && sidebar) {
     });
 }
 
-// Отслеживание прогресса и подсветка ссылок[cite: 4]
+// Отслеживание прогресса и подсветка ссылок
 function updateSidebarProgress() {
     const navLinks = document.querySelectorAll('.nav-link');
     if (navLinks.length === 0) return;
 
     const isBlender = document.body.getAttribute('data-module') === 'blender' ||
         window.location.pathname.includes('/pages/blender/');
-    
+
     const pages = isBlender ? [
         'intro', 'interface', 'transforms', 'mesh', 'modifiers',
-        'collections', 'materials', 'lighting', 'render',
-        'room_shell', 'room_furniture', 'room_light', 'final_test'
+        'collections', 'materials', 'uv_textures', 'geometry_nodes',
+        'lighting', 'render', 'final_test'
     ] : [
         'interface', 'sketch', 'primitives', 'dimensions',
         'constraints', 'extrude', 'revolve', 'cuts',
         'fillets', 'patterns', 'assemblies', 'export', 'final_test'
     ];
-    
+
     const progressKeys = isBlender ? {
         'intro': 'blender_intro_passed',
         'interface': 'blender_interface_passed',
@@ -978,11 +965,10 @@ function updateSidebarProgress() {
         'modifiers': 'blender_modifiers_passed',
         'collections': 'blender_collections_passed',
         'materials': 'blender_materials_passed',
+        'uv_textures': 'blender_uv_textures_passed',
+        'geometry_nodes': 'blender_geometry_nodes_passed',
         'lighting': 'blender_lighting_passed',
         'render': 'blender_render_passed',
-        'room_shell': 'blender_room_shell_passed',
-        'room_furniture': 'blender_room_furniture_passed',
-        'room_light': 'blender_room_light_passed',
         'final_test': 'blender_module_completed'
     } : {
         'interface': 'quiz_interface_passed',
@@ -999,10 +985,10 @@ function updateSidebarProgress() {
         'export': null,
         'final_test': 'compass3d_module_completed'
     };
-    
+
     const currentPath = window.location.pathname;
-    
-    // 1. Находим индекс текущей страницы[cite: 4]
+
+    // 1. Находим индекс текущей страницы
     let currentIndex = -1;
     navLinks.forEach((link, index) => {
         const href = link.getAttribute('data-href') || link.getAttribute('href');
@@ -1012,11 +998,11 @@ function updateSidebarProgress() {
             link.classList.add('active');
         }
     });
-    
-    // 2. Разблокируем всё до текущей страницы включительно[cite: 4]
-    // 3. Блокируем всё после текущей, если предыдущая не пройдена[cite: 4]
+
+    // 2. Разблокируем всё до текущей страницы включительно
+    // 3. Блокируем всё после текущей, если предыдущая не пройдена
     let completedCount = 0;
-    
+
     pages.forEach((pageKey, index) => {
         const link = document.querySelector(`.nav-link[data-page="${pageKey}"]`);
         if (!link) return;
@@ -1024,25 +1010,23 @@ function updateSidebarProgress() {
         const targetHref = link.getAttribute('data-href') || link.getAttribute('href');
         const storageKey = progressKeys[pageKey];
         const isPassed = storageKey ? localStorage.getItem(storageKey) === 'true' : false;
-        
+
         if (isPassed) {
             link.classList.add('completed');
             completedCount++;
         }
-        
-        // Разблокируем: если индекс <= текущего ИЛИ страница пройдена[cite: 4]
+
         if (index <= currentIndex || isPassed) {
             link.classList.remove('locked');
             if (targetHref && targetHref !== '#') {
                 link.href = targetHref;
             }
         } else {
-            // Блокируем только если предыдущая не пройдена[cite: 4]
             const prevKey = pages[index - 1];
-            const prevPassed = prevKey && progressKeys[prevKey] 
-                ? localStorage.getItem(progressKeys[prevKey]) === 'true' 
+            const prevPassed = prevKey && progressKeys[prevKey]
+                ? localStorage.getItem(progressKeys[prevKey]) === 'true'
                 : false;
-            
+
             if (!prevPassed && index > 0) {
                 link.classList.add('locked');
                 link.href = '#';
@@ -1054,11 +1038,11 @@ function updateSidebarProgress() {
             }
         }
     });
-    
-    // 4. Обновляем прогресс-бар[cite: 4]
+
+    // 4. Обновляем прогресс-бар
     const progressBar = document.getElementById('module-progress-bar');
     const progressText = document.getElementById('module-progress-text');
-    
+
     if (progressBar && progressText) {
         const percent = Math.round((completedCount / pages.length) * 100);
         progressBar.style.width = percent + '%';
@@ -1066,5 +1050,5 @@ function updateSidebarProgress() {
     }
 }
 
-// Запускаем при загрузке страницы[cite: 4]
+// Запускаем при загрузке страницы
 document.addEventListener('DOMContentLoaded', updateSidebarProgress);
