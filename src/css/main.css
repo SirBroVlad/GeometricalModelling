@@ -780,3 +780,116 @@ button[onclick="checkFinalTest()"]:hover {
         right: -40px;
     }
 }
+
+/* ===== Дополнения под модуль Blender (палитра: графит + оранжевый акцент) ===== */
+body[data-module="blender"] {
+    background: #f2f3f5;
+    color: #1f242d;
+}
+
+body[data-module="blender"] .site-header,
+body[data-module="blender"] .site-footer,
+body[data-module="blender"] .sidebar-nav,
+body[data-module="blender"] .sidebar-toggle {
+    background: #1d2026;
+    border-color: #323742;
+}
+
+body[data-module="blender"] .sidebar-header {
+    border-bottom-color: #323742;
+}
+
+body[data-module="blender"] .progress-container {
+    background: #252932;
+}
+
+body[data-module="blender"] .progress-bar {
+    background: linear-gradient(90deg, #ea7600, #3fb950);
+}
+
+body[data-module="blender"] .main-nav a:hover,
+body[data-module="blender"] .sidebar-toggle:hover {
+    color: #ea7600;
+}
+
+body[data-module="blender"] .nav-link:hover,
+body[data-module="blender"] .sidebar-toggle:hover {
+    background: #252932;
+    border-left-color: #ea7600;
+}
+
+body[data-module="blender"] .nav-link.active {
+    background: #ea7600;
+    border-left-color: #ffffff;
+}
+
+body[data-module="blender"] .nav-link.completed {
+    color: #3fb950 !important;
+    border-left-color: #2ea043 !important;
+}
+
+body[data-module="blender"] .btn,
+body[data-module="blender"] .hotkeys-table kbd {
+    background: #ea7600;
+}
+
+body[data-module="blender"] .btn:hover {
+    background: #cc6600;
+}
+
+body[data-module="blender"] .hotkeys-table th,
+body[data-module="blender"] .hero h2,
+body[data-module="blender"] .section-card h3,
+body[data-module="blender"] .content-section h2,
+body[data-module="blender"] .content-section h3,
+body[data-module="blender"] .info-block h4,
+body[data-module="blender"] .accordion-header,
+body[data-module="blender"] .assembly-tooltip h4 {
+    color: #1f242d;
+}
+
+body[data-module="blender"] .hotkeys-table th {
+    background: #252932;
+    color: #f0f3f8;
+}
+
+body[data-module="blender"] .content-section h2 {
+    border-bottom-color: #ea7600;
+}
+
+body[data-module="blender"] .quiz-block {
+    border-color: #ea7600;
+}
+
+body[data-module="blender"] .quiz-question label:hover,
+body[data-module="blender"] .final-quiz-question label:hover {
+    color: #ea7600;
+    border-color: #ea7600;
+}
+
+body[data-module="blender"] .info-block {
+    background: #fff4eb;
+    border-left-color: #ea7600;
+}
+
+body[data-module="blender"] .assembly-tooltip {
+    border-left-color: #ea7600;
+}
+
+body[data-module="blender"] .assembly-part:hover rect,
+body[data-module="blender"] .assembly-part:hover polygon,
+body[data-module="blender"] .assembly-part:hover ellipse {
+    stroke: #ea7600;
+}
+
+body[data-module="blender"] .final-quiz-question:hover {
+    border-color: #ea7600;
+    box-shadow: 0 2px 8px rgba(234, 118, 0, 0.14);
+}
+
+@media (max-width: 768px) {
+    body[data-module="blender"] .main-content-wrapper {
+        margin-left: 0;
+        max-width: 100%;
+    }
+}
