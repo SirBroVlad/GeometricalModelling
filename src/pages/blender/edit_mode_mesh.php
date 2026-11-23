@@ -104,11 +104,55 @@ include '../../includes/header.php';
             </tbody>
         </table>
 
+        <div class="media-block video-block">
+            <h3>Видеоурок: Режим редактирования меша и инструменты сетки</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/985c081ad5979eeda524f10b1fc35c5a/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 3. Работа с вершинами, рёбрами, гранями, экструзией, фасками и петлевыми разрезами</p>
+        </div>
+
         <div class="info-block">
             <h4>Практический совет</h4>
             <p>Если после выдавливания или ручной правки сетки появились «лишние» наложенные друг на друга вершины, выделите всё (<kbd>A</kbd> в <strong>Edit Mode</strong>), нажмите <kbd>M → By Distance</kbd> и проверьте количество удалённых дублей в нижней строке статуса – это избавит от артефактов при сглаживании и рендере.</p>
         </div>
     </section>
+
+    <section class="content-section">
+        <h3>Мини-тест: Режим редактирования меша</h3>
+        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
+
+        <div class="quiz-block" id="quiz-blender-mesh">
+            <div class="quiz-question">
+                <p><strong>1. Какая клавиша переключает выделение элементов сетки на грани (Face) в Edit Mode?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Клавиша 1</label>
+                <label><input type="radio" name="q1" value="b"> Клавиша 2</label>
+                <label><input type="radio" name="q1" value="c"> Клавиша 3</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Какое сочетание клавиш создаёт петлевой разрез (Loop Cut) по кольцу квадов?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Ctrl + B</label>
+                <label><input type="radio" name="q2" value="b"> Ctrl + R</label>
+                <label><input type="radio" name="q2" value="c"> Alt + G</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Какая клавиша запускает экструдирование (выдавливание) выбранных элементов сетки?</strong></p>
+                <label><input type="radio" name="q3" value="a"> E</label>
+                <label><input type="radio" name="q3" value="b"> I</label>
+                <label><input type="radio" name="q3" value="c"> M</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkBlenderMeshQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-mesh"></div>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="objects_transforms.php" class="btn">Объекты и трансформации</a>
+        <a href="#" id="next-btn-blender-mesh" class="btn disabled">Модификаторы</a>
+    </nav>
 </div>
 
 <?php include '../../includes/footer.php'; ?>
