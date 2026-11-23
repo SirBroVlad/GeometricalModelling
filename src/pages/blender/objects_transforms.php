@@ -28,6 +28,57 @@ include '../../includes/header.php';
             <li><strong>Масштабирование (Scale)</strong> – нажать <kbd>S</kbd>, выбрать ось при необходимости и задать коэффициент масштаба или размер.</li>
             <li><strong>Отмена или сброс</strong> – <kbd>ПКМ</kbd> во время трансформации отменяет текущее действие, а <kbd>Alt + G</kbd>, <kbd>Alt + R</kbd>, <kbd>Alt + S</kbd> сбрасывают перемещение, поворот или масштаб объекта.</li>
         </ul>
+
+        <h3>Горячие клавиши трансформаций и привязок</h3>
+        <table class="hotkeys-table">
+            <thead>
+                <tr>
+                    <th>Действие</th>
+                    <th>Сочетание / клавиша</th>
+                    <th>Зачем используется</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Перемещение / вращение / масштаб</td>
+                    <td><kbd>G</kbd> / <kbd>R</kbd> / <kbd>S</kbd></td>
+                    <td>Базовые операции с объектами и элементами сетки в сцене</td>
+                </tr>
+                <tr>
+                    <td>Фиксация трансформации вдоль оси</td>
+                    <td><kbd>X</kbd>, <kbd>Y</kbd>, <kbd>Z</kbd></td>
+                    <td>Точное движение или поворот строго по одной координатной оси</td>
+                </tr>
+                <tr>
+                    <td>Применение масштаба и поворота</td>
+                    <td><kbd>Ctrl + A</kbd></td>
+                    <td>Сброс накопленного масштаба к <code>1.0</code> перед моделированием и модификаторами</td>
+                </tr>
+                <tr>
+                    <td>Временная привязка (Snap)</td>
+                    <td><kbd>Ctrl</kbd> во время <kbd>G</kbd> / <kbd>R</kbd> / <kbd>S</kbd></td>
+                    <td>Пошаговый поворот, шаг сетки или привязка к элементам сцены</td>
+                </tr>
+                <tr>
+                    <td>Сброс положения / поворота / масштаба</td>
+                    <td><kbd>Alt + G</kbd> / <kbd>Alt + R</kbd> / <kbd>Alt + S</kbd></td>
+                    <td>Быстрый возврат объекта к исходным параметрам трансформации</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Объекты, оси и трансформации в Blender</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/985c081ad5979eeda524f10b1fc35c5a/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 2. Практика перемещения, вращения, масштабирования и применения трансформаций</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Практический совет</h4>
+            <p>Перед тем как ставить мебель на пол в практическом проекте комнаты, проверьте значение <strong>Scale</strong> в боковой панели <kbd>N</kbd> (вкладка <em>Item</em>) – если там не единицы, примените <strong>Scale</strong> через <kbd>Ctrl + A</kbd>, чтобы толщина ножек, полок и фасок вела себя предсказуемо.</p>
+        </div>
     </section>
 </div>
 
