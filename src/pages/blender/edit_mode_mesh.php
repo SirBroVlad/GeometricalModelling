@@ -31,6 +31,42 @@ include '../../includes/header.php';
             <li><strong>Объединение вершин (Merge, <kbd>M</kbd>)</strong> – стягивает выделенные вершины в центр, курсор или по дистанции (<em>By Distance</em>), помогая убирать дубликаты и лишние точки.</li>
         </ul>
 
+        <h3>Интерактивная схема элементов полигональной сетки</h3>
+        <p>Наведите курсор на элементы схемы, чтобы посмотреть описание каждого компонента меша в режиме редактирования:</p>
+
+        <div class="assembly-diagram">
+            <svg viewBox="0 0 420 300" class="assembly-svg">
+
+                <g class="assembly-part" data-part="Грань (Face – клавиша 3)" data-info="Плоскость между рёбрами сетки. Выделение граней удобно для экструзии (E), вставки грани (I) и назначения отдельных материалов.">
+                    <polygon points="100,85 250,55 320,165 170,205" fill="#ea7600" fill-opacity="0.28" stroke="#1d2026" stroke-width="2"/>
+                    <text x="210" y="135" text-anchor="middle" fill="#1f242d" font-size="14" font-weight="bold">Грань (Face)</text>
+                </g>
+
+                <g class="assembly-part" data-part="Петлевой разрез / Loop (Ctrl + R / Alt + ЛКМ)" data-info="Непрерывная цепочка рёбер или полигонов по кольцу квадов. Создаётся через Ctrl + R и выделяется целиком по Alt + ЛКМ.">
+                    <line x1="175" y1="70" x2="245" y2="185" stroke="#2ea043" stroke-width="4" stroke-dasharray="6,4"/>
+                    <text x="275" y="100" fill="#2ea043" font-size="12" font-weight="bold">Loop cut</text>
+                </g>
+
+                <g class="assembly-part" data-part="Ребро (Edge – клавиша 2)" data-info="Отрезок между двумя вершинами. По рёбрам строятся фаски (Ctrl + B), петлевые разрезы (Ctrl + R) и отмечаются швы (Seams).">
+                    <line x1="100" y1="85" x2="250" y2="55" stroke="#1d2026" stroke-width="5"/>
+                    <text x="165" y="45" text-anchor="middle" fill="#1f242d" font-size="13" font-weight="bold">Ребро (Edge)</text>
+                </g>
+
+                <g class="assembly-part" data-part="Вершина (Vertex – клавиша 1)" data-info="Узловая точка сетки в 3D-пространстве. Перемещение вершин меняет контур модели, а через M можно объединять близкие точки.">
+                    <circle cx="100" cy="85" r="7" fill="#ea7600" stroke="#1d2026" stroke-width="2"/>
+                    <circle cx="250" cy="55" r="7" fill="#ea7600" stroke="#1d2026" stroke-width="2"/>
+                    <circle cx="320" cy="165" r="7" fill="#ea7600" stroke="#1d2026" stroke-width="2"/>
+                    <circle cx="170" cy="205" r="7" fill="#ea7600" stroke="#1d2026" stroke-width="2"/>
+                    <text x="115" y="240" fill="#1f242d" font-size="13" font-weight="bold">Вершины (Vertices)</text>
+                </g>
+            </svg>
+
+            <div class="assembly-tooltip" id="assembly-tooltip">
+                <h4 id="tooltip-title">Наведите на элемент сетки</h4>
+                <p id="tooltip-info">Наведите курсор на вершину, ребро, грань или линию разреза на схеме, чтобы увидеть подсказку.</p>
+            </div>
+        </div>
+
         <div class="info-block">
             <h4>Практический совет</h4>
             <p>Если после выдавливания или ручной правки сетки появились «лишние» наложенные друг на друга вершины, выделите всё (<kbd>A</kbd> в <strong>Edit Mode</strong>), нажмите <kbd>M → By Distance</kbd> и проверьте количество удалённых дублей в нижней строке статуса – это избавит от артефактов при сглаживании и рендере.</p>
