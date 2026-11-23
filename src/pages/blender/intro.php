@@ -42,6 +42,37 @@ include '../../includes/header.php';
         </div>
     </section>
 
+    <section class="content-section">
+        <h3>Мини-тест: Введение в Blender</h3>
+        <p>Ответьте на все вопросы, чтобы разблокировать переход к следующему разделу:</p>
+
+        <div class="quiz-block" id="quiz-blender-intro">
+            <div class="quiz-question">
+                <p><strong>1. Какой лицензией распространяется Blender?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Только платной коммерческой лицензией</label>
+                <label><input type="radio" name="q1" value="b"> Бесплатно, с открытым исходным кодом</label>
+                <label><input type="radio" name="q1" value="c"> Только в виде браузерной подписки</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Какие задачи можно решать в Blender?</strong></p>
+                <label><input type="radio" name="q2" value="a"> 3D-моделирование, работу с материалами, освещение, анимацию и рендеринг</label>
+                <label><input type="radio" name="q2" value="b"> Только разработку конструкторских чертежей по ЕСКД</label>
+                <label><input type="radio" name="q2" value="c"> Только редактирование растровых фотографий</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Что станет практическим итогом в завершающих уроках этого модуля?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Модель автомобиля с ДВС</label>
+                <label><input type="radio" name="q3" value="b"> Печатная плата</label>
+                <label><input type="radio" name="q3" value="c"> Трёхмерная комната с мебелью, материалами, светом и рендером</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkBlenderIntroQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-intro"></div>
+        </div>
+    </section>
+
     <nav class="section-nav">
         <a href="/" class="btn">На главную</a>
         <a href="#" id="next-btn-blender-intro" class="btn disabled">Интерфейс и навигация</a>
