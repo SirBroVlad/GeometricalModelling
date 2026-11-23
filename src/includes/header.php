@@ -25,18 +25,17 @@ $showSidebar = ($currentPage !== 'index.php');
 
         <?php if ($isBlenderModule): ?>
         <nav class="sidebar-links">
-            <a href="intro.php" data-href="intro.php" class="nav-link" data-page="intro">Введение в Blender</a>
-            <a href="interface.php" data-href="interface.php" class="nav-link locked" data-page="interface">Интерфейс и навигация</a>
-            <a href="objects_transforms.php" data-href="objects_transforms.php" class="nav-link locked" data-page="transforms">Объекты и трансформации</a>
-            <a href="edit_mode_mesh.php" data-href="edit_mode_mesh.php" class="nav-link locked" data-page="mesh">Режим редактирования меша</a>
-            <a href="modifiers.php" data-href="modifiers.php" class="nav-link locked" data-page="modifiers">Модификаторы</a>
-            <a href="collections_origin.php" data-href="collections_origin.php" class="nav-link locked" data-page="collections">Коллекции и Origin</a>
-            <a href="materials_shading.php" data-href="materials_shading.php" class="nav-link locked" data-page="materials">Материалы и шейдеры</a>
-            <a href="lighting_world.php" data-href="lighting_world.php" class="nav-link locked" data-page="lighting">Освещение и мир</a>
-            <a href="camera_render.php" data-href="camera_render.php" class="nav-link locked" data-page="render">Камера и рендер</a>
-            <a href="room_stage_1_shell.php" data-href="room_stage_1_shell.php" class="nav-link locked" data-page="room_shell">Практика: коробка комнаты</a>
-            <a href="room_stage_2_furniture.php" data-href="room_stage_2_furniture.php" class="nav-link locked" data-page="room_furniture">Практика: мебель и детали</a>
-            <a href="room_stage_3_materials_light.php" data-href="room_stage_3_materials_light.php" class="nav-link locked" data-page="room_light">Практика: свет и рендер</a>
+            <li><a href="/pages/blender/intro.php" class="nav-link" data-page="intro" data-href="/pages/blender/intro.php">Введение в Blender</a></li>
+            <li><a href="/pages/blender/interface.php" class="nav-link" data-page="interface" data-href="/pages/blender/interface.php">Интерфейс и навигация</a></li>
+            <li><a href="/pages/blender/objects_transforms.php" class="nav-link" data-page="transforms" data-href="/pages/blender/objects_transforms.php">Объекты и трансформации</a></li>
+            <li><a href="/pages/blender/edit_mode_mesh.php" class="nav-link" data-page="mesh" data-href="/pages/blender/edit_mode_mesh.php">Режим редактирования меша</a></li>
+            <li><a href="/pages/blender/modifiers.php" class="nav-link" data-page="modifiers" data-href="/pages/blender/modifiers.php">Модификаторы</a></li>
+            <li><a href="/pages/blender/collections_origin.php" class="nav-link" data-page="collections" data-href="/pages/blender/collections_origin.php">Коллекции и Origin</a></li>
+            <li><a href="/pages/blender/materials_shading.php" class="nav-link" data-page="materials" data-href="/pages/blender/materials_shading.php">Материалы и шейдеры</a></li>
+            <li><a href="/pages/blender/uv_textures.php" class="nav-link" data-page="uv_textures" data-href="/pages/blender/uv_textures.php">UV-развёртка и текстуры</a></li>
+            <li><a href="/pages/blender/geometry_nodes.php" class="nav-link" data-page="geometry_nodes" data-href="/pages/blender/geometry_nodes.php">Geometry Nodes</a></li>
+            <li><a href="/pages/blender/lighting_world.php" class="nav-link" data-page="lighting" data-href="/pages/blender/lighting_world.php">Освещение и мир</a></li>
+            <li><a href="/pages/blender/camera_render.php" class="nav-link" data-page="render" data-href="/pages/blender/camera_render.php">Камера и рендер</a></li>
             <a href="final_test.php" data-href="final_test.php" class="nav-link locked" data-page="final_test">Итоговое тестирование</a>
         </nav>
         <?php else: ?>
