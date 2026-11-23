@@ -36,7 +36,6 @@ include '../../includes/header.php';
 
         <div class="assembly-diagram">
             <svg viewBox="0 0 420 300" class="assembly-svg">
-
                 <g class="assembly-part" data-part="Грань (Face – клавиша 3)" data-info="Плоскость между рёбрами сетки. Выделение граней удобно для экструзии (E), вставки грани (I) и назначения отдельных материалов.">
                     <polygon points="100,85 250,55 320,165 170,205" fill="#ea7600" fill-opacity="0.28" stroke="#1d2026" stroke-width="2"/>
                     <text x="210" y="135" text-anchor="middle" fill="#1f242d" font-size="14" font-weight="bold">Грань (Face)</text>
@@ -66,6 +65,44 @@ include '../../includes/header.php';
                 <p id="tooltip-info">Наведите курсор на вершину, ребро, грань или линию разреза на схеме, чтобы увидеть подсказку.</p>
             </div>
         </div>
+
+        <h3>Горячие клавиши режима редактирования</h3>
+        <table class="hotkeys-table">
+            <thead>
+                <tr>
+                    <th>Действие</th>
+                    <th>Клавиши</th>
+                    <th>Назначение</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Переключение Object / Edit Mode</td>
+                    <td><kbd>Tab</kbd></td>
+                    <td>Вход в редактирование сетки и возврат к объекту</td>
+                </tr>
+                <tr>
+                    <td>Выбор вершин / рёбер / граней</td>
+                    <td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td>
+                    <td>Быстрое переключение режима выделения элементов сетки</td>
+                </tr>
+                <tr>
+                    <td>Выделение петли рёбер или граней</td>
+                    <td><kbd>Alt + ЛКМ</kbd></td>
+                    <td>Выбор целого ряда квадов или контура по сетке</td>
+                </tr>
+                <tr>
+                    <td>Экструдирование / фаска / разрез</td>
+                    <td><kbd>E</kbd> / <kbd>Ctrl + B</kbd> / <kbd>Ctrl + R</kbd></td>
+                    <td>Выдавливание, скругление рёбер и добавление петель</td>
+                </tr>
+                <tr>
+                    <td>Вставка грани / слияние вершин</td>
+                    <td><kbd>I</kbd> / <kbd>M</kbd></td>
+                    <td>Отступ внутри грани и объединение точек (в том числе By Distance)</td>
+                </tr>
+            </tbody>
+        </table>
 
         <div class="info-block">
             <h4>Практический совет</h4>
