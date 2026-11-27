@@ -99,6 +99,19 @@ include '../../includes/header.php';
                 </div>
             </div>
         </div>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Основы Geometry Nodes и расстановка экземпляров</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/b2b850a61d01295c9eb63d6bb18838cf/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 8. Дерево узлов Geometry Nodes, точки и работа с экземплярами</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Практический совет</h4>
+            <p>Пока вы настраиваете расстановку и параметры, не спешите подключать <strong>Realize Instances</strong> – экземпляры экономят память, а переводить их в реальную сетку стоит только перед экспортом или модификаторами, которым нужна цельная геометрия.</p>
+        </div>
     </section>
 </div>
 
