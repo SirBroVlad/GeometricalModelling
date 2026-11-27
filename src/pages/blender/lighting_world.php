@@ -139,27 +139,27 @@ include '../../includes/header.php';
         <div class="quiz-block" id="quiz-blender-lighting-world">
             <div class="quiz-question">
                 <p><strong>1. Какой тип источника света даёт параллельные лучи и имитирует удалённый дневной свет?</strong></p>
-                <label><input type="radio" name="q1" value="a"> Sun</label>
-                <label><input type="radio" name="q1" value="b"> Point</label>
-                <label><input type="radio" name="q1" value="c"> Spot</label>
+                <label><input type="radio" name="lw_q1" value="a" data-correct="1"> Sun</label>
+                <label><input type="radio" name="lw_q1" value="b"> Point</label>
+                <label><input type="radio" name="lw_q1" value="c"> Spot</label>
             </div>
 
             <div class="quiz-question">
                 <p><strong>2. Где настраивается фоновое освещение окружения и карты HDRI?</strong></p>
-                <label><input type="radio" name="q2" value="a"> Во вкладке Modifiers</label>
-                <label><input type="radio" name="q2" value="b"> Во вкладке World Properties и узле Background (World)</label>
-                <label><input type="radio" name="q2" value="c"> В редакторе UV Editor</label>
+                <label><input type="radio" name="lw_q2" value="a"> Во вкладке Modifiers</label>
+                <label><input type="radio" name="lw_q2" value="b" data-correct="1"> Во вкладке World Properties и узле Background (World)</label>
+                <label><input type="radio" name="lw_q2" value="c"> В редакторе UV Editor</label>
             </div>
 
             <div class="quiz-question">
                 <p><strong>3. Какая роль в схеме трёх источников света отвечает за отделение силуэта объекта от фона?</strong></p>
-                <label><input type="radio" name="q3" value="a"> Rim / Back Light (контровой свет)</label>
-                <label><input type="radio" name="q3" value="b"> Fill Light (заполняющий свет)</label>
-                <label><input type="radio" name="q3" value="c"> Bevel Weight</label>
+                <label><input type="radio" name="lw_q3" value="a" data-correct="1"> Rim / Back Light (контровой свет)</label>
+                <label><input type="radio" name="lw_q3" value="b"> Fill Light (заполняющий свет)</label>
+                <label><input type="radio" name="lw_q3" value="c"> Bevel Weight</label>
             </div>
 
-            <button type="button" class="btn quiz-check" onclick="checkBlenderLightingWorldQuiz()">Проверить ответы</button>
-            <div class="quiz-result" id="quiz-result-blender-lighting-world"></div>
+            <button type="button" class="btn quiz-check" id="btn-check-lighting-world">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-lighting-world" style="display: block; min-height: 24px; margin-top: 12px; padding: 8px 12px; border-radius: 6px; background: #1d2128; color: #e6ecf5;"></div>
         </div>
     </section>
 
@@ -170,7 +170,54 @@ include '../../includes/header.php';
 </div>
 
 <script>
-(function() {
+document.addEventListener('click', function(e) {
+    const btn = e.target.closest('#btn-check-lighting-world');
+    if (!btn) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const quizEl = document.getElementById('quiz-blender-lighting-world');
+    const resultEl = document.getElementById('quiz-result-blender-lighting-world');
+    const nextBtn = document.getElementById('next-btn-blender-lighting-world');
+    if (!quizEl || !resultEl) return;
+
+    const questions = quizEl.querySelectorAll('.quiz-question');
+    let score = 0;
+    let answered = 0;
+
+    questions.forEach(function(q) {
+        const checked = q.querySelector('input[type="radio"]:checked');
+        if (checked) {
+            answered++;
+            if (checked.getAttribute('data-correct') === '1') {
+                score++;
+            }
+        }
+    });
+
+    if (answered < questions.length) {
+        resultEl.style.color = '#ffb84d';
+        resultEl.textContent = 'Ответьте на все вопросы (отвечено ' + answered + ' из ' + questions.length + ').';
+        return;
+    }
+
+    if (score === questions.length) {
+        resultEl.style.color = '#56e36e';
+        resultEl.textContent = 'Отлично! Правильных ответов: ' + score + ' из ' + questions.length + '. Раздел пройден.';
+        if (nextBtn) {
+            nextBtn.classList.remove('disabled');
+            nextBtn.style.pointerEvents = 'auto';
+            nextBtn.style.opacity = '1';
+            nextBtn.href = 'camera_render.php';
+        }
+    } else {
+        resultEl.style.color = '#ff8c66';
+        resultEl.textContent = 'Правильных ответов: ' + score + ' из ' + questions.length + '. Проверьте ответы и попробуйте ещё раз.';
+    }
+}, true);
+
+document.addEventListener('DOMContentLoaded', function() {
     const modeBtns = document.querySelectorAll('.light-mode-btn');
     const softBtns = document.querySelectorAll('.light-soft-btn');
     const powBtns = document.querySelectorAll('.light-pow-btn');
@@ -287,7 +334,7 @@ include '../../includes/header.php';
     }));
 
     renderStand();
-})();
+});
 </script>
 
 <?php include '../../includes/footer.php'; ?>
