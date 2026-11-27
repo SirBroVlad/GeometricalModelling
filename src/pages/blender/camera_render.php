@@ -91,99 +91,36 @@ include '../../includes/header.php';
             <h4>Практический совет</h4>
             <p>Сначала проверьте ракурс, свет и композицию на пониженном проценте разрешения (например, 50%) или в <em>Eevee</em>, а на финальный рендер в <em>Cycles</em> с нужным числом сэмплов и <em>Denoising</em> переходите только когда сцена уже собрана.</p>
         </div>
-    </section>
 
-    <section class="content-section">
-        <h3>Мини-тест: Камера и рендер</h3>
-        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
-
-        <div class="quiz-block" id="quiz-blender-render">
-            <div class="quiz-question">
-                <p><strong>1. Какая клавиша переключает вид вьюпорта в вид из активной камеры?</strong></p>
-                <label><input type="radio" name="q1" value="a"> Numpad 0</label>
-                <label><input type="radio" name="q1" value="b"> Numpad 5</label>
-                <label><input type="radio" name="q1" value="c"> Tab</label>
-            </div>
-
-            <div class="quiz-question">
-                <p><strong>2. Какой движок рендера использует трассировку лучей для физически точных отражений, преломлений и теней?</strong></p>
-                <label><input type="radio" name="q2" value="a"> Eevee</label>
-                <label><input type="radio" name="q2" value="b"> Cycles</label>
-                <label><input type="radio" name="q2" value="c"> Grease Pencil</label>
-            </div>
-
-            <div class="quiz-question">
-                <p><strong>3. Что позволяет сохранить картинку с прозрачным фоном без потери качества?</strong></p>
-                <label><input type="radio" name="q3" value="a"> Формат PNG с каналом RGBA</label>
-                <label><input type="radio" name="q3" value="b"> Увеличение Passepartout до 1.0</label>
-                <label><input type="radio" name="q3" value="c"> Отключение Denoising</label>
-            </div>
-
-            <button type="button" class="btn quiz-check" onclick="checkBlenderRenderSectionQuiz()">Проверить ответы</button>
-            <div class="quiz-result" id="quiz-result-blender-render"></div>
+        <div style="margin-top: 28px; padding: 24px 28px; border-radius: 12px; border: 2px solid #ff9900; background: linear-gradient(135deg, rgba(255, 153, 0, 0.18), rgba(255, 184, 77, 0.06)); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);">
+            <div style="font-size: 0.85em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ff9900; margin-bottom: 6px;">Теоретический курс пройден</div>
+            <h3 style="margin: 0 0 10px 0; font-size: 1.45em;">Поздравляем – вся теория по модулю Blender освоена!</h3>
+            <p style="margin: 0 0 10px 0;">Вы прошли полный цикл от знакомства с Blender, интерфейса, трансформаций и редактирования меша до модификаторов, коллекций и Origin, материалов, UV-развёртки, Geometry Nodes, света и финального рендера.</p>
+            <p style="margin: 0; font-weight: 600;">Впереди финальный рубеж – большой тест по всему курсу. Нажмите кнопку <strong>«Финальный тест»</strong> внизу, чтобы поставить отметку о завершении раздела и перейти к проверке знаний.</p>
         </div>
     </section>
 
     <nav class="section-nav">
         <a href="lighting_world.php" class="btn">Освещение и мир</a>
-        <a href="#" id="next-btn-blender-render" class="btn disabled">Финальный тест</a>
+        <a href="final_test.php" id="next-btn-blender-render" class="btn">Финальный тест</a>
     </nav>
 </div>
 
 <script>
-function checkBlenderRenderSectionQuiz() {
-    const answers = {
-        q1: 'a',
-        q2: 'b',
-        q3: 'a'
-    };
-
-    let score = 0;
-    const total = Object.keys(answers).length;
-    let allAnswered = true;
-
-    for (const question in answers) {
-        const selected = document.querySelector(`#quiz-blender-render input[name="${question}"]:checked`);
-        if (!selected) {
-            allAnswered = false;
-            break;
-        }
-        if (selected.value === answers[question]) {
-            score++;
-        }
-    }
-
-    const resultDiv = document.getElementById('quiz-result-blender-render');
+document.addEventListener('DOMContentLoaded', function() {
     const nextBtn = document.getElementById('next-btn-blender-render');
+    if (!nextBtn) return;
 
-    if (!resultDiv) return;
+    nextBtn.classList.remove('disabled');
+    nextBtn.href = 'final_test.php';
 
-    if (!allAnswered) {
-        resultDiv.textContent = 'Пожалуйста, ответьте на все вопросы!';
-        resultDiv.className = 'quiz-result show fail';
-        return;
-    }
-
-    const percent = Math.round((score / total) * 100);
-
-    if (score === total) {
-        resultDiv.textContent = `Отлично! Все ответы верны! ${score} из ${total} (${percent}%). Переход разблокирован!`;
+    nextBtn.addEventListener('click', function() {
         localStorage.setItem('blender_render_passed', 'true');
-        resultDiv.className = 'quiz-result show success';
-
-        if (nextBtn) {
-            nextBtn.classList.remove('disabled');
-            nextBtn.href = 'final_test.php';
-        }
-
         if (typeof updateSidebarProgress === 'function') {
             updateSidebarProgress();
         }
-    } else {
-        resultDiv.textContent = `Правильных ответов: ${score} из ${total} (${percent}%). Нужно 100% для перехода. Попробуйте ещё раз.`;
-        resultDiv.className = 'quiz-result show fail';
-    }
-}
+    });
+});
 </script>
 
 <?php include '../../includes/footer.php'; ?>
