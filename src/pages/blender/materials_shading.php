@@ -34,6 +34,49 @@ include '../../includes/header.php';
             <h4>Правка одного материала меняет все связанные объекты</h4>
             <p>Если два объекта используют один материал, изменение параметров в <strong>Shader Editor</strong> обновит оба. Чтобы настроить один объект независимо, нажмите кнопку создания копии блока данных (иконка двух листков рядом с именем материала).</p>
         </div>
+
+        <h3>Ключевые входы Principled BSDF и их влияние</h3>
+        <table class="hotkeys-table">
+            <thead>
+                <tr>
+                    <th>Параметр / узел</th>
+                    <th>Типичный диапазон</th>
+                    <th>На что влияет</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Base Color</td>
+                    <td>Цвет / Image Texture (sRGB)</td>
+                    <td>Основной оттенок поверхности без учёта бликов освещения</td>
+                </tr>
+                <tr>
+                    <td>Metallic</td>
+                    <td><code>0.0</code> – <code>1.0</code></td>
+                    <td>Отражения приобретают цвет металла и усиливается зеркальность</td>
+                </tr>
+                <tr>
+                    <td>Roughness</td>
+                    <td><code>0.05</code> – <code>0.9</code> (Non-Color при подключении карты)</td>
+                    <td>Резкость и ширина бликов на поверхности</td>
+                </tr>
+                <tr>
+                    <td>Normal Map + Bump</td>
+                    <td>Color Space: Non-Color</td>
+                    <td>Видимый микрорельеф, царапины и фактура без усложнения меша</td>
+                </tr>
+                <tr>
+                    <td>Transmission Weight</td>
+                    <td><code>0.0</code> – <code>1.0</code></td>
+                    <td>Прохождение света сквозь прозрачные материалы (стекло, вода)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="media-block">
+            <img src="/images/blender/material_preview_roughness.png" alt="Сравнение шероховатости и металличности на материалах в Blender">
+            <p class="img-caption">Рисунок 2. Влияние Roughness и Metallic на блики и отражения материала</p>
+        </div>
     </section>
 </div>
 
