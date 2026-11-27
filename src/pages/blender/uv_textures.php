@@ -78,6 +78,19 @@ include '../../includes/header.php';
                 </tr>
             </tbody>
         </table>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: UV-развёртка и наложение текстур</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/8ab567c0bc3a49ebcdc37053939b7674/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 7. Расстановка швов, Unwrap, упаковка островов и подключение текстур</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Практический совет</h4>
+            <p>Прячьте UV-швы (<strong>Mark Seam</strong>) на внутренних гранях, нижних плоскостях и стыках деталей – там разрыв текстуры не будет бросаться в глаза на рендере.</p>
+        </div>
     </section>
 </div>
 
