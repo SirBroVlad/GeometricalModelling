@@ -77,6 +77,19 @@ include '../../includes/header.php';
             <img src="/images/blender/material_preview_roughness.png" alt="Сравнение шероховатости и металличности на материалах в Blender">
             <p class="img-caption">Рисунок 2. Влияние Roughness и Metallic на блики и отражения материала</p>
         </div>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Материалы, узлы и Principled BSDF</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/eb831357523bda66b6f0b807ff6c33e9/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 6. Настройка материалов в Shader Editor и работа с Principled BSDF</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Практический совет</h4>
+            <p>При подключении карт шероховатости (<em>Roughness</em>), нормалей (<em>Normal Map</em>) или высоты (<em>Bump</em>) всегда выставляйте в узле <strong>Image Texture</strong> цветовое пространство <strong>Non-Color</strong> – так данные будут считываться как числовые значения, а не как цвет.</p>
+        </div>
     </section>
 </div>
 
