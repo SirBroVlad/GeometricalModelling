@@ -92,52 +92,31 @@ include '../../includes/header.php';
             <p>Сначала проверьте ракурс, свет и композицию на пониженном проценте разрешения (например, 50%) или в <em>Eevee</em>, а на финальный рендер в <em>Cycles</em> с нужным числом сэмплов и <em>Denoising</em> переходите только когда сцена уже собрана.</p>
         </div>
 
-        <div style="margin-top: 28px; padding: 24px 28px; border-radius: 12px; border: 2px solid #ff9900; background: linear-gradient(135deg, rgba(255, 153, 0, 0.18), rgba(255, 184, 77, 0.06)); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);">
+        <div class="info-block" style="margin-top: 28px; padding: 24px 28px; border-radius: 12px; border: 2px solid #ff9900; background: linear-gradient(135deg, rgba(255, 153, 0, 0.14), rgba(255, 184, 77, 0.04));">
             <div style="font-size: 0.85em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ff9900; margin-bottom: 6px;">Теоретический курс пройден</div>
-            <h3 style="margin: 0 0 10px 0; font-size: 1.45em;">Поздравляем – вся теория по модулю Blender освоена!</h3>
-            <p style="margin: 0 0 10px 0;">Вы прошли полный цикл от знакомства с Blender, интерфейса, трансформаций и редактирования меша до модификаторов, коллекций и Origin, материалов, UV-развёртки, Geometry Nodes, света и финального рендера.</p>
-            <p style="margin: 0; font-weight: 600;">Впереди финальный рубеж – большой тест по всему курсу. Нажмите кнопку <strong>«Финальный тест»</strong> внизу, чтобы поставить отметку о завершении раздела и перейти к проверке знаний.</p>
+            <h3 style="margin: 0 0 10px 0;">Поздравляем – вся теория по модулю «Blender» освоена!</h3>
+            <p style="margin: 0 0 16px 0;">Вы прошли полный цикл от интерфейса, трансформаций и редактирования меша до модификаторов, коллекций и Origin, материалов, UV-развёртки, Geometry Nodes, света и финального рендера. Теперь ваши знания готовы к итоговой проверке.</p>
+            <a href="final_test.php" id="start-blender-final-test" class="btn">Перейти к итоговому тестированию</a>
         </div>
     </section>
 
     <nav class="section-nav">
         <a href="lighting_world.php" class="btn">Освещение и мир</a>
-        <a href="final_test.php" id="next-btn-blender-render" class="btn" style="pointer-events: auto !important; opacity: 1 !important; cursor: pointer !important;">Финальный тест</a>
     </nav>
 </div>
 
 <script>
-function unlockFinalTestBtn() {
-    const nextBtn = document.getElementById('next-btn-blender-render');
-    if (!nextBtn) return;
-    nextBtn.classList.remove('disabled');
-    nextBtn.removeAttribute('aria-disabled');
-    nextBtn.href = 'final_test.php';
-    nextBtn.style.setProperty('pointer-events', 'auto', 'important');
-    nextBtn.style.setProperty('opacity', '1', 'important');
-    nextBtn.style.setProperty('cursor', 'pointer', 'important');
-}
-
 document.addEventListener('DOMContentLoaded', function() {
-    unlockFinalTestBtn();
-    setTimeout(unlockFinalTestBtn, 0);
+    const startTestBtn = document.getElementById('start-blender-final-test');
+    if (!startTestBtn) return;
+
+    startTestBtn.addEventListener('click', function() {
+        localStorage.setItem('blender_render_passed', 'true');
+        if (typeof updateSidebarProgress === 'function') {
+            updateSidebarProgress();
+        }
+    });
 });
-
-window.addEventListener('load', unlockFinalTestBtn);
-
-document.addEventListener('click', function(e) {
-    const nextBtn = e.target.closest('#next-btn-blender-render');
-    if (!nextBtn) return;
-
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    localStorage.setItem('blender_render_passed', 'true');
-    if (typeof updateSidebarProgress === 'function') {
-        updateSidebarProgress();
-    }
-    window.location.assign('final_test.php');
-}, true);
 </script>
 
 <?php include '../../includes/footer.php'; ?>
