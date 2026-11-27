@@ -117,6 +117,19 @@ include '../../includes/header.php';
                 </div>
             </div>
         </div>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Источники света, тени и настройка World</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/a5c7c35f8ab0c58a3f7db73f6c9f7034/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 9. Работа со светом Area, Sun, Spot, Point и фоновым окружением World</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Практический совет</h4>
+            <p>Настраивайте свет по очереди: сначала выключите лишние источники и поставьте один <strong>Key Light</strong>, затем добавьте заполнение и контровой свет – так проще контролировать контраст и не получить плоскую картинку от множества случайных ламп.</p>
+        </div>
     </section>
 </div>
 
