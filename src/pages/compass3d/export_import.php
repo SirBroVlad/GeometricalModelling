@@ -69,14 +69,14 @@
                 <iframe src="https://rutube.ru/play/embed/b76168ac4bedaf96ab909ae2042746fe/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
             </div>
             <p class="img-caption">Видео 14. Практика экспорта и импорта 3D-моделей</p>
-        </div>        
-    </section>
-
-        <div class="info-block" style="text-align: center; border: 2px solid #27ae60; background: #f0fff4;">
-            <h3 style="color: #27ae60; margin-bottom: 1rem;">🎉 Модуль "КОМПАС-3D" успешно завершен!</h3>
-            <p style="margin-bottom: 1.5rem;">Вы изучили все базовые операции: от создания эскизов и примитивов до построения сборок и экспорта моделей. Теперь ваши знания готовы к проверке.</p>
-            <a href="final_test.php" class="btn" style="background: #27ae60; color: white; padding: 12px 24px; font-size: 1.1rem; text-decoration: none; display: inline-block;">Перейти к итоговому тестированию</a>
         </div>
+
+        <div class="info-block" style="margin-top: 24px; padding: 20px 24px; border-radius: 10px;">
+            <h4 style="margin-top: 0;">Теоретический курс «КОМПАС-3D» завершён</h4>
+            <p style="margin-bottom: 14px;">Вы разобрали основные темы модуля – от интерфейса, эскизов и размеров до операций формообразования, сборок и обмена форматами. Следующий шаг – проверить знания на итоговом тесте.</p>
+            <a href="final_test.php" class="btn">Перейти к итоговому тестированию</a>
+        </div>
+    </section>
 
     <nav class="section-nav">
         <a href="assemblies.php" class="btn">Основы сборок</a>
