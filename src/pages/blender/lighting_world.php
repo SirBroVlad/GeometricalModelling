@@ -131,6 +131,42 @@ include '../../includes/header.php';
             <p>Настраивайте свет по очереди: сначала выключите лишние источники и поставьте один <strong>Key Light</strong>, затем добавьте заполнение и контровой свет – так проще контролировать контраст и не получить плоскую картинку от множества случайных ламп.</p>
         </div>
     </section>
+
+    <section class="content-section">
+        <h3>Мини-тест: Освещение и мир</h3>
+        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
+
+        <div class="quiz-block" id="quiz-blender-lighting-world">
+            <div class="quiz-question">
+                <p><strong>1. Какой тип источника света даёт параллельные лучи и имитирует удалённый дневной свет?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Sun</label>
+                <label><input type="radio" name="q1" value="b"> Point</label>
+                <label><input type="radio" name="q1" value="c"> Spot</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Где настраивается фоновое освещение окружения и карты HDRI?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Во вкладке Modifiers</label>
+                <label><input type="radio" name="q2" value="b"> Во вкладке World Properties и узле Background (World)</label>
+                <label><input type="radio" name="q2" value="c"> В редакторе UV Editor</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Какая роль в схеме трёх источников света отвечает за отделение силуэта объекта от фона?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Rim / Back Light (контровой свет)</label>
+                <label><input type="radio" name="q3" value="b"> Fill Light (заполняющий свет)</label>
+                <label><input type="radio" name="q3" value="c"> Bevel Weight</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkBlenderLightingWorldQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-lighting-world"></div>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="geometry_nodes.php" class="btn">Geometry Nodes</a>
+        <a href="#" id="next-btn-blender-lighting-world" class="btn disabled">Камера и рендер</a>
+    </nav>
 </div>
 
 <script>
