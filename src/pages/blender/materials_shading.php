@@ -91,6 +91,42 @@ include '../../includes/header.php';
             <p>При подключении карт шероховатости (<em>Roughness</em>), нормалей (<em>Normal Map</em>) или высоты (<em>Bump</em>) всегда выставляйте в узле <strong>Image Texture</strong> цветовое пространство <strong>Non-Color</strong> – так данные будут считываться как числовые значения, а не как цвет.</p>
         </div>
     </section>
+
+    <section class="content-section">
+        <h3>Мини-тест: Материалы и шейдеры</h3>
+        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
+
+        <div class="quiz-block" id="quiz-blender-materials">
+            <div class="quiz-question">
+                <p><strong>1. Какой универсальный шейдер используется в Blender для настройки базовых PBR-свойств поверхности?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Principled BSDF</label>
+                <label><input type="radio" name="q1" value="b"> Subsurf</label>
+                <label><input type="radio" name="q1" value="c"> Solidify</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. За что отвечает параметр Roughness в материале?</strong></p>
+                <label><input type="radio" name="q2" value="a"> За количество полигонов меша</label>
+                <label><input type="radio" name="q2" value="b"> За шероховатость поверхности и чёткость бликов/отражений</label>
+                <label><input type="radio" name="q2" value="c"> За положение камеры в сцене</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Какое цветовое пространство (Color Space) обычно задают в Image Texture для карт Roughness и Normal Map?</strong></p>
+                <label><input type="radio" name="q3" value="a"> sRGB</label>
+                <label><input type="radio" name="q3" value="b"> CMYK</label>
+                <label><input type="radio" name="q3" value="c"> Non-Color</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkBlenderMaterialsQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-materials"></div>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="collections_origin.php" class="btn">Коллекции и Origin</a>
+        <a href="#" id="next-btn-blender-materials" class="btn disabled">UV-развёртка и текстуры</a>
+    </nav>
 </div>
 
 <?php include '../../includes/footer.php'; ?>
