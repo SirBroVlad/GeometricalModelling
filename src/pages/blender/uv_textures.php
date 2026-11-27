@@ -32,6 +32,52 @@ include '../../includes/header.php';
             <h4>Масштаб объекта влияет на плотность текстуры</h4>
             <p>Перед развёрткой (<strong>Unwrap</strong>) всегда применяйте масштаб объекта через <kbd>Ctrl + A → Scale</kbd> – иначе UV-острова растянутся по одной из осей и текстура исказится.</p>
         </div>
+
+        <h3>Проверка текстур и искажений</h3>
+        <p>Чтобы вовремя заметить растяжение полигонов или перекос рисунка, на этапе развёртки удобно использовать тестовую текстуру в клетку (<em>Color Grid / UV Grid</em>), а затем подключить готовые растровые карты через узел <strong>Image Texture</strong>.</p>
+        <ul>
+            <li><strong>Smart UV Project</strong> – быстрая автоматическая развёртка для сложных деталей или черновых моделей, когда ручная расстановка швов не требуется.</li>
+            <li><strong>Отображение растяжения (Stretching)</strong> – в боковом меню <strong>UV Editor</strong> (<kbd>N</kbd> → <em>View → Overlays → Stretching</em>) подсвечивает зоны сильного растяжения или сжатия.</li>
+            <li><strong>Текстуры в материале</strong> – узел <em>Texture Coordinate (UV)</em> передаёт координаты развёртки в <em>Image Texture</em>, а при экспорте модели растры важно хранить в папке проекта или упаковать в <code>.blend</code>.</li>
+        </ul>
+
+        <div class="media-block">
+            <img src="/images/blender/uv_checker_distortion.png" alt="Проверка UV-развёртки тестовой сеткой в Blender">
+            <p class="img-caption">Рисунок 2. Проверка равномерности развёртки с помощью тестовой сетки</p>
+        </div>
+
+        <h3>Основные команды UV-развёртки</h3>
+        <table class="hotkeys-table">
+            <thead>
+                <tr>
+                    <th>Операция</th>
+                    <th>Команда / клавиши</th>
+                    <th>Назначение</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Меню развёртки в Edit Mode</td>
+                    <td><kbd>U</kbd></td>
+                    <td>Вызов Unwrap, Smart UV Project и других способов проецирования</td>
+                </tr>
+                <tr>
+                    <td>Пометить / снять UV-шов</td>
+                    <td><kbd>ПКМ → Mark Seam / Clear Seam</kbd></td>
+                    <td>Задаёт границу разделения сетки на UV-острова</td>
+                </tr>
+                <tr>
+                    <td>Масштабирование / поворот / сдвиг в UV Editor</td>
+                    <td><kbd>S</kbd> / <kbd>R</kbd> / <kbd>G</kbd></td>
+                    <td>Подгонка положения и размера UV-островов на карте</td>
+                </tr>
+                <tr>
+                    <td>Упаковка всех островов</td>
+                    <td><kbd>UV → Pack Islands</kbd></td>
+                    <td>Компактная раскладка островов в пределах UV-квадрата с отступами</td>
+                </tr>
+            </tbody>
+        </table>
     </section>
 </div>
 
