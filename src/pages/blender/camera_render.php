@@ -78,6 +78,19 @@ include '../../includes/header.php';
                 </tr>
             </tbody>
         </table>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Настройка камеры, Eevee/Cycles и вывод кадра</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/22b3436dce75729841dd8560a0e8a8b1/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 10. Кадрирование, глубина резкости, движки рендера и сохранение изображения</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Практический совет</h4>
+            <p>Сначала проверьте ракурс, свет и композицию на пониженном проценте разрешения (например, 50%) или в <em>Eevee</em>, а на финальный рендер в <em>Cycles</em> с нужным числом сэмплов и <em>Denoising</em> переходите только когда сцена уже собрана.</p>
+        </div>
     </section>
 </div>
 
