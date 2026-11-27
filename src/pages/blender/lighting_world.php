@@ -71,7 +71,174 @@ include '../../includes/header.php';
             <img src="/images/blender/hdri_shadows_comparison.png" alt="Сравнение мягкости теней и освещения HDRI в Blender">
             <p class="img-caption">Рисунок 2. Влияние размера источника света и окружения World на тени и блики</p>
         </div>
+
+        <h3>Интерактивный стенд: тип света и тени</h3>
+        <div id="light-preset-stand" style="background: #1d2128; border: 1px solid #353b47; border-radius: 8px; padding: 14px 16px; margin-top: 12px; color: #e6ecf5;">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <button type="button" class="btn light-mode-btn" data-mode="area">Area</button>
+                <button type="button" class="btn light-mode-btn" data-mode="sun">Sun</button>
+                <button type="button" class="btn light-mode-btn" data-mode="spot">Spot</button>
+                <button type="button" class="btn light-mode-btn" data-mode="point">Point</button>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; font-size: 0.92em;">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span style="color: #b8c2d4;">Тень:</span>
+                    <button type="button" class="btn light-soft-btn" data-soft="20" style="padding: 4px 10px; font-size: 0.9em;">Жёсткая</button>
+                    <button type="button" class="btn light-soft-btn" data-soft="55" style="padding: 4px 10px; font-size: 0.9em;">Средняя</button>
+                    <button type="button" class="btn light-soft-btn" data-soft="90" style="padding: 4px 10px; font-size: 0.9em;">Мягкая</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span style="color: #b8c2d4;">Сила:</span>
+                    <button type="button" class="btn light-pow-btn" data-pow="40" style="padding: 4px 10px; font-size: 0.9em;">Тихий</button>
+                    <button type="button" class="btn light-pow-btn" data-pow="75" style="padding: 4px 10px; font-size: 0.9em;">Средний</button>
+                    <button type="button" class="btn light-pow-btn" data-pow="100" style="padding: 4px 10px; font-size: 0.9em;">Яркий</button>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+                <svg viewBox="0 0 280 120" width="280" height="120" style="background: #151920; border: 1px solid #323844; border-radius: 6px; flex: 0 0 auto;">
+                    <defs>
+                        <linearGradient id="presetBeamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffb84d" stop-opacity="0.48"/>
+                            <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.02"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="16" y="96" width="248" height="5" rx="2.5" fill="#3a4252"/>
+                    <g id="preset-beam-layer"></g>
+                    <polygon points="122,96 140,66 158,96" fill="#5b677d" stroke="#9aa8c2" stroke-width="1.4"/>
+                    <ellipse id="preset-shadow-el" cx="184" cy="98" rx="28" ry="3.5" fill="#080a0e"/>
+                </svg>
+
+                <div style="flex: 1 1 220px;">
+                    <h4 id="preset-title" style="margin: 0 0 6px 0; color: #ffb84d;">Area (Область)</h4>
+                    <p id="preset-desc" style="margin: 0 0 6px 0; color: #e6ecf5;">Светящаяся плоскость создаёт объём и плавную тень – базовый выбор для студии и окон.</p>
+                    <p id="preset-state" style="margin: 0; font-size: 0.92em; color: #b8c2d4;">Тень: Средняя (55%) | Сила: Средний (75%)</p>
+                </div>
+            </div>
+        </div>
     </section>
 </div>
+
+<script>
+(function() {
+    const modeBtns = document.querySelectorAll('.light-mode-btn');
+    const softBtns = document.querySelectorAll('.light-soft-btn');
+    const powBtns = document.querySelectorAll('.light-pow-btn');
+    const beamLayer = document.getElementById('preset-beam-layer');
+    const shadowEl = document.getElementById('preset-shadow-el');
+    const titleEl = document.getElementById('preset-title');
+    const descEl = document.getElementById('preset-desc');
+    const stateEl = document.getElementById('preset-state');
+
+    if (!modeBtns.length || !beamLayer || !shadowEl) return;
+
+    let mode = 'area';
+    let soft = 55;
+    let pow = 75;
+
+    const infoMap = {
+        area: {
+            title: 'Area (Область)',
+            desc: 'Светящаяся плоскость создаёт объём и плавную тень – базовый выбор для студии и окон.'
+        },
+        sun: {
+            title: 'Sun (Солнце)',
+            desc: 'Параллельные лучи имитируют удалённый дневной свет; резкость тени зависит от угла солнца.'
+        },
+        spot: {
+            title: 'Spot (Прожектор)',
+            desc: 'Направленный конус выделяет нужную деталь или зону с регулировкой края пятна.'
+        },
+        point: {
+            title: 'Point (Точка)',
+            desc: 'Равномерно расходится во все стороны от точки – удобно для ламп и локальных акцентов.'
+        }
+    };
+
+    function markGroup(btns, matchAttr, val) {
+        btns.forEach(btn => {
+            const active = btn.getAttribute(matchAttr) === String(val);
+            btn.style.opacity = active ? '1' : '0.65';
+            btn.style.outline = active ? '2px solid #ff9900' : 'none';
+        });
+    }
+
+    function getSoftName(v) {
+        if (v <= 30) return 'Жёсткая';
+        if (v >= 80) return 'Мягкая';
+        return 'Средняя';
+    }
+
+    function getPowName(v) {
+        if (v <= 50) return 'Тихий';
+        if (v >= 95) return 'Яркий';
+        return 'Средний';
+    }
+
+    function renderStand() {
+        markGroup(modeBtns, 'data-mode', mode);
+        markGroup(softBtns, 'data-soft', soft);
+        markGroup(powBtns, 'data-pow', pow);
+
+        const sf = soft / 100;
+        const pf = pow / 100;
+
+        titleEl.textContent = infoMap[mode].title;
+        descEl.textContent = infoMap[mode].desc;
+        stateEl.textContent = 'Тень: ' + getSoftName(soft) + ' (' + soft + '%) | Сила: ' + getPowName(pow) + ' (' + pow + '%)';
+
+        let svg = '';
+        const op = (0.25 + pf * 0.72).toFixed(2);
+
+        if (mode === 'area') {
+            const hw = 14 + sf * 18;
+            svg += '<polygon points="' + (82 - hw) + ',20 ' + (82 + hw) + ',20 185,96 105,96" fill="url(#presetBeamGrad)" opacity="' + op + '"/>';
+            svg += '<line x1="' + (82 - hw) + '" y1="20" x2="' + (82 + hw) + '" y2="20" stroke="#ffb84d" stroke-width="4" stroke-linecap="round"/>';
+        } else if (mode === 'sun') {
+            for (let k = -2; k <= 2; k++) {
+                const x1 = 76 + k * 14;
+                const x2 = x1 + 56 + k * sf * 4;
+                svg += '<line x1="' + x1 + '" y1="16" x2="' + x2.toFixed(1) + '" y2="96" stroke="#ffd27d" stroke-width="1.8" stroke-dasharray="5,4" opacity="' + op + '"/>';
+            }
+            svg += '<circle cx="86" cy="18" r="7.5" fill="#ffb84d"/>';
+        } else if (mode === 'spot') {
+            const ch = 22 + sf * 26;
+            svg += '<polygon points="84,20 110,96 ' + (110 + ch * 2).toFixed(1) + ',96" fill="url(#presetBeamGrad)" opacity="' + op + '"/>';
+            svg += '<circle cx="84" cy="20" r="6" fill="#ffb84d"/>';
+        } else {
+            const r = 24 + sf * 28;
+            svg += '<circle cx="92" cy="32" r="' + r.toFixed(1) + '" fill="url(#presetBeamGrad)" opacity="' + op + '"/>';
+            svg += '<circle cx="92" cy="32" r="6" fill="#ffb84d"/>';
+        }
+
+        beamLayer.innerHTML = svg;
+
+        const rx = 20 + sf * 22;
+        const ry = 2.5 + sf * 3.5;
+        const shOp = Math.max(0.22, (1 - sf * 0.55) * (0.4 + pf * 0.6));
+        shadowEl.setAttribute('rx', rx.toFixed(1));
+        shadowEl.setAttribute('ry', ry.toFixed(1));
+        shadowEl.setAttribute('opacity', shOp.toFixed(2));
+    }
+
+    modeBtns.forEach(btn => btn.addEventListener('click', function() {
+        mode = this.getAttribute('data-mode');
+        renderStand();
+    }));
+
+    softBtns.forEach(btn => btn.addEventListener('click', function() {
+        soft = parseInt(this.getAttribute('data-soft'), 10);
+        renderStand();
+    }));
+
+    powBtns.forEach(btn => btn.addEventListener('click', function() {
+        pow = parseInt(this.getAttribute('data-pow'), 10);
+        renderStand();
+    }));
+
+    renderStand();
+})();
+</script>
 
 <?php include '../../includes/footer.php'; ?>
