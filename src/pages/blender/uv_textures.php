@@ -92,6 +92,42 @@ include '../../includes/header.php';
             <p>Прячьте UV-швы (<strong>Mark Seam</strong>) на внутренних гранях, нижних плоскостях и стыках деталей – там разрыв текстуры не будет бросаться в глаза на рендере.</p>
         </div>
     </section>
+
+    <section class="content-section">
+        <h3>Мини-тест: UV-развёртка и текстуры</h3>
+        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
+
+        <div class="quiz-block" id="quiz-blender-uv-textures">
+            <div class="quiz-question">
+                <p><strong>1. Как называются рёбра, по которым 3D-сетка разрезается при создании UV-развёртки?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Нормали (Normals)</label>
+                <label><input type="radio" name="q1" value="b"> Швы (Seams)</label>
+                <label><input type="radio" name="q1" value="c"> Фаски (Bevels)</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Какая клавиша в Edit Mode открывает меню операций UV-развёртки (Unwrap, Smart UV Project)?</strong></p>
+                <label><input type="radio" name="q2" value="a"> U</label>
+                <label><input type="radio" name="q2" value="b"> M</label>
+                <label><input type="radio" name="q2" value="c"> E</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Что нужно сделать с масштабом объекта перед выполнением Unwrap, чтобы текстура не растянулась?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Удалить все модификаторы</label>
+                <label><input type="radio" name="q3" value="b"> Переключить движок рендера на Cycles</label>
+                <label><input type="radio" name="q3" value="c"> Применить масштаб через Ctrl + A → Scale</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkBlenderUvTexturesQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-uv-textures"></div>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="materials_shading.php" class="btn">Материалы и шейдеры</a>
+        <a href="#" id="next-btn-blender-uv-textures" class="btn disabled">Geometry Nodes</a>
+    </nav>
 </div>
 
 <?php include '../../includes/footer.php'; ?>
