@@ -157,7 +157,7 @@ include '../../includes/header.php';
             </div>
 
             <div style="margin-top: 2rem; text-align: center;">
-                <button class="btn" onclick="checkFinalTest()" style="padding: 15px 30px; font-size: 1.2rem; font-weight: bold;">Завершить тестирование</button>
+                <button class="btn" onclick="checkFinalTest()" style="padding: 15px 30px; font-size: 1.2rem; font-weight: bold;">Завершить тестирование!</button>
             </div>
 
             <div id="final-test-result" style="margin-top: 2rem; padding: 1.5rem; border-radius: 8px; display: none; text-align: center; font-size: 1.1rem;"></div>
