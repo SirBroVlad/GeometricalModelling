@@ -102,25 +102,42 @@ include '../../includes/header.php';
 
     <nav class="section-nav">
         <a href="lighting_world.php" class="btn">Освещение и мир</a>
-        <a href="final_test.php" id="next-btn-blender-render" class="btn">Финальный тест</a>
+        <a href="final_test.php" id="next-btn-blender-render" class="btn" style="pointer-events: auto !important; opacity: 1 !important; cursor: pointer !important;">Финальный тест</a>
     </nav>
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
+function unlockFinalTestBtn() {
     const nextBtn = document.getElementById('next-btn-blender-render');
     if (!nextBtn) return;
-
     nextBtn.classList.remove('disabled');
+    nextBtn.removeAttribute('aria-disabled');
     nextBtn.href = 'final_test.php';
+    nextBtn.style.setProperty('pointer-events', 'auto', 'important');
+    nextBtn.style.setProperty('opacity', '1', 'important');
+    nextBtn.style.setProperty('cursor', 'pointer', 'important');
+}
 
-    nextBtn.addEventListener('click', function() {
-        localStorage.setItem('blender_render_passed', 'true');
-        if (typeof updateSidebarProgress === 'function') {
-            updateSidebarProgress();
-        }
-    });
+document.addEventListener('DOMContentLoaded', function() {
+    unlockFinalTestBtn();
+    setTimeout(unlockFinalTestBtn, 0);
 });
+
+window.addEventListener('load', unlockFinalTestBtn);
+
+document.addEventListener('click', function(e) {
+    const nextBtn = e.target.closest('#next-btn-blender-render');
+    if (!nextBtn) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    localStorage.setItem('blender_render_passed', 'true');
+    if (typeof updateSidebarProgress === 'function') {
+        updateSidebarProgress();
+    }
+    window.location.assign('final_test.php');
+}, true);
 </script>
 
 <?php include '../../includes/footer.php'; ?>
