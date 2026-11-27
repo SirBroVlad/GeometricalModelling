@@ -113,6 +113,42 @@ include '../../includes/header.php';
             <p>Пока вы настраиваете расстановку и параметры, не спешите подключать <strong>Realize Instances</strong> – экземпляры экономят память, а переводить их в реальную сетку стоит только перед экспортом или модификаторами, которым нужна цельная геометрия.</p>
         </div>
     </section>
+
+    <section class="content-section">
+        <h3>Мини-тест: Geometry Nodes</h3>
+        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
+
+        <div class="quiz-block" id="quiz-blender-geometry-nodes">
+            <div class="quiz-question">
+                <p><strong>1. Какой узел размещает копии выбранного объекта или геометрии в каждой точке?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Instance on Points</label>
+                <label><input type="radio" name="q1" value="b"> Subsurf</label>
+                <label><input type="radio" name="q1" value="c"> Mark Seam</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Зачем нужен узел Realize Instances?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Чтобы задать цвет мира (World)</label>
+                <label><input type="radio" name="q2" value="b"> Чтобы превратить экземпляры в единую реальную сетку (меш)</label>
+                <label><input type="radio" name="q2" value="c"> Чтобы скрыть объект во вьюпорте</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Что происходит, когда сокет геометрии/параметров выводится на Group Input?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Удаляется материал с объекта</label>
+                <label><input type="radio" name="q3" value="b"> Параметр становится доступным прямо в интерфейсе модификатора Geometry Nodes</label>
+                <label><input type="radio" name="q3" value="c"> Отключается рендер в Cycles</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkBlenderGeometryNodesQuiz()">Проверить ответы</button>
+            <div class="quiz-result" id="quiz-result-blender-geometry-nodes"></div>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="uv_textures.php" class="btn">UV-развёртка и текстуры</a>
+        <a href="#" id="next-btn-blender-geometry-nodes" class="btn disabled">Освещение и мир</a>
+    </nav>
 </div>
 
 <script>
