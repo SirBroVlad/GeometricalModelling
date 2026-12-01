@@ -58,7 +58,6 @@ $showSidebar = ($currentPage !== 'index.php');
             <a href="final_test.php" data-href="final_test.php" class="nav-link locked" data-page="final_test">Итоговое тестирование</a>
             <a href="practice.php" data-href="practice.php" class="nav-link locked" data-page="practice">Практика</a>
         </nav>
-        </nav>
         <?php endif; ?>
 
         <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Свернуть панель">

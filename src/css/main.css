@@ -1719,3 +1719,29 @@ footer {
         gap: 16px;
     }
 }
+
+html,
+body {
+    min-height: 100vh;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content-wrapper {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-main,
+.main-content {
+    flex: 1 0 auto;
+}
+
+.site-footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
