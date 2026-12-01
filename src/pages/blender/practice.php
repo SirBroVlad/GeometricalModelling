@@ -64,15 +64,15 @@ require_once __DIR__ . '/../../includes/header.php';
                                     </label>
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-triangulate">
-                                        <span><strong>Триангуляция</strong> — разбить полигоны комнаты на треугольники (лишнее)</span>
+                                        <span><strong>Триангуляция</strong> — разбить полигоны комнаты на треугольники</span>
                                     </label>
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-decimate">
-                                        <span><strong>Упрощение (Decimate)</strong> — грубо урезать сетку мебели (лишнее)</span>
+                                        <span><strong>Упрощение (Decimate)</strong> — грубо урезать сетку мебели</span>
                                     </label>
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-remesh">
-                                        <span><strong>Remesh</strong> — перестроить сетку стены в жёсткий воксельный блок (лишнее)</span>
+                                        <span><strong>Remesh</strong> — перестроить сетку стены в жёсткий воксельный блок</span>
                                     </label>
                                 </div>
                             </div>
@@ -82,8 +82,8 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="param-boolean-op">Операция «Логический»:</label>
                                     <select id="param-boolean-op">
-                                        <option value="intersect">Пересечение (съест стену)</option>
-                                        <option value="union">Объединение (не вырежет проём)</option>
+                                        <option value="intersect">Пересечение</option>
+                                        <option value="union">Объединение</option>
                                         <option value="difference">Разница</option>
                                     </select>
                                 </div>
@@ -113,14 +113,14 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="param-apply-mode">Порядок применения перед правкой меша:</label>
                                     <select id="param-apply-mode">
-                                        <option value="skip_apply">Не применять перед P / правкой (ошибка)</option>
+                                        <option value="skip_apply">Не применять перед P / правкой</option>
                                         <option value="apply_clean">Применить нужные модификаторы</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="param-snap-mode">Привязка мебели к полу и стенам (Shift+Tab):</label>
                                     <select id="param-snap-mode">
-                                        <option value="off">Выключена (объекты проваливаются/висят)</option>
+                                        <option value="off">Выключена </option>
                                         <option value="increment">Только по шагу сетки (неточно по высоте)</option>
                                         <option value="face_vertex">К грани / вершине с выравниванием</option>
                                     </select>
@@ -128,7 +128,7 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="param-subsurf-order">Порядок в стеке для матраса:</label>
                                     <select id="param-subsurf-order">
-                                        <option value="after_tri">После триангуляции (заломы на углах)</option>
+                                        <option value="after_tri">После триангуляции</option>
                                         <option value="clean_stack">Чистый стек с фаской/подразделением</option>
                                     </select>
                                 </div>
@@ -166,7 +166,7 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="phys-blanket-mode">Физика покрывала:</label>
                                     <select id="phys-blanket-mode">
-                                        <option value="none">Не задана (пролетит сквозь кровать)</option>
+                                        <option value="none">Не задана</option>
                                         <option value="soft">Мягкое тело без столкновений</option>
                                         <option value="cloth">Ткань + Столкновение кровати</option>
                                     </select>
@@ -174,8 +174,8 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="phys-blanket-thick">Придать толщину (модификатор):</label>
                                     <select id="phys-blanket-thick">
-                                        <option value="off">Без толщины (плоскость)</option>
-                                        <option value="solidify">Объёмность (Solidify)</option>
+                                        <option value="off">Без толщины</option>
+                                        <option value="solidify">Объёмность</option>
                                     </select>
                                 </div>
                             </div>
@@ -185,7 +185,7 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="phys-bowl-type">Тип чаши:</label>
                                     <select id="phys-bowl-type">
-                                        <option value="active">Активный (чаша упадёт)</option>
+                                        <option value="active">Активный </option>
                                         <option value="passive">Пассивный</option>
                                     </select>
                                 </div>
