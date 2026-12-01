@@ -372,10 +372,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <div class="blender-sim-preview">
                             <h3>Кадр камеры и световая схема</h3>
                             <div class="blender-svg-wrapper">
-                                <svg id="blender-lighting-svg" viewBox="0 0 360 220" width="100%" height="220" aria-label="Схема освещения и камеры">
-                                    <rect x="0" y="0" width="360" height="220" rx="8" fill="#1e222a" />
-                                    <text x="180" y="114" text-anchor="middle" fill="#9ca3af" font-size="11">Превью света, камеры и рендера подключим в следующем коммите</text>
-                                </svg>
+                                <svg id="blender-lighting-svg" viewBox="0 0 360 220" width="100%" height="220" aria-label="Схема освещения и камеры"></svg>
                             </div>
                             <div id="blender-lighting-feedback" class="practice-feedback" role="status" aria-live="polite"></div>
                         </div>
@@ -458,6 +455,7 @@ function resetBlenderPractice() {
     resetBlenderMods();
     resetBlenderPhysics();
     resetBlenderMaterials();
+    resetBlenderLighting();
     syncBlenderPracticeProgress();
 }
 
@@ -932,6 +930,151 @@ function resetBlenderMaterials() {
     syncBlenderPracticeProgress();
 }
 
+function renderBlenderLightingSvg() {
+    const svg = document.getElementById('blender-lighting-svg');
+    if (!svg) return;
+
+    const ns = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs = {}) {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+        return node;
+    }
+
+    const winLight = document.getElementById('light-window-type')?.value || 'none';
+    const accentLight = document.getElementById('light-accent-type')?.value || 'spot_point';
+    const power = document.getElementById('light-power')?.value || 'blowout';
+    const framing = document.getElementById('camera-framing')?.value || 'wall_blocked';
+    const engine = document.getElementById('render-engine')?.value || 'cycles_1_sample';
+    const effects = document.getElementById('render-effects')?.value || 'ao_glow';
+
+    const roomFill = power === 'blowout'
+        ? '#f8fafc'
+        : (winLight === 'area_sun' ? '#2c3545' : '#161920');
+
+    svg.innerHTML = '';
+    svg.appendChild(el('rect', { x: 0, y: 0, width: 360, height: 220, rx: 8, fill: '#1e222a' }));
+
+    // Рамка кадра камеры
+    const camX = framing === 'room_framed' ? 42 : 12;
+    const camY = framing === 'room_framed' ? 24 : 84;
+    const camW = framing === 'room_framed' ? 276 : 110;
+    const camH = framing === 'room_framed' ? 168 : 70;
+
+    svg.appendChild(el('rect', {
+        x: camX, y: camY, width: camW, height: camH, rx: 6,
+        fill: roomFill,
+        stroke: framing === 'room_framed' ? '#38bdf8' : '#ef4444',
+        'stroke-width': 2
+    }));
+
+    // Свет из окна
+    if (winLight === 'area_sun' && framing === 'room_framed') {
+        svg.appendChild(el('polygon', {
+            points: '64,44 128,44 185,175 72,175',
+            fill: '#fde68a',
+            'fill-opacity': power === 'blowout' ? 0.85 : 0.22
+        }));
+    }
+
+    // Акцентный свет или спам источников
+    if (accentLight === 'spot_point' && framing === 'room_framed') {
+        svg.appendChild(el('circle', { cx: 245, cy: 68, r: 7, fill: '#fbbf24' }));
+    } else if (accentLight === 'spam_lights') {
+        [[85, 70], [130, 62], [175, 80], [220, 65], [265, 88], [115, 130], [210, 135], [255, 140]].forEach(([lx, ly]) => {
+            svg.appendChild(el('circle', { cx: lx, cy: ly, r: 5, fill: '#f87171' }));
+        });
+    }
+
+    // Туман при ошибке
+    if (effects === 'heavy_mist') {
+        svg.appendChild(el('rect', {
+            x: camX + 2, y: camY + 2, width: Math.max(10, camW - 4), height: Math.max(10, camH - 4),
+            fill: '#cbd5e1', 'fill-opacity': 0.55
+        }));
+    }
+
+    // Бейдж движка и сэмплов
+    const badgeText = framing !== 'room_framed'
+        ? 'Камера упёрлась в стену'
+        : `${engine.toUpperCase()} · ${effects === 'heavy_mist' ? 'Туман' : 'AO/Свет'}`;
+    const label = el('text', {
+        x: 180, y: 209, 'text-anchor': 'middle',
+        fill: framing === 'room_framed' && power !== 'blowout' && effects !== 'heavy_mist' ? '#a7f3d0' : '#fca5a5',
+        'font-size': 9.5
+    });
+    label.textContent = badgeText;
+    svg.appendChild(label);
+}
+
+function checkBlenderLighting() {
+    const feedback = document.getElementById('blender-lighting-feedback');
+    if (!feedback) return;
+
+    const winLight = document.getElementById('light-window-type')?.value || 'none';
+    const accentLight = document.getElementById('light-accent-type')?.value || 'spot_point';
+    const power = document.getElementById('light-power')?.value || 'blowout';
+    const framing = document.getElementById('camera-framing')?.value || 'wall_blocked';
+    const engine = document.getElementById('render-engine')?.value || 'cycles_1_sample';
+    const effects = document.getElementById('render-effects')?.value || 'ao_glow';
+
+    const issues = [];
+    if (winLight !== 'area_sun') {
+        issues.push('Добавьте источник света «Источник-область» или «Солнце» со стороны окна, чтобы осветить интерьер.');
+    }
+    if (accentLight !== 'spot_point') {
+        issues.push('Уберите лишние дубли источников света — используйте один локальный акцент («Точечный» или «Прожектор»).');
+    }
+    if (power !== 'balanced') {
+        issues.push('Снизьте мощность/экспозицию до сбалансированного значения, чтобы избежать белых засветов.');
+    }
+    if (framing !== 'room_framed') {
+        issues.push('Наведите камеру (Num0 / Ctrl+Alt+Num0) так, чтобы в кадр вошла комната с окном и мебелью, а не стена.');
+    }
+    if (engine === 'cycles_1_sample') {
+        issues.push('Поднимите число сэмплов (например, до 64 в Cycles с шумоподавлением или в Eevee), 1 сэмпл даст сильный шум.');
+    }
+    if (effects !== 'ao_glow') {
+        issues.push('Уберите сплошной густой туман и оставьте аккуратный Ambient Occlusion / свечение под задачу сцены.');
+    }
+
+    if (issues.length === 0) {
+        blenderPracticeState.lightingDone = true;
+        feedback.className = 'practice-feedback success';
+        feedback.textContent = 'Свет, камера и рендер настроены верно: грамотный свет из окна и локальный акцент, сбалансированная экспозиция, чистый кадр и достаточное число сэмплов.';
+    } else {
+        blenderPracticeState.lightingDone = false;
+        feedback.className = 'practice-feedback error';
+        feedback.textContent = issues[0];
+    }
+    syncBlenderPracticeProgress();
+}
+
+function resetBlenderLighting() {
+    const winLight = document.getElementById('light-window-type');
+    const accentLight = document.getElementById('light-accent-type');
+    const power = document.getElementById('light-power');
+    const framing = document.getElementById('camera-framing');
+    const engine = document.getElementById('render-engine');
+    const effects = document.getElementById('render-effects');
+
+    if (winLight) winLight.value = 'none';
+    if (accentLight) accentLight.value = 'spot_point';
+    if (power) power.value = 'blowout';
+    if (framing) framing.value = 'wall_blocked';
+    if (engine) engine.value = 'cycles_1_sample';
+    if (effects) effects.value = 'ao_glow';
+
+    blenderPracticeState.lightingDone = false;
+    const feedback = document.getElementById('blender-lighting-feedback');
+    if (feedback) {
+        feedback.className = 'practice-feedback';
+        feedback.textContent = '';
+    }
+    renderBlenderLightingSvg();
+    syncBlenderPracticeProgress();
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const testPassed = localStorage.getItem('blender_module_completed') === 'true';
     const lockedBox = document.getElementById('blender-practice-locked');
@@ -978,9 +1121,19 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('btn-check-blender-materials')?.addEventListener('click', checkBlenderMaterials);
     document.getElementById('btn-reset-blender-materials')?.addEventListener('click', resetBlenderMaterials);
 
+    const lightInputs = document.querySelectorAll('#task-blender-lighting-render input, #task-blender-lighting-render select');
+    lightInputs.forEach(input => {
+        input.addEventListener('input', renderBlenderLightingSvg);
+        input.addEventListener('change', renderBlenderLightingSvg);
+    });
+
+    document.getElementById('btn-check-blender-lighting')?.addEventListener('click', checkBlenderLighting);
+    document.getElementById('btn-reset-blender-lighting')?.addEventListener('click', resetBlenderLighting);
+
     renderBlenderRoomSvg();
     renderBlenderPhysicsSvg();
     renderBlenderMaterialsSvg();
+    renderBlenderLightingSvg();
 });
 </script>
 
