@@ -163,7 +163,7 @@
 
     <nav class="section-nav">
         <a href="export_import.php" class="btn">← Экспорт и импорт</a>
-        <a href="../../index.php" class="btn disabled">На главную</a>
+        <a href="practice.php" class="btn disabled">Перейти к тестированию</a>
     </nav>
 </div>
 

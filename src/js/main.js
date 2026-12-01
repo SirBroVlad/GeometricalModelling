@@ -883,7 +883,8 @@ function checkFinalTest() {
         const homeBtn = document.getElementById('home-btn-test');
         if (homeBtn) {
             homeBtn.classList.remove('disabled');
-            homeBtn.href = '../../index.php';
+            homeBtn.href = 'practice.php';
+            homeBtn.textContent = 'Перейти к практике';
         }
 
         updateSidebarProgress();
