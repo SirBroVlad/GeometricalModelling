@@ -44,35 +44,35 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-mod-toggles" id="blender-mod-list">
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-boolean">
-                                        <span><strong>Логический (Boolean)</strong> — проём окна в стене</span>
+                                        <span><strong>Логический (Boolean)</strong> – проём окна в стене</span>
                                     </label>
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-solidify">
-                                        <span><strong>Объёмность (Solidify)</strong> — толщина оконного стекла</span>
+                                        <span><strong>Объёмность (Solidify)</strong> – толщина оконного стекла</span>
                                     </label>
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-array">
-                                        <span><strong>Массив (Array)</strong> — ряд книг на настенной полке</span>
+                                        <span><strong>Массив (Array)</strong> – ряд книг на настенной полке</span>
                                     </label>
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-subsurf">
-                                        <span><strong>Подразделение поверхности (Subdivision)</strong> — сглаживание матраса и подушки</span>
+                                        <span><strong>Подразделение поверхности (Subdivision)</strong> – сглаживание матраса и подушки</span>
                                     </label>
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-mirror">
-                                        <span><strong>Симметрия (Mirror)</strong> — парное крепление карниза к стене</span>
+                                        <span><strong>Симметрия (Mirror)</strong> – парное крепление карниза к стене</span>
                                     </label>
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-triangulate">
-                                        <span><strong>Триангуляция</strong> — разбить полигоны комнаты на треугольники</span>
+                                        <span><strong>Триангуляция</strong> – разбить полигоны комнаты на треугольники</span>
                                     </label>
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-decimate">
-                                        <span><strong>Упрощение (Decimate)</strong> — грубо урезать сетку мебели</span>
+                                        <span><strong>Упрощение (Decimate)</strong> – грубо урезать сетку мебели</span>
                                     </label>
                                     <label class="blender-check-item">
                                         <input type="checkbox" id="mod-remesh">
-                                        <span><strong>Remesh</strong> — перестроить сетку стены в жёсткий воксельный блок</span>
+                                        <span><strong>Remesh</strong> – перестроить сетку стены в жёсткий воксельный блок</span>
                                     </label>
                                 </div>
                             </div>
@@ -156,7 +156,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 2</span>
                     <h2>Физика ткани и твёрдых тел</h2>
                 </div>
-                <p>Настройте покрывало над кроватью (свойство «Ткань», столкновение у матраса/подушки/кровати и «Объёмность» для толщины) и чашу с конфетами («Твёрдое тело»: чаша — «Пассивный», конфеты — «Активный», форма столкновения — «Меш», отступ чувствительности — 0.01, затем фиксация трансформации и объединение).</p>
+                <p>Настройте покрывало над кроватью (свойство «Ткань», столкновение у матраса/подушки/кровати и «Объёмность» для толщины) и чашу с конфетами («Твёрдое тело»: чаша – «Пассивный», конфеты – «Активный», форма столкновения – «Меш», отступ чувствительности – 0.01, затем фиксация трансформации и объединение).</p>
 
                 <div id="blender-physics-mount" class="practice-mount-box">
                     <div class="blender-sim-grid">
@@ -349,9 +349,9 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="render-engine">Движок и сэмплы:</label>
                                     <select id="render-engine">
-                                        <option value="cycles_1_sample">Cycles — 1 сэмпл</option>
-                                        <option value="cycles_64">Cycles — 64 сэмпла + шумоподавление</option>
-                                        <option value="eevee_64">Eevee — 64 сэмпла + Ambient Occlusion</option>
+                                        <option value="cycles_1_sample">Cycles – 1 сэмпл</option>
+                                        <option value="cycles_64">Cycles – 64 сэмпла + шумоподавление</option>
+                                        <option value="eevee_64">Eevee – 64 сэмпла + Ambient Occlusion</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
@@ -581,7 +581,7 @@ function checkBlenderMods() {
 
     const issues = [];
     if (st.triangulate || st.decimate || st.remesh) {
-        issues.push('Уберите лишние модификаторы (Триангуляция, Упрощение, Remesh) — они искажают сетку комнаты и мебели.');
+        issues.push('Уберите лишние модификаторы (Триангуляция, Упрощение, Remesh) – они искажают сетку комнаты и мебели.');
     }
     if (!st.boolean || st.booleanOp !== 'difference') {
         issues.push('Для оконного проёма включите «Логический» модификатор с операцией «Разница».');
@@ -732,7 +732,7 @@ function checkBlenderPhysics() {
         issues.push('Добавьте модификатор «Объёмность» на покрывало, чтобы задать ткани толщину.');
     }
     if (bowlType !== 'passive' || candyType !== 'active') {
-        issues.push('Для твёрдых тел чаша должна быть «Пассивный», а конфеты — «Активный».');
+        issues.push('Для твёрдых тел чаша должна быть «Пассивный», а конфеты – «Активный».');
     }
     if (shape !== 'mesh') {
         issues.push('Переключите форму столкновения на «Меш», чтобы конфеты проваливались внутрь чаши, а не застревали на выпуклой оболочке.');
@@ -892,7 +892,7 @@ function checkBlenderMaterials() {
         issues.push('В настройках материала для Eevee включите режим прозрачности «Альфа-смешивание» или «Альфа-хеш».');
     }
     if (extraNoise !== 'clean_nodes') {
-        issues.push('Уберите лишний узел шума из цепочки — он портит поверхность текстуры.');
+        issues.push('Уберите лишний узел шума из цепочки – он портит поверхность текстуры.');
     }
 
     if (issues.length === 0) {
@@ -1023,7 +1023,7 @@ function checkBlenderLighting() {
         issues.push('Добавьте источник света «Источник-область» или «Солнце» со стороны окна, чтобы осветить интерьер.');
     }
     if (accentLight !== 'spot_point') {
-        issues.push('Уберите лишние дубли источников света — используйте один локальный акцент («Точечный» или «Прожектор»).');
+        issues.push('Уберите лишние дубли источников света – используйте один локальный акцент («Точечный» или «Прожектор»).');
     }
     if (power !== 'balanced') {
         issues.push('Снизьте мощность/экспозицию до сбалансированного значения, чтобы избежать белых засветов.');
