@@ -234,6 +234,21 @@ function getCompassParams() {
     };
 }
 
+function getSketchState() {
+    const hVal = parseFloat(document.getElementById('dim-base-length')?.value);
+    const sVal = parseFloat(document.getElementById('dim-slot-width')?.value);
+    const dVal = parseFloat(document.getElementById('dim-hole-diam')?.value);
+
+    return {
+        horizontal: Boolean(document.getElementById('constraint-horizontal')?.checked),
+        parallel: Boolean(document.getElementById('constraint-parallel')?.checked),
+        concentric: Boolean(document.getElementById('constraint-concentric')?.checked),
+        baseLength: Number.isFinite(hVal) ? hVal : 80,
+        slotWidth: Number.isFinite(sVal) ? sVal : 12,
+        holeDiam: Number.isFinite(dVal) ? dVal : 16
+    };
+}
+
 function setTreeFeedback(message, type) {
     const box = document.getElementById('tree-builder-feedback');
     if (!box) return;
@@ -243,6 +258,20 @@ function setTreeFeedback(message, type) {
 
 function clearTreeFeedback() {
     const box = document.getElementById('tree-builder-feedback');
+    if (!box) return;
+    box.textContent = '';
+    box.className = 'practice-feedback';
+}
+
+function setSketchFeedback(message, type) {
+    const box = document.getElementById('sketch-constraints-feedback');
+    if (!box) return;
+    box.textContent = message;
+    box.className = 'practice-feedback show ' + type;
+}
+
+function clearSketchFeedback() {
+    const box = document.getElementById('sketch-constraints-feedback');
     if (!box) return;
     box.textContent = '';
     box.className = 'practice-feedback';
@@ -358,6 +387,60 @@ function renderFlangePreview() {
     `);
 
     svg.innerHTML = parts.join('');
+}
+
+function renderSketchPreview() {
+    const svg = document.getElementById('sketch-preview-svg');
+    if (!svg) return;
+
+    const st = getSketchState();
+    const clampedLen = Math.max(50, Math.min(180, st.baseLength));
+    const clampedSlot = Math.max(6, Math.min(50, st.slotWidth));
+    const clampedHole = Math.max(8, Math.min(60, st.holeDiam));
+
+    const widthPx = 110 + ((clampedLen - 50) / 130) * 110;
+    const baseHeightPx = 68;
+    const startX = 160 - widthPx / 2;
+    const baseBottomY = st.horizontal ? 215 : 223;
+    const baseTopY = baseBottomY - baseHeightPx;
+
+    const slotWpx = 14 + ((clampedSlot - 6) / 44) * 32;
+    const slotHpx = 34;
+    const slotSkew = st.parallel ? 0 : 7;
+    const slotX = 160 - slotWpx / 2;
+    const slotY = baseTopY + 12;
+
+    const bossR = 34;
+    const bossCy = baseTopY;
+    const holeR = Math.max(5, Math.min(24, (clampedHole / 60) * 22));
+    const holeCy = st.concentric ? bossCy : bossCy - 7;
+
+    const baseStroke = st.horizontal && clampedLen === 100 ? '#15803d' : '#1d4ed8';
+    const slotStroke = st.parallel && clampedSlot === 18 ? '#15803d' : '#0284c7';
+    const holeStroke = st.concentric && clampedHole === 24 ? '#15803d' : '#0f172a';
+
+    const slotPoints = st.parallel
+        ? `${slotX.toFixed(1)},${slotY.toFixed(1)} ${(slotX + slotWpx).toFixed(1)},${slotY.toFixed(1)} ${(slotX + slotWpx).toFixed(1)},${(slotY + slotHpx).toFixed(1)} ${slotX.toFixed(1)},${(slotY + slotHpx).toFixed(1)}`
+        : `${(slotX - slotSkew).toFixed(1)},${slotY.toFixed(1)} ${(slotX + slotWpx).toFixed(1)},${slotY.toFixed(1)} ${(slotX + slotWpx + slotSkew).toFixed(1)},${(slotY + slotHpx).toFixed(1)} ${slotX.toFixed(1)},${(slotY + slotHpx).toFixed(1)}`;
+
+    svg.innerHTML = `
+        <line x1="25" y1="${baseBottomY}" x2="295" y2="${baseBottomY}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3" />
+        <line x1="160" y1="36" x2="160" y2="255" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3" />
+
+        <circle cx="160" cy="${bossCy.toFixed(1)}" r="${bossR}" fill="#dbeafe" stroke="${baseStroke}" stroke-width="2" ${st.horizontal ? '' : 'stroke-dasharray="5 3"'} />
+        <rect x="${startX.toFixed(1)}" y="${baseTopY.toFixed(1)}" width="${widthPx.toFixed(1)}" height="${baseHeightPx}" rx="3" fill="#eff6ff" stroke="${baseStroke}" stroke-width="2.4" ${st.horizontal ? '' : 'stroke-dasharray="5 3"'} />
+
+        <polygon points="${slotPoints}" fill="#ffffff" stroke="${slotStroke}" stroke-width="2" ${st.parallel ? '' : 'stroke-dasharray="4 2"'} />
+
+        <circle cx="160" cy="${holeCy.toFixed(1)}" r="${holeR.toFixed(1)}" fill="#ffffff" stroke="${holeStroke}" stroke-width="2.2" />
+
+        <text x="160" y="274" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="600">
+            L = ${st.baseLength} мм | Паз = ${st.slotWidth} мм | Ø = ${st.holeDiam} мм
+        </text>
+        <text x="160" y="294" text-anchor="middle" fill="#64748b" font-size="11">
+            ${st.horizontal ? 'Горизонт ✓' : 'Горизонт —'} · ${st.parallel ? 'Параллельность ✓' : 'Параллельность —'} · ${st.concentric ? 'Концентричность ✓' : 'Концентричность —'}
+        </text>
+    `;
 }
 
 function checkCompassTree() {
@@ -488,8 +571,25 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    ['constraint-horizontal', 'constraint-parallel', 'constraint-concentric', 'dim-base-length', 'dim-slot-width', 'dim-hole-diam'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('input', function() {
+                compassTask2Passed = false;
+                clearSketchFeedback();
+                renderSketchPreview();
+            });
+            el.addEventListener('change', function() {
+                compassTask2Passed = false;
+                clearSketchFeedback();
+                renderSketchPreview();
+            });
+        }
+    });
+
     renderBuildTreeList();
     renderFlangePreview();
+    renderSketchPreview();
 });
 </script>
 
