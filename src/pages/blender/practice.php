@@ -166,7 +166,7 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="phys-blanket-mode">Физика покрывала:</label>
                                     <select id="phys-blanket-mode">
-                                        <option value="none">Не задана</option>
+                                        <option value="none">Не задана (пролетит сквозь кровать)</option>
                                         <option value="soft">Мягкое тело без столкновений</option>
                                         <option value="cloth">Ткань + Столкновение кровати</option>
                                     </select>
@@ -185,21 +185,21 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="phys-bowl-type">Тип чаши:</label>
                                     <select id="phys-bowl-type">
-                                        <option value="active">Активный</option>
+                                        <option value="active">Активный (чаша упадёт)</option>
                                         <option value="passive">Пассивный</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="phys-candy-type">Тип конфет:</label>
                                     <select id="phys-candy-type">
-                                        <option value="passive">Пассивный</option>
+                                        <option value="passive">Пассивный (конфеты зависнут в воздухе)</option>
                                         <option value="active">Активный</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="phys-collision-shape">Форма столкновения:</label>
                                     <select id="phys-collision-shape">
-                                        <option value="convex_hull">Выпуклая оболочка</option>
+                                        <option value="convex_hull">Выпуклая оболочка (закроет чашу крышкой)</option>
                                         <option value="sphere">Сфера</option>
                                         <option value="mesh">Меш</option>
                                     </select>
@@ -294,24 +294,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <div class="blender-sim-preview">
                             <h3>Диаграмма узлов и UV</h3>
                             <div class="blender-svg-wrapper">
-                                <svg id="blender-materials-svg" viewBox="0 0 360 220" width="100%" height="220" aria-label="Схема нодов материала">
-                                    <rect x="0" y="0" width="360" height="220" rx="8" fill="#1e222a" />
-                                    <rect x="18" y="54" width="94" height="58" rx="5" fill="#7f1d1d" stroke="#f87171" />
-                                    <text x="65" y="80" text-anchor="middle" fill="#fecaca" font-size="10">Coords / UV</text>
-                                    <text x="65" y="96" text-anchor="middle" fill="#fca5a5" font-size="9">проверка связи</text>
-
-                                    <rect x="134" y="54" width="96" height="58" rx="5" fill="#78350f" stroke="#fbbf24" />
-                                    <text x="182" y="80" text-anchor="middle" fill="#fef3c7" font-size="10">Image Texture</text>
-                                    <text x="182" y="96" text-anchor="middle" fill="#fde68a" font-size="9">Цвет / Альфа</text>
-
-                                    <rect x="252" y="54" width="90" height="58" rx="5" fill="#14532d" stroke="#4ade80" />
-                                    <text x="297" y="80" text-anchor="middle" fill="#dcfce7" font-size="10">Principled BSDF</text>
-                                    <text x="297" y="96" text-anchor="middle" fill="#bbf7d0" font-size="9">-> Вывод</text>
-
-                                    <line x1="112" y1="83" x2="134" y2="83" stroke="#f87171" stroke-width="2" stroke-dasharray="4 2" />
-                                    <line x1="230" y1="83" x2="252" y2="83" stroke="#fbbf24" stroke-width="2" />
-                                    <text x="180" y="156" text-anchor="middle" fill="#9ca3af" font-size="10.5">Логику и SVG-схему 3 задания подключим в следующем коммите</text>
-                                </svg>
+                                <svg id="blender-materials-svg" viewBox="0 0 360 220" width="100%" height="220" aria-label="Схема нодов материала"></svg>
                             </div>
                             <div id="blender-materials-feedback" class="practice-feedback" role="status" aria-live="polite"></div>
                         </div>
@@ -357,7 +340,7 @@ function syncBlenderPracticeProgress() {
         lightingDone: blenderPracticeState.lightingDone
     }));
 
-    const allCompleted = blenderPracticeState.modsDone && blenderPracticeState.physicsDone;
+    const allCompleted = blenderPracticeState.modsDone && blenderPracticeState.physicsDone && blenderPracticeState.materialsDone;
     const banner = document.getElementById('blender-practice-completion');
 
     if (allCompleted) {
@@ -402,6 +385,7 @@ function resetBlenderPractice() {
     localStorage.removeItem('blender_practice_completed');
     resetBlenderMods();
     resetBlenderPhysics();
+    resetBlenderMaterials();
     syncBlenderPracticeProgress();
 }
 
@@ -502,7 +486,6 @@ function renderBlenderRoomSvg() {
         }));
     }
 
-    // Привязка кровати к полу (если выключена — кровать висит выше уровня пола)
     const bedOffsetY = st.snapMode === 'face_vertex' ? 0 : (st.snapMode === 'increment' ? -6 : -14);
     svg.appendChild(el('rect', { x: 185, y: 162 + bedOffsetY, width: 105, height: 22, rx: st.decimate ? 0 : 3, fill: '#6b7280' }));
     svg.appendChild(el('rect', {
@@ -731,6 +714,157 @@ function resetBlenderPhysics() {
     syncBlenderPracticeProgress();
 }
 
+function renderBlenderMaterialsSvg() {
+    const svg = document.getElementById('blender-materials-svg');
+    if (!svg) return;
+
+    const ns = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs = {}) {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+        return node;
+    }
+
+    const coordLink = document.getElementById('mat-coord-link')?.value || 'broken_shader';
+    const bsdfLink = document.getElementById('mat-bsdf-link')?.value || 'uv_to_color';
+    const uvSeam = document.getElementById('mat-uv-seam')?.value || 'overlap';
+    const alphaMode = document.getElementById('mat-eevee-alpha')?.value || 'opaque';
+    const extraNoise = document.getElementById('mat-extra-noise')?.value || 'noise_mess';
+
+    svg.innerHTML = '';
+    svg.appendChild(el('rect', { x: 0, y: 0, width: 360, height: 220, rx: 8, fill: '#1e222a' }));
+
+    // Ноды
+    svg.appendChild(el('rect', { x: 14, y: 26, width: 92, height: 52, rx: 5, fill: '#7f1d1d', stroke: '#f87171' }));
+    const t1 = el('text', { x: 60, y: 48, 'text-anchor': 'middle', fill: '#fecaca', 'font-size': 9.5 });
+    t1.textContent = 'Tex Coord (UV)';
+    svg.appendChild(t1);
+    const t1Sub = el('text', { x: 60, y: 63, 'text-anchor': 'middle', fill: '#93c5fd', 'font-size': 8.5 });
+    t1Sub.textContent = coordLink === 'uv_vector' ? 'UV -> Vector' : 'Ошибка типа';
+    svg.appendChild(t1Sub);
+
+    svg.appendChild(el('rect', { x: 132, y: 26, width: 96, height: 52, rx: 5, fill: '#78350f', stroke: '#fbbf24' }));
+    const t2 = el('text', { x: 180, y: 48, 'text-anchor': 'middle', fill: '#fef3c7', 'font-size': 9.5 });
+    t2.textContent = 'Image Texture';
+    svg.appendChild(t2);
+    const t2Sub = el('text', { x: 180, y: 63, 'text-anchor': 'middle', fill: '#fde68a', 'font-size': 8.5 });
+    t2Sub.textContent = bsdfLink === 'color_to_base' ? 'Color -> Base' : 'Неверный вход';
+    svg.appendChild(t2Sub);
+
+    svg.appendChild(el('rect', { x: 254, y: 26, width: 92, height: 52, rx: 5, fill: '#14532d', stroke: '#4ade80' }));
+    const t3 = el('text', { x: 300, y: 48, 'text-anchor': 'middle', fill: '#dcfce7', 'font-size': 9.5 });
+    t3.textContent = 'Principled BSDF';
+    svg.appendChild(t3);
+    const t3Sub = el('text', { x: 300, y: 63, 'text-anchor': 'middle', fill: '#bbf7d0', 'font-size': 8.5 });
+    t3Sub.textContent = alphaMode === 'alpha_blend' ? 'Eevee Alpha' : 'Eevee Opaque';
+    svg.appendChild(t3Sub);
+
+    // Линии связи нодов
+    svg.appendChild(el('line', {
+        x1: 106, y1: 52, x2: 132, y2: 52,
+        stroke: coordLink === 'uv_vector' ? '#60a5fa' : '#f87171',
+        'stroke-width': 2.2,
+        'stroke-dasharray': coordLink === 'uv_vector' ? 'none' : '4 2'
+    }));
+    svg.appendChild(el('line', {
+        x1: 228, y1: 52, x2: 254, y2: 52,
+        stroke: bsdfLink === 'color_to_base' ? '#fbbf24' : '#f87171',
+        'stroke-width': 2.2,
+        'stroke-dasharray': bsdfLink === 'color_to_base' ? 'none' : '4 2'
+    }));
+
+    // Лишний узел шума
+    if (extraNoise === 'noise_mess') {
+        svg.appendChild(el('rect', { x: 138, y: 92, width: 84, height: 24, rx: 4, fill: '#450a0a', stroke: '#ef4444' }));
+        const tNoise = el('text', { x: 180, y: 107, 'text-anchor': 'middle', fill: '#fca5a5', 'font-size': 8.5 });
+        tNoise.textContent = 'Лишний Noise';
+        svg.appendChild(tNoise);
+    }
+
+    // UV-сетка и превью прозрачности стекла внизу
+    svg.appendChild(el('rect', { x: 24, y: 126, width: 130, height: 76, rx: 4, fill: '#262b36', stroke: '#4b5563' }));
+    if (uvSeam === 'seams_unwrapped') {
+        svg.appendChild(el('rect', { x: 38, y: 138, width: 44, height: 50, fill: 'none', stroke: '#34d399', 'stroke-width': 1.5 }));
+        svg.appendChild(el('rect', { x: 94, y: 138, width: 44, height: 50, fill: 'none', stroke: '#34d399', 'stroke-width': 1.5 }));
+    } else {
+        svg.appendChild(el('polygon', { points: '36,192 96,136 140,186', fill: 'none', stroke: '#f87171', 'stroke-width': 1.5 }));
+        svg.appendChild(el('polygon', { points: '48,140 132,148 80,194', fill: 'none', stroke: '#fca5a5', 'stroke-width': 1.2 }));
+    }
+
+    // Окно Eevee Alpha
+    svg.appendChild(el('rect', {
+        x: 206, y: 126, width: 130, height: 76, rx: 4,
+        fill: alphaMode === 'alpha_blend' ? '#38bdf8' : '#4b5563',
+        'fill-opacity': alphaMode === 'alpha_blend' ? 0.32 : 0.9,
+        stroke: alphaMode === 'alpha_blend' ? '#7dd3fc' : '#9ca3af'
+    }));
+    const tGlass = el('text', { x: 271, y: 168, 'text-anchor': 'middle', fill: '#f3f4f6', 'font-size': 10 });
+    tGlass.textContent = alphaMode === 'alpha_blend' ? 'Стекло прозрачно' : 'Стекло глухое';
+    svg.appendChild(tGlass);
+}
+
+function checkBlenderMaterials() {
+    const feedback = document.getElementById('blender-materials-feedback');
+    if (!feedback) return;
+
+    const coordLink = document.getElementById('mat-coord-link')?.value || 'broken_shader';
+    const bsdfLink = document.getElementById('mat-bsdf-link')?.value || 'uv_to_color';
+    const uvSeam = document.getElementById('mat-uv-seam')?.value || 'overlap';
+    const alphaMode = document.getElementById('mat-eevee-alpha')?.value || 'opaque';
+    const extraNoise = document.getElementById('mat-extra-noise')?.value || 'noise_mess';
+
+    const issues = [];
+    if (coordLink !== 'uv_vector') {
+        issues.push('Подключите выход UV узла «Текстурные координаты» (синий вектор) во вход «Вектор» узла «Изображение-текстура».');
+    }
+    if (bsdfLink !== 'color_to_base') {
+        issues.push('Соедините жёлтый выход «Цвет» текстуры со входом «Основной цвет» узла «Принципиальный BSDF».');
+    }
+    if (uvSeam !== 'seams_unwrapped') {
+        issues.push('Пометьте швы (Ctrl+E -> Пометить шов) и выполните развёртку (U -> Развернуть), чтобы текстура не тянулась.');
+    }
+    if (alphaMode !== 'alpha_blend') {
+        issues.push('В настройках материала для Eevee включите режим прозрачности «Альфа-смешивание» или «Альфа-хеш».');
+    }
+    if (extraNoise !== 'clean_nodes') {
+        issues.push('Уберите лишний узел шума из цепочки — он портит поверхность текстуры.');
+    }
+
+    if (issues.length === 0) {
+        blenderPracticeState.materialsDone = true;
+        feedback.className = 'practice-feedback success';
+        feedback.textContent = 'Шейдер и UV настроены верно: сокеты соединены по типам данных, развёртка со швами без наложений, прозрачность в Eevee включена.';
+    } else {
+        blenderPracticeState.materialsDone = false;
+        feedback.className = 'practice-feedback error';
+        feedback.textContent = issues[0];
+    }
+    syncBlenderPracticeProgress();
+}
+
+function resetBlenderMaterials() {
+    const cLink = document.getElementById('mat-coord-link');
+    const bLink = document.getElementById('mat-bsdf-link');
+    const seam = document.getElementById('mat-uv-seam');
+    const alpha = document.getElementById('mat-eevee-alpha');
+    const noise = document.getElementById('mat-extra-noise');
+
+    if (cLink) cLink.value = 'broken_shader';
+    if (bLink) bLink.value = 'uv_to_color';
+    if (seam) seam.value = 'overlap';
+    if (alpha) alpha.value = 'opaque';
+    if (noise) noise.value = 'noise_mess';
+
+    blenderPracticeState.materialsDone = false;
+    const feedback = document.getElementById('blender-materials-feedback');
+    if (feedback) {
+        feedback.className = 'practice-feedback';
+        feedback.textContent = '';
+    }
+    renderBlenderMaterialsSvg();
+    syncBlenderPracticeProgress();
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const testPassed = localStorage.getItem('blender_module_completed') === 'true';
     const lockedBox = document.getElementById('blender-practice-locked');
@@ -768,8 +902,18 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('btn-check-blender-physics')?.addEventListener('click', checkBlenderPhysics);
     document.getElementById('btn-reset-blender-physics')?.addEventListener('click', resetBlenderPhysics);
 
+    const matInputs = document.querySelectorAll('#task-blender-materials input, #task-blender-materials select');
+    matInputs.forEach(input => {
+        input.addEventListener('input', renderBlenderMaterialsSvg);
+        input.addEventListener('change', renderBlenderMaterialsSvg);
+    });
+
+    document.getElementById('btn-check-blender-materials')?.addEventListener('click', checkBlenderMaterials);
+    document.getElementById('btn-reset-blender-materials')?.addEventListener('click', resetBlenderMaterials);
+
     renderBlenderRoomSvg();
     renderBlenderPhysicsSvg();
+    renderBlenderMaterialsSvg();
 });
 </script>
 
