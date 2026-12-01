@@ -34,7 +34,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 1</span>
                     <h2>Модификаторы и геометрия комнаты</h2>
                 </div>
-                <p>Соберите рабочий набор модификаторов для интерьерной сцены комнаты: вырежьте оконный проём через «Логический» («Разница»), задайте стеклу толщину 0.01 м через «Объёмность», размножьте 7 книг через «Массив» с разделением (P -> По несвязанным + центр масс), сгладьте матрас и подушку («Подразделение поверхности») и отзеркальте крепление карниза по оси X («Симметрия»). Лишние и разрушающие сетку модификаторы (триангуляция, упрощение, remesh) в комнате не нужны — они портят геометрию.</p>
+                <p>Соберите рабочий набор модификаторов и подготовительных операций для сцены комнаты: вырежьте оконный проём через «Логический» («Разница»), задайте стеклу толщину 0.01 м («Объёмность»), размножьте 7 книг через «Массив» с применением и разделением в Edit Mode (P -> По несвязанным + центр масс), сгладьте матрас и подушку («Подразделение поверхности»), отзеркальте крепление карниза по оси X («Симметрия») и включите привязку к граням/вершинам, чтобы мебель не висела в воздухе.</p>
 
                 <div id="blender-modifiers-mount" class="practice-mount-box">
                     <div class="blender-sim-grid">
@@ -78,7 +78,7 @@ require_once __DIR__ . '/../../includes/header.php';
                             </div>
 
                             <div class="blender-sim-block">
-                                <h3>Параметры операций</h3>
+                                <h3>Параметры операций и привязки</h3>
                                 <div class="blender-param-row">
                                     <label for="param-boolean-op">Операция «Логический»:</label>
                                     <select id="param-boolean-op">
@@ -117,6 +117,21 @@ require_once __DIR__ . '/../../includes/header.php';
                                         <option value="apply_clean">Применить нужные модификаторы</option>
                                     </select>
                                 </div>
+                                <div class="blender-param-row">
+                                    <label for="param-snap-mode">Привязка мебели к полу и стенам (Shift+Tab):</label>
+                                    <select id="param-snap-mode">
+                                        <option value="off">Выключена (объекты проваливаются/висят)</option>
+                                        <option value="increment">Только по шагу сетки (неточно по высоте)</option>
+                                        <option value="face_vertex">К грани / вершине с выравниванием</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="param-subsurf-order">Порядок в стеке для матраса:</label>
+                                    <select id="param-subsurf-order">
+                                        <option value="after_tri">После триангуляции (заломы на углах)</option>
+                                        <option value="clean_stack">Чистый стек с фаской/подразделением</option>
+                                    </select>
+                                </div>
                             </div>
 
                             <div class="blender-sim-actions">
@@ -151,7 +166,7 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="phys-blanket-mode">Физика покрывала:</label>
                                     <select id="phys-blanket-mode">
-                                        <option value="none">Не задана (пролетит сквозь кровать)</option>
+                                        <option value="none">Не задана</option>
                                         <option value="soft">Мягкое тело без столкновений</option>
                                         <option value="cloth">Ткань + Столкновение кровати</option>
                                     </select>
@@ -170,21 +185,21 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="phys-bowl-type">Тип чаши:</label>
                                     <select id="phys-bowl-type">
-                                        <option value="active">Активный (чаша упадёт)</option>
+                                        <option value="active">Активный</option>
                                         <option value="passive">Пассивный</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="phys-candy-type">Тип конфет:</label>
                                     <select id="phys-candy-type">
-                                        <option value="passive">Пассивный (конфеты зависнут в воздухе)</option>
+                                        <option value="passive">Пассивный</option>
                                         <option value="active">Активный</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="phys-collision-shape">Форма столкновения:</label>
                                     <select id="phys-collision-shape">
-                                        <option value="convex_hull">Выпуклая оболочка (закроет чашу крышкой)</option>
+                                        <option value="convex_hull">Выпуклая оболочка</option>
                                         <option value="sphere">Сфера</option>
                                         <option value="mesh">Меш</option>
                                     </select>
@@ -405,7 +420,9 @@ function getBlenderModState() {
         arrayCount: Math.max(1, Math.min(12, parseInt(document.getElementById('param-array-count')?.value || '1', 10))),
         booksSplit: document.getElementById('param-books-split')?.value || 'single',
         mirrorAxis: document.getElementById('param-mirror-axis')?.value || 'X',
-        applyMode: document.getElementById('param-apply-mode')?.value || 'skip_apply'
+        applyMode: document.getElementById('param-apply-mode')?.value || 'skip_apply',
+        snapMode: document.getElementById('param-snap-mode')?.value || 'off',
+        subsurfOrder: document.getElementById('param-subsurf-order')?.value || 'after_tri'
     };
 }
 
@@ -485,20 +502,22 @@ function renderBlenderRoomSvg() {
         }));
     }
 
-    svg.appendChild(el('rect', { x: 185, y: 162, width: 105, height: 22, rx: st.decimate ? 0 : 3, fill: '#6b7280' }));
+    // Привязка кровати к полу (если выключена — кровать висит выше уровня пола)
+    const bedOffsetY = st.snapMode === 'face_vertex' ? 0 : (st.snapMode === 'increment' ? -6 : -14);
+    svg.appendChild(el('rect', { x: 185, y: 162 + bedOffsetY, width: 105, height: 22, rx: st.decimate ? 0 : 3, fill: '#6b7280' }));
     svg.appendChild(el('rect', {
         x: 190,
-        y: 152,
+        y: 152 + bedOffsetY,
         width: 95,
         height: 14,
-        rx: st.subsurf && !st.decimate ? 7 : 1,
+        rx: st.subsurf && !st.decimate && st.subsurfOrder === 'clean_stack' ? 7 : 1,
         fill: st.decimate ? '#ef4444' : (st.subsurf ? '#f97316' : '#9ca3af'),
         'fill-opacity': st.subsurf ? 0.85 : 0.7
     }));
 
     if (st.triangulate) {
-        svg.appendChild(el('line', { x1: 185, y1: 152, x2: 290, y2: 184, stroke: '#fca5a5', 'stroke-width': 1, 'stroke-dasharray': '2 2' }));
-        svg.appendChild(el('line', { x1: 290, y1: 152, x2: 185, y2: 184, stroke: '#fca5a5', 'stroke-width': 1, 'stroke-dasharray': '2 2' }));
+        svg.appendChild(el('line', { x1: 185, y1: 152 + bedOffsetY, x2: 290, y2: 184 + bedOffsetY, stroke: '#fca5a5', 'stroke-width': 1, 'stroke-dasharray': '2 2' }));
+        svg.appendChild(el('line', { x1: 290, y1: 152 + bedOffsetY, x2: 185, y2: 184 + bedOffsetY, stroke: '#fca5a5', 'stroke-width': 1, 'stroke-dasharray': '2 2' }));
     }
 }
 
@@ -523,17 +542,20 @@ function checkBlenderMods() {
     if (st.applyMode !== 'apply_clean') {
         issues.push('Не забудьте применить модификаторы перед отделением мешей и дальнейшей правкой.');
     }
-    if (!st.subsurf) {
-        issues.push('Добавьте «Подразделение поверхности» для сглаживания матраса и подушки.');
+    if (!st.subsurf || st.subsurfOrder !== 'clean_stack') {
+        issues.push('Добавьте «Подразделение поверхности» в чистый стек (без предшествующей триангуляции) для сглаживания матраса.');
     }
     if (!st.mirror || st.mirrorAxis !== 'X') {
         issues.push('Включите «Симметрию» по оси X для парного крепления карниза.');
+    }
+    if (st.snapMode !== 'face_vertex') {
+        issues.push('Включите привязку к грани/вершине с выравниванием, чтобы мебель точно встала на пол и к стене.');
     }
 
     if (issues.length === 0) {
         blenderPracticeState.modsDone = true;
         feedback.className = 'practice-feedback success';
-        feedback.textContent = 'Сборка комнаты выполнена верно: без лишних модификаторов, проём вырезан («Разница»), толщина стекла 0.01 м, 7 книг разделены на отдельные меши, матрас сглажен, крепления отзеркалены по X.';
+        feedback.textContent = 'Сборка комнаты выполнена верно: без лишних модификаторов, проём вырезан («Разница»), толщина стекла 0.01 м, 7 книг разделены на отдельные меши, привязка мебели и стек настроены чисто.';
     } else {
         blenderPracticeState.modsDone = false;
         feedback.className = 'practice-feedback error';
@@ -553,12 +575,16 @@ function resetBlenderMods() {
     const split = document.getElementById('param-books-split');
     const axis = document.getElementById('param-mirror-axis');
     const applyMode = document.getElementById('param-apply-mode');
+    const snapMode = document.getElementById('param-snap-mode');
+    const subsurfOrder = document.getElementById('param-subsurf-order');
     if (op) op.value = 'intersect';
     if (thick) thick.value = '0.05';
     if (count) count.value = '4';
     if (split) split.value = 'single';
     if (axis) axis.value = 'X';
     if (applyMode) applyMode.value = 'skip_apply';
+    if (snapMode) snapMode.value = 'off';
+    if (subsurfOrder) subsurfOrder.value = 'after_tri';
 
     blenderPracticeState.modsDone = false;
     const feedback = document.getElementById('blender-mods-feedback');
