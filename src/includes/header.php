@@ -55,6 +55,8 @@ $showSidebar = ($currentPage !== 'index.php');
             <a href="assemblies.php" data-href="assemblies.php" class="nav-link locked" data-page="assemblies">Основы сборок</a>
             <a href="export_import.php" data-href="export_import.php" class="nav-link locked" data-page="export">Экспорт и импорт</a>
             <a href="final_test.php" data-href="final_test.php" class="nav-link locked" data-page="final_test">Итоговое тестирование</a>
+            <a href="practice.php" data-href="practice.php" class="nav-link locked" data-page="practice">Практика</a>
+        </nav>
         </nav>
         <?php endif; ?>
 
