@@ -1,5 +1,8 @@
-<?php $pageTitle = 'Главная – Геометрическое моделирование'; ?>
-<?php include 'includes/header.php'; ?>
+<?php
+$pageTitle = 'Главная – Геометрическое моделирование';
+$pageClass = 'home-page';
+include 'includes/header.php';
+?>
 
 <div class="container">
     <section class="hero">

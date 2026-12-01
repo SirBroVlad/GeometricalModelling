@@ -1811,9 +1811,8 @@ body {
     padding-top: 16px;
 }
 
-/* Фирменная кнопка в стиле КОМПАС-3D (инженерный синий / бирюзовый акцент) */
 .btn.btn-compass {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    background-color: #0284c7;
     color: #ffffff;
     border: 1px solid #0369a1;
     box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
@@ -1822,14 +1821,13 @@ body {
 }
 
 .btn.btn-compass:hover {
-    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    background-color: #075985;
     box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
     transform: translateY(-1px);
 }
 
-/* Фирменная кнопка в стиле Blender (фирменный оранжевый + тёмный графит) */
 .btn.btn-blender {
-    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    background-color: #ea5a0ccc;
     color: #ffffff;
     border: 1px solid #9a3412;
     box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
@@ -1838,7 +1836,7 @@ body {
 }
 
 .btn.btn-blender:hover {
-    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    background-color:#ea580c;
     box-shadow: 0 6px 16px rgba(234, 88, 12, 0.38);
     transform: translateY(-1px);
 }
