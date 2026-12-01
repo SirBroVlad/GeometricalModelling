@@ -225,8 +225,83 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 3</span>
                     <h2>Узлы материалов, UV и прозрачность</h2>
                 </div>
-                <p>Свяжите выходы нодов по типам данных, подключите UV-координаты к текстуре и настройте прозрачность для движка Eevee.</p>
-                <div id="blender-materials-mount" class="practice-mount-box"></div>
+                <p>Настройте материал для обоев, пола и стекла в комнате: подключите «Текстурные координаты» (UV) к «Изображение-текстура», передайте цвет в «Принципиальный BSDF» -> «Вывод материала» и выберите режим прозрачности в Eevee. Избегайте смешивания несовместимых типов сокетов (вектор/шейдер/цвет), кривых UV и отключения отображения текстуры.</p>
+
+                <div id="blender-materials-mount" class="practice-mount-box">
+                    <div class="blender-sim-grid">
+                        <div class="blender-sim-controls">
+                            <div class="blender-sim-block">
+                                <h3>Связи узлов (Shading)</h3>
+                                <div class="blender-param-row">
+                                    <label for="mat-coord-link">Координаты -> Текстура:</label>
+                                    <select id="mat-coord-link">
+                                        <option value="broken_shader">Шейдер BSDF -> Вектор (несовместимый тип)</option>
+                                        <option value="generated_only">Сгенерировать (без развёртки)</option>
+                                        <option value="uv_vector">Текстурные координаты (UV) -> Вектор</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="mat-bsdf-link">Текстура -> Шейдер:</label>
+                                    <select id="mat-bsdf-link">
+                                        <option value="uv_to_color">Вектор (синий) -> Основной цвет (жёлтый, ошибка)</option>
+                                        <option value="color_to_base">Цвет (жёлтый) -> Основной цвет BSDF</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="mat-uv-seam">UV-развёртка и швы (U / Ctrl+E):</label>
+                                    <select id="mat-uv-seam">
+                                        <option value="overlap">Наложение UV и растянутые полигоны</option>
+                                        <option value="seams_unwrapped">Швы «Пометить шов» + Развернуть</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="mat-eevee-alpha">Прозрачность стекла в Eevee:</label>
+                                    <select id="mat-eevee-alpha">
+                                        <option value="opaque">Непрозрачно (оконный вид закрыт)</option>
+                                        <option value="alpha_blend">Альфа-смешивание / Альфа-хеш</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="mat-extra-noise">Лишний узел шума поверх развёртки:</label>
+                                    <select id="mat-extra-noise">
+                                        <option value="noise_mess">Забить шум в шероховатость и нормали (лишнее)</option>
+                                        <option value="clean_nodes">Оставить чистую цепочку без лишних узлов</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="blender-sim-actions">
+                                <button type="button" class="btn btn-primary" id="btn-check-blender-materials">Проверить материал и UV</button>
+                                <button type="button" class="btn btn-secondary" id="btn-reset-blender-materials">Сбросить</button>
+                            </div>
+                        </div>
+
+                        <div class="blender-sim-preview">
+                            <h3>Диаграмма узлов и UV</h3>
+                            <div class="blender-svg-wrapper">
+                                <svg id="blender-materials-svg" viewBox="0 0 360 220" width="100%" height="220" aria-label="Схема нодов материала">
+                                    <rect x="0" y="0" width="360" height="220" rx="8" fill="#1e222a" />
+                                    <rect x="18" y="54" width="94" height="58" rx="5" fill="#7f1d1d" stroke="#f87171" />
+                                    <text x="65" y="80" text-anchor="middle" fill="#fecaca" font-size="10">Coords / UV</text>
+                                    <text x="65" y="96" text-anchor="middle" fill="#fca5a5" font-size="9">проверка связи</text>
+
+                                    <rect x="134" y="54" width="96" height="58" rx="5" fill="#78350f" stroke="#fbbf24" />
+                                    <text x="182" y="80" text-anchor="middle" fill="#fef3c7" font-size="10">Image Texture</text>
+                                    <text x="182" y="96" text-anchor="middle" fill="#fde68a" font-size="9">Цвет / Альфа</text>
+
+                                    <rect x="252" y="54" width="90" height="58" rx="5" fill="#14532d" stroke="#4ade80" />
+                                    <text x="297" y="80" text-anchor="middle" fill="#dcfce7" font-size="10">Principled BSDF</text>
+                                    <text x="297" y="96" text-anchor="middle" fill="#bbf7d0" font-size="9">-> Вывод</text>
+
+                                    <line x1="112" y1="83" x2="134" y2="83" stroke="#f87171" stroke-width="2" stroke-dasharray="4 2" />
+                                    <line x1="230" y1="83" x2="252" y2="83" stroke="#fbbf24" stroke-width="2" />
+                                    <text x="180" y="156" text-anchor="middle" fill="#9ca3af" font-size="10.5">Логику и SVG-схему 3 задания подключим в следующем коммите</text>
+                                </svg>
+                            </div>
+                            <div id="blender-materials-feedback" class="practice-feedback" role="status" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section class="practice-task-card" id="task-blender-lighting-render">
