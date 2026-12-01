@@ -464,6 +464,17 @@ body {
     line-height: 1.6;
 }
 
+.media-block img,
+.content-img {
+    display: block;
+    width: 100%;
+    max-width: 820px;
+    height: 460px;
+    margin: 0 auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
 /* Стили для итогового тестирования */
 
 .final-quiz-question {

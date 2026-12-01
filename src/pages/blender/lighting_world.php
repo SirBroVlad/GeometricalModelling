@@ -18,7 +18,7 @@ include '../../includes/header.php';
         </ul>
 
         <div class="media-block">
-            <img src="/images/blender/lighting_world_setup.png" alt="Настройка освещения и мира World в сцене Blender">
+            <img src="/assets/img/blender/lighting_world_setup.png" alt="Настройка освещения и мира World в сцене Blender">
             <p class="img-caption">Рисунок 1. Работа источников света и фонового окружения World в сцене Blender</p>
         </div>
 
@@ -66,11 +66,6 @@ include '../../includes/header.php';
                 </tr>
             </tbody>
         </table>
-
-        <div class="media-block">
-            <img src="/images/blender/hdri_shadows_comparison.png" alt="Сравнение мягкости теней и освещения HDRI в Blender">
-            <p class="img-caption">Рисунок 2. Влияние размера источника света и окружения World на тени и блики</p>
-        </div>
 
         <h3>Интерактивный стенд: тип света и тени</h3>
         <div id="light-preset-stand" style="background: #1d2128; border: 1px solid #353b47; border-radius: 8px; padding: 14px 16px; margin-top: 12px; color: #e6ecf5;">

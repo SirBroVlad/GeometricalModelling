@@ -17,7 +17,7 @@ include '../../includes/header.php';
         </ul>
 
         <div class="media-block">
-            <img src="/images/blender/geometry_nodes_tree.png" alt="Дерево узлов Geometry Nodes в редакторе Blender">
+            <img src="/assets/img/blender/uv_pbr_nodes.png" alt="Дерево узлов Geometry Nodes в редакторе Blender">
             <p class="img-caption">Рисунок 1. Связь узлов геометрии, параметров и экземпляров в Geometry Nodes</p>
         </div>
 
@@ -60,7 +60,7 @@ include '../../includes/header.php';
         </table>
 
         <div class="media-block">
-            <img src="/images/blender/geometry_nodes_instances.png" alt="Расстановка экземпляров через Instance on Points в Blender">
+            <img src="/assets/img/blender/geometry_nodes_instances.png" alt="Расстановка экземпляров через Instance on Points в Blender">
             <p class="img-caption">Рисунок 2. Процедурная расстановка экземпляров по точкам с помощью Geometry Nodes</p>
         </div>
 

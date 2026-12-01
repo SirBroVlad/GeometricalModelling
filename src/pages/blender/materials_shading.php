@@ -17,7 +17,7 @@ include '../../includes/header.php';
         </ul>
 
         <div class="media-block">
-            <img src="/images/blender/shader_editor_nodes.png" alt="Редактор узлов Shader Editor и Principled BSDF в Blender">
+            <img src="/assets/img/blender/materials_principled_bsdf.png" alt="Редактор узлов Shader Editor и Principled BSDF в Blender">
             <p class="img-caption">Рисунок 1. Связь текстурных узлов и Principled BSDF в окне Shader Editor</p>
         </div>
 
@@ -74,7 +74,7 @@ include '../../includes/header.php';
         </table>
 
         <div class="media-block">
-            <img src="/images/blender/material_preview_roughness.png" alt="Сравнение шероховатости и металличности на материалах в Blender">
+            <img src="/assets/img/blender/materials_roughness_metallic.png" alt="Сравнение шероховатости и металличности на материалах в Blender">
             <p class="img-caption">Рисунок 2. Влияние Roughness и Metallic на блики и отражения материала</p>
         </div>
 

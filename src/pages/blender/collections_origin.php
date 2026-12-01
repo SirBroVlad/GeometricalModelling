@@ -17,7 +17,7 @@ include '../../includes/header.php';
         </ul>
 
         <div class="media-block">
-            <img src="/images/blender/collections_outliner.png" alt="Структура коллекций в окне Outliner Blender">
+            <img src="/assets/img/blender/collections_outliner.png" alt="Структура коллекций в окне Outliner Blender">
             <p class="img-caption">Рисунок 1. Организация объектов по коллекциям и управление их видимостью в Outliner</p>
         </div>
 
@@ -35,7 +35,7 @@ include '../../includes/header.php';
         </ul>
 
         <div class="media-block">
-            <img src="/assets/img/origin_point_cursor.png" alt="Положение опорной точки Origin и 3D-курсора в Blender">
+            <img src="/assets/img/blender/origin_point_cursor.png" alt="Положение опорной точки Origin и 3D-курсора в Blender">
             <p class="img-caption">Рисунок 2. Опорная точка Origin и работа с 3D-курсором при вращении и привязках</p>
         </div>
 
