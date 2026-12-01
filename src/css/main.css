@@ -1624,3 +1624,98 @@ body[data-module="blender"] .final-quiz-question:hover {
         gap: 6px;
     }
 }
+
+/* ==========================================================================
+   Главная страница и общая раскладка по высоте/ширине экрана
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1 0 auto;
+    width: 100%;
+    padding: 28px 0 40px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.welcome-card,
+.hero-section {
+    width: 100%;
+    text-align: center;
+}
+
+.modules-grid,
+.sections-grid,
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.modules-grid > *,
+.sections-grid > *,
+.cards-grid > * {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.modules-grid .btn,
+.modules-grid a.btn,
+.sections-grid .btn,
+.sections-grid a.btn,
+.cards-grid .btn,
+.cards-grid a.btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.site-footer,
+footer {
+    flex-shrink: 0;
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .main-content {
+        padding: 18px 0 28px;
+    }
+
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .modules-grid,
+    .sections-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
