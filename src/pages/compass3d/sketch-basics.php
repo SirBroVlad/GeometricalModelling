@@ -23,7 +23,7 @@
 
         <h3>Пошаговое создание первого эскиза</h3>
         <div class="media-block">
-            <img src="/assets/img/compass3d_new_sketch.png" alt="Создание нового эскиза" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_new_sketch.png" alt="Создание нового эскиза" class="content-img">
             <p class="img-caption">Рис. 7. Кнопка создания нового эскиза на панели инструментов</p>
         </div>
         <ol>

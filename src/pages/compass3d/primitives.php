@@ -24,7 +24,7 @@
         <p>Строится по двум противоположным углам. Прямоугольники используются для создания базовых контуров деталей, пазов и выступов.</p>
         
         <div class="media-block">
-            <img src="/assets/img/compass3d_primitives.png" alt="Панель геометрических примитивов" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_primitives.png" alt="Панель геометрических примитивов" class="content-img">
             <p class="img-caption">Рис. 8. Панель инструментов «Геометрия» с основными примитивами</p>
         </div>
 

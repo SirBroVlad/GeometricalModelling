@@ -56,7 +56,7 @@
 
         <h3>Пошаговое создание кругового массива</h3>
         <div class="media-block">
-            <img src="/assets/img/compass3d_circular_pattern.png" alt="Параметры кругового массива" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_circular_pattern.png" alt="Параметры кругового массива" class="content-img">
             <p class="img-caption">Рис. 16. Настройка параметров операции «Массив по концентрической окружности»</p>
         </div>
         

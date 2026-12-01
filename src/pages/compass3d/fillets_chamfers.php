@@ -75,7 +75,7 @@
             
         <h3>Пошаговое применение скругления или фаски</h3>
         <div class="media-block">
-            <img src="/assets/img/compass3d_fillets_panel.png" alt="Панель операции скругления" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_fillets_panel.png" alt="Панель операции скругления" class="content-img">
             <p class="img-caption">Рис. 15. Панель свойств операции «Скругление»</p>
         </div>
         <ol>

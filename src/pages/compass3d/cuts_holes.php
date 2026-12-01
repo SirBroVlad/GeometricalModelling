@@ -29,7 +29,7 @@
         </ul>
 
         <div class="media-block">
-            <img src="/assets/img/compass3d_cut_extrude.png" alt="Параметры вырезания выдавливанием" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_cut_extrude.png" alt="Параметры вырезания выдавливанием" class="content-img">
             <p class="img-caption">Рис. 14. Панель свойств операции «Вырезать выдавливанием»</p>
         </div>
 

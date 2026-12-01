@@ -1,0 +1,122 @@
+<?php
+$pageTitle = 'Камера и рендер в Blender';
+$moduleName = 'blender';
+include '../../includes/header.php';
+?>
+
+<div class="container">
+    <section class="content-section">
+        <h2>Раздел 11: Камера и рендер (Camera & Render)</h2>
+
+        <h3>Настройка камеры и кадрирование</h3>
+        <p><strong>Камера</strong> определяет итоговую точку обзора и композицию финального изображения. Переключиться в вид из активной камеры можно клавишей <kbd>Numpad 0</kbd>, а быстро подстроить ракурс под текущий вид вьюпорта – через <kbd>Ctrl + Alt + Numpad 0</kbd>.</p>
+        <ul>
+            <li><strong>Фокусное расстояние (Focal Length, мм)</strong> – управляет углом обзора: широкие значения (18–28 мм) расширяют пространство, а портретные/теле (50–85+ мм) сжимают перспективу и уменьшают искажения.</li>
+            <li><strong>Глубина резкости (Depth of Field)</strong> – позволяет размыть передний или задний план, задав точку фокуса (<em>Focus Distance</em> или объект в поле <em>Focus on Object</em>) и диафрагму (<em>F-Stop</em>).</li>
+            <li><strong>Паспарту (Passepartout) и направляющие</strong> – во вкладке <em>Camera Properties → Viewport Display</em> удобно затемнять область вне кадра и включать сетку композиции.</li>
+        </ul>
+
+        <div class="media-block">
+            <img src="/assets/img/blender/camera_render_setup.png" alt="Настройка камеры и кадрирования в сцене Blender">
+            <p class="img-caption">Рисунок 1. Работа с камерой, глубиной резкости и кадрированием в Blender</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Быстрая навигация камерой во вьюпорте</h4>
+            <p>Включите в боковой панели (<kbd>N</kbd> → <em>View → View Lock</em>) галочку <strong>Camera to View</strong>, чтобы двигать камеру обычной навигацией вьюпорта, а после выбора ракурса снимите её, чтобы случайно не сбить кадр.</p>
+        </div>
+
+        <h3>Движки рендера и параметры качества</h3>
+        <p>Во вкладке <strong>Render Properties</strong> выбирается движок расчёта финального кадра и задаются параметры качества:</p>
+        <ul>
+            <li><strong>Eevee</strong> – быстрый движок рендера в реальном времени; отлично подходит для предпросмотра, стилистики, анимаций и быстрых итераций.</li>
+            <li><strong>Cycles</strong> – физически корректный движок трассировки лучей (<em>Path Tracing</em>) с реалистичными отражениями, преломлениями, тенями и рассеянным светом; требует больше сэмплов (<em>Samples</em>) и времени.</li>
+            <li><strong>Шумоподавление (Denoising)</strong> – очищает зернистость в Cycles при умеренном числе сэмплов, сохраняя четкость деталей.</li>
+        </ul>
+
+        <h3>Разрешение и сохранение результата</h3>
+        <p>Во вкладке <strong>Output Properties</strong> настраиваются размер кадра и формат сохранения:</p>
+        <ul>
+            <li><strong>Resolution (X × Y и Percentage)</strong> – базовый Full HD (1920×1080); для черновых тестов удобно снижать масштаб до 50%.</li>
+            <li><strong>Формат вывода и путь</strong> – для статичных кадров используют <em>PNG</em> (с возможностью прозрачного фона через <em>RGBA</em>) или <em>JPEG</em>, а для анимации чаще рендерят последовательность кадров в PNG перед сборкой в видео.</li>
+        </ul>
+
+        <div class="media-block">
+            <img src="/assets/img/blender/render_engines_comparison.png" alt="Сравнение качества и шумоподавления в рендере Blender">
+            <p class="img-caption">Рисунок 2. Настройки рендера, сэмплов, шумоподавления и итогового кадра в Blender</p>
+        </div>
+
+        <h3>Сравнение подходов к рендеру</h3>
+        <table class="hotkeys-table">
+            <thead>
+                <tr>
+                    <th>Режим / параметр</th>
+                    <th>Особенности</th>
+                    <th>Когда использовать</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Eevee</td>
+                    <td>Высокая скорость в реальном времени, быстрый отклик</td>
+                    <td>Черновые проверки, стилизованная графика, быстрые анимации</td>
+                </tr>
+                <tr>
+                    <td>Cycles</td>
+                    <td>Трассировка лучей, точный свет, стекло и отражения</td>
+                    <td>Финальные реалистичные кадры, сложные материалы и тени</td>
+                </tr>
+                <tr>
+                    <td>Samples + Denoising</td>
+                    <td>Баланс времени расчёта и чистоты картинки</td>
+                    <td>Ускорение Cycles без лишнего шума на финальном изображении</td>
+                </tr>
+                <tr>
+                    <td>PNG (RGBA)</td>
+                    <td>Сохранение качества без потерь и поддержка альфа-канала</td>
+                    <td>Финальные картинки, постобработка и кадры с прозрачным фоном</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="media-block video-block">
+            <h3>Видеоурок: Настройка камеры, Eevee/Cycles и вывод кадра</h3>
+            <div class="video-container">
+                <iframe src="https://rutube.ru/play/embed/22b3436dce75729841dd8560a0e8a8b1/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+            </div>
+            <p class="img-caption">Видео 10. Кадрирование, глубина резкости, движки рендера и сохранение изображения</p>
+        </div>
+
+        <div class="info-block">
+            <h4>Практический совет</h4>
+            <p>Сначала проверьте ракурс, свет и композицию на пониженном проценте разрешения (например, 50%) или в <em>Eevee</em>, а на финальный рендер в <em>Cycles</em> с нужным числом сэмплов и <em>Denoising</em> переходите только когда сцена уже собрана.</p>
+        </div>
+
+        <div class="info-block" style="margin-top: 28px; padding: 24px 28px; border-radius: 12px; border: 2px solid #ff9900; background: linear-gradient(135deg, rgba(255, 153, 0, 0.14), rgba(255, 184, 77, 0.04));">
+            <div style="font-size: 0.85em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ff9900; margin-bottom: 6px;">Теоретический курс пройден</div>
+            <h3 style="margin: 0 0 10px 0;">Поздравляем – вся теория по модулю «Blender» освоена!</h3>
+            <p style="margin: 0 0 16px 0;">Вы прошли полный цикл от интерфейса, трансформаций и редактирования меша до модификаторов, коллекций и Origin, материалов, UV-развёртки, Geometry Nodes, света и финального рендера. Теперь ваши знания готовы к итоговой проверке.</p>
+            <a href="final_test.php" id="start-blender-final-test" class="btn">Перейти к итоговому тестированию</a>
+        </div>
+    </section>
+
+    <nav class="section-nav">
+        <a href="lighting_world.php" class="btn">Освещение и мир</a>
+    </nav>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const startTestBtn = document.getElementById('start-blender-final-test');
+    if (!startTestBtn) return;
+
+    startTestBtn.addEventListener('click', function() {
+        localStorage.setItem('blender_render_passed', 'true');
+        if (typeof updateSidebarProgress === 'function') {
+            updateSidebarProgress();
+        }
+    });
+});
+</script>
+
+<?php include '../../includes/footer.php'; ?>

@@ -26,7 +26,7 @@
         </ul>
         <h3>Применение геометрических зависимостей</h3>
         <div class="media-block">
-            <img src="/assets/img/compass3d_constraints.png" alt="Применение геометрических зависимостей" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_constraints.png" alt="Применение геометрических зависимостей" class="content-img">
             <p class="img-caption">Рис. 10. Пример применения зависимостей: параллельность, перпендикулярность, касание</p>
         </div>
         

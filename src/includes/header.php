@@ -1,5 +1,7 @@
-<?php 
+<?php
 $currentPage = basename($_SERVER['PHP_SELF']);
+$requestUri = $_SERVER['REQUEST_URI'] ?? '';
+$isBlenderModule = (strpos($requestUri, '/pages/blender/') !== false) || (isset($moduleName) && $moduleName === 'blender');
 $showSidebar = ($currentPage !== 'index.php');
 ?>
 <!DOCTYPE html>
@@ -7,22 +9,40 @@ $showSidebar = ($currentPage !== 'index.php');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $pageTitle ?? 'Геометрическое моделирование'; ?></title>
+    <title><?php echo htmlspecialchars($pageTitle ?? 'Геометрическое моделирование'); ?></title>
     <link rel="stylesheet" href="/css/main.css">
 </head>
-<body>
+<body data-module="<?php echo $isBlenderModule ? 'blender' : 'compass3d'; ?>">
     <?php if ($showSidebar): ?>
     <aside class="sidebar-nav" id="sidebar-nav">
         <div class="sidebar-header">
-            <h3>Прогресс модуля по КОМПАС-3D</h3>
+            <h3><?php echo $isBlenderModule ? 'Прогресс модуля по Blender' : 'Прогресс модуля по КОМПАС-3D'; ?></h3>
             <div class="progress-container">
                 <div class="progress-bar" id="module-progress-bar" style="width: 0%;"></div>
             </div>
             <p class="progress-text" id="module-progress-text">0% пройдено</p>
         </div>
-        
+
+        <?php if ($isBlenderModule): ?>
         <nav class="sidebar-links">
-            <a href="interface.php" data-href="interface.php" class="nav-link" data-page="interface">Интерфейс</a>
+            <a href="/pages/blender/intro.php" class="nav-link" data-page="intro" data-href="/pages/blender/intro.php">Введение в Blender</a>
+            <a href="/pages/blender/interface.php" class="nav-link locked" data-page="interface" data-href="/pages/blender/interface.php">Интерфейс и навигация</a>
+            <a href="/pages/blender/objects_transforms.php" class="nav-link locked" data-page="transforms" data-href="/pages/blender/objects_transforms.php">Объекты и трансформации</a>
+            <a href="/pages/blender/edit_mode_mesh.php" class="nav-link locked" data-page="mesh" data-href="/pages/blender/edit_mode_mesh.php">Режим редактирования меша</a>
+            <a href="/pages/blender/modifiers.php" class="nav-link locked" data-page="modifiers" data-href="/pages/blender/modifiers.php">Модификаторы</a>
+            <a href="/pages/blender/collections_origin.php" class="nav-link locked" data-page="collections" data-href="/pages/blender/collections_origin.php">Коллекции и Origin</a>
+            <a href="/pages/blender/materials_shading.php" class="nav-link locked" data-page="materials" data-href="/pages/blender/materials_shading.php">Материалы и шейдеры</a>
+            <a href="/pages/blender/uv_textures.php" class="nav-link locked" data-page="uv_textures" data-href="/pages/blender/uv_textures.php">UV-развёртка и текстуры</a>
+            <a href="/pages/blender/geometry_nodes.php" class="nav-link locked" data-page="geometry_nodes" data-href="/pages/blender/geometry_nodes.php">Geometry Nodes</a>
+            <a href="/pages/blender/lighting_world.php" class="nav-link locked" data-page="lighting" data-href="/pages/blender/lighting_world.php">Освещение и мир</a>
+            <a href="/pages/blender/camera_render.php" class="nav-link locked" data-page="render" data-href="/pages/blender/camera_render.php">Камера и рендер</a>
+            <a href="/pages/blender/final_test.php" class="nav-link locked" data-page="final_test" data-href="/pages/blender/final_test.php">Итоговое тестирование</a>
+        </nav>
+        <?php else: ?>
+        <nav class="sidebar-links">
+            <a href="intro.php" data-href="intro.php" class="nav-link" data-page="intro">Знакомство</a>
+            <a href="installation.php" data-href="installation.php" class="nav-link locked" data-page="installation">Установка</a>
+            <a href="interface.php" data-href="interface.php" class="nav-link locked" data-page="interface">Интерфейс</a>
             <a href="sketch-basics.php" data-href="sketch-basics.php" class="nav-link locked" data-page="sketch">Основы эскизов</a>
             <a href="primitives.php" data-href="primitives.php" class="nav-link locked" data-page="primitives">Геометрические примитивы</a>
             <a href="dimensions.php" data-href="dimensions.php" class="nav-link locked" data-page="dimensions">Размеры и допуски</a>
@@ -36,9 +56,10 @@ $showSidebar = ($currentPage !== 'index.php');
             <a href="export_import.php" data-href="export_import.php" class="nav-link locked" data-page="export">Экспорт и импорт</a>
             <a href="final_test.php" data-href="final_test.php" class="nav-link locked" data-page="final_test">Итоговое тестирование</a>
         </nav>
-        
+        <?php endif; ?>
+
         <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Свернуть панель">
-            <span>&lt;</span>
+            <span><</span>
         </button>
     </aside>
     <div class="main-content-wrapper">
@@ -58,8 +79,4 @@ $showSidebar = ($currentPage !== 'index.php');
             </nav>
         </div>
     </header>
-    <main class="site-main"></main>
-    <?php if ($showSidebar): ?>
-    </div>
-    <?php endif; ?>
-</body>
+    <main class="site-main">

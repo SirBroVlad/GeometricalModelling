@@ -31,7 +31,7 @@
         </ul>
 
         <div class="media-block">
-            <img src="/assets/img/compass3d_extrude_panel.png" alt="Панель параметров операции выдавливания" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_extrude_panel.png" alt="Панель параметров операции выдавливания" class="content-img">
             <p class="img-caption">Рис. 11. Панель свойств операции «Выдавливание» с основными параметрами</p>
         </div>
 
@@ -87,7 +87,7 @@
         <p>При выполнении операции выдавливания в детали, которая уже содержит другие тела, система предложит выбрать тип логической операции. Это позволяет создавать сложные формы путем комбинирования простых элементов.</p>
         
         <div class="media-block">
-            <img src="/assets/img/compass3d_boolean_operations.png" alt="Логические операции с телами" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_boolean_operations.png" alt="Логические операции с телами" class="content-img">
             <p class="img-caption">Рис. 12. Визуализация логических операций: добавление, вычитание и пересечение</p>
         </div>
 

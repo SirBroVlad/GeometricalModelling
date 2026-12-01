@@ -1,176 +1,153 @@
-<?php $pageTitle = 'Основы работы со сборками'; ?>
-<?php include '../../includes/header.php'; ?>
+<?php
+$pageTitle = 'Основы сборок в КОМПАС-3D';
+$moduleName = 'compass3d';
+include '../../includes/header.php';
+?>
 
 <div class="container">
     <section class="content-section">
-        <h2>Основы работы со сборками</h2>
-        
-        <h3>Что такое сборка?</h3>
-        <p>Сборка в КОМПАС-3D – это документ, который объединяет несколько деталей в единое изделие. В отличие от детали, сборка не имеет собственной геометрии, а содержит ссылки на компоненты (детали и подсборки) и информацию об их взаимном расположении.</p>
-        
+        <h2>Раздел 11: Основы сборок в КОМПАС-3D</h2>
+
+        <h3>Что такое сборочная модель?</h3>
+        <p>Сборочная модель (файл <code>.a3d</code>) объединяет несколько деталей и подсборок в единое изделие с помощью сопряжений и позиционирования компонентов в пространстве.</p>
+        <ul>
+            <li><strong>Компоненты сборки</strong> – отдельные детали (<code>.m3d</code>) или вложенные сборки (<code>.a3d</code>), добавленные в окно сборки.</li>
+            <li><strong>Сопряжения</strong> – правила взаимного положения элементов (совпадение, соосность, параллельность, перпендикулярность, расстояние и угол).</li>
+            <li><strong>Дерево конструирования</strong> – иерархия компонентов, сопряжений и вспомогательных объектов сборки.</li>
+        </ul>
+
         <div class="info-block">
-            <h4>Иерархия сборки</h4>
-            <p>Сборки могут быть многоуровневыми: в одну сборку можно входить другие сборки (подсборки). Например, сборка "Автомобиль" содержит подсборки "Двигатель", "Кузов", "Шасси", каждая из которых состоит из отдельных деталей.</p>
+            <h4>Степени свободы и фиксация</h4>
+            <p>Первый базовый компонент обычно фиксируют в пространстве, а последующие детали привязывают сопряжениями так, чтобы убрать лишние степени свободы и исключить перекосы при изменении размеров.</p>
         </div>
 
-        <h3>Основные понятия</h3>
-        <ul>
-            <li><strong>Компонент</strong> – любая деталь или подсборка, входящая в состав сборки.</li>
-            <li><strong>Сопряжение</strong> – ограничение, которое определяет взаимное положение компонентов (совпадение, параллельность, перпендикулярность и т.д.).</li>
-            <li><strong>Степени свободы</strong> – каждый компонент в сборке имеет 6 степеней свободы (3 перемещения и 3 вращения). Сопряжения ограничивают эти степени свободы.</li>
-            <li><strong>Полностью определенная сборка</strong> – все компоненты зафиксированы сопряжениями и не могут двигаться.</li>
-        </ul>
+        <h3>Интерактивная схема узлов сборки</h3>
+        <p>Наведите курсор на элементы схемы, чтобы увидеть описание каждого узла сборки:</p>
 
-        <h3>Типы сопряжений</h3>
-        <ul>
-            <li><strong>Совпадение</strong> – совмещение граней, осей или точек двух компонентов.</li>
-            <li><strong>Параллельность</strong> – грани или оси компонентов параллельны друг другу.</li>
-            <li><strong>Перпендикулярность</strong> – грани или оси компонентов перпендикулярны.</li>
-            <li><strong>Касательность</strong> – поверхности компонентов касаются друг друга.</li>
-            <li><strong>Соосность</strong> – оси цилиндрических поверхностей совпадают.</li>
-        </ul>
-
-            <h3>Интерактивная схема болтового соединения</h3>
-        <p>Наведите курсор на элементы сборки, чтобы увидеть информацию о них:</p>
-        
         <div class="assembly-diagram">
-        <svg viewBox="0 0 500 500" class="assembly-svg">
-            <!-- Болт (рисуем первым, чтобы был на заднем плане) -->
-            <g class="assembly-part" data-part="Болт" data-info="Болт ГОСТ 7798-70, М10х60, класс прочности 8.8">
-                <!-- Головка болта -->
-                <polygon points="200,20 215,28 215,44 200,52 185,44 185,28" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/>
-                <!-- Стержень болта -->
-                <rect x="192" y="52" width="16" height="170" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/>
-                <!-- Резьба -->
-                <line x1="194" y1="90" x2="206" y2="90" stroke="#2c3e50" stroke-width="1"/>
-                <line x1="194" y1="95" x2="206" y2="95" stroke="#2c3e50" stroke-width="1"/>
-                <line x1="194" y1="100" x2="206" y2="100" stroke="#2c3e50" stroke-width="1"/>
-                <line x1="194" y1="105" x2="206" y2="105" stroke="#2c3e50" stroke-width="1"/>
-                <line x1="194" y1="110" x2="206" y2="110" stroke="#2c3e50" stroke-width="1"/>
-                <text x="200" y="38" text-anchor="middle" fill="white" font-size="10">Болт</text>
-            </g>
-            
-            <!-- Верхняя пластина (рисуем поверх болта) -->
-            <g class="assembly-part" data-part="Верхняя пластина" data-info="Деталь 1: Стальная пластина 100x60x10 мм">
-                <rect x="100" y="50" width="200" height="60" fill="#4a90e2" stroke="#2c3e50" stroke-width="2"/>
-                <text x="150" y="85" text-anchor="middle" fill="white" font-size="12">Пластина 1</text>
-            </g>
-            
-            <!-- Нижняя пластина -->
-            <g class="assembly-part" data-part="Нижняя пластина" data-info="Деталь 2: Стальная пластина 100x60x10 мм">
-                <rect x="100" y="150" width="200" height="60" fill="#4a90e2" stroke="#2c3e50" stroke-width="2"/>
-                <text x="150" y="185" text-anchor="middle" fill="white" font-size="12">Пластина 2</text>
-            </g>
-            
-            <!-- Шайба -->
-            <g class="assembly-part" data-part="Шайба" data-info="Стандартная шайба ГОСТ 11371-78, диаметр 10 мм">
-                <ellipse cx="200" cy="120" rx="25" ry="8" fill="#f5a623" stroke="#2c3e50" stroke-width="2"/>
-                <ellipse cx="200" cy="120" rx="10" ry="3" fill="white" stroke="#2c3e50" stroke-width="1"/>
-                <text x="200" y="125" text-anchor="middle" fill="#2c3e50" font-size="10">Шайба</text>
-            </g>
-            
-            <!-- Гайка -->
-            <g class="assembly-part" data-part="Гайка" data-info="Шестигранная гайка ГОСТ 5915-70, М10">
-                <polygon points="200,220 215,228 215,244 200,252 185,244 185,228" fill="#e74c3c" stroke="#2c3e50" stroke-width="2"/>
-                <text x="200" y="240" text-anchor="middle" fill="white" font-size="10">Гайка</text>
-            </g>
-            
-            <!-- Размерные линии -->
-            <line x1="320" y1="50" x2="320" y2="110" stroke="#27ae60" stroke-width="1" stroke-dasharray="5,5"/>
-            <text x="330" y="85" fill="#27ae60" font-size="11">Толщина пакета</text>
-        </svg>
-            
+            <svg viewBox="0 0 460 320" class="assembly-svg">
+                <defs>
+                    <linearGradient id="compassCadBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#232a34"/>
+                        <stop offset="100%" stop-color="#181d24"/>
+                    </linearGradient>
+                    <linearGradient id="basePlateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#5d728c"/>
+                        <stop offset="100%" stop-color="#3c4b5e"/>
+                    </linearGradient>
+                    <linearGradient id="shaftMetalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#eef4fb"/>
+                        <stop offset="50%" stop-color="#b6c5d6"/>
+                        <stop offset="100%" stop-color="#7c8da3"/>
+                    </linearGradient>
+                    <linearGradient id="fastenerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ff9d3b"/>
+                        <stop offset="100%" stop-color="#d96400"/>
+                    </linearGradient>
+                    <filter id="cadShadow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0a0d12" flood-opacity="0.55"/>
+                    </filter>
+                </defs>
+
+                <rect x="8" y="8" width="444" height="304" rx="12" fill="url(#compassCadBg)" stroke="#384454" stroke-width="1.5"/>
+
+                <g stroke="#2d3746" stroke-width="1" opacity="0.55">
+                    <line x1="25" y1="265" x2="435" y2="265"/>
+                    <line x1="45" y1="245" x2="415" y2="245"/>
+                    <line x1="65" y1="225" x2="395" y2="225"/>
+                </g>
+
+                <line x1="230" y1="32" x2="230" y2="255" stroke="#58a6ff" stroke-width="1.3" stroke-dasharray="10,4,2,4" opacity="0.8"/>
+
+                <g class="assembly-part" data-part="Базовая деталь (плита)" data-info="Опорный компонент сборки, задающий систему координат и базу для установки остальных деталей и сопряжений.">
+                    <polygon points="85,185 230,135 375,185 230,235" fill="url(#basePlateGrad)" stroke="#9ab0c9" stroke-width="1.8" filter="url(#cadShadow)"/>
+                    <polygon points="85,185 230,235 230,252 85,202" fill="#313d4d" stroke="#7d93ad" stroke-width="1.3"/>
+                    <polygon points="230,235 375,185 375,202 230,252" fill="#252f3c" stroke="#6a7f99" stroke-width="1.3"/>
+                    <ellipse cx="230" cy="185" rx="34" ry="15" fill="#181e26" stroke="#8ba2bd" stroke-width="1.5"/>
+
+                    <line x1="115" y1="196" x2="72" y2="244" stroke="#8ba2bd" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <rect x="18" y="246" width="118" height="26" rx="6" fill="#202732" stroke="#6d84a0" stroke-width="1.2"/>
+                    <text x="77" y="263" text-anchor="middle" fill="#c9daf0" font-size="11.5" font-weight="bold">Базовая деталь</text>
+                </g>
+
+                <g class="assembly-part" data-part="Соединяемый компонент (вал / втулка)" data-info="Присоединяемая деталь, которая позиционируется относительно базовой детали с помощью сопряжений совпадения и соосности.">
+                    <rect x="206" y="72" width="48" height="112" rx="4" fill="url(#shaftMetalGrad)" stroke="#5b6c82" stroke-width="1.5" filter="url(#cadShadow)"/>
+                    <ellipse cx="230" cy="72" rx="24" ry="9" fill="#f5f9fe" stroke="#5b6c82" stroke-width="1.5"/>
+                    <ellipse cx="230" cy="122" rx="24" ry="9" fill="none" stroke="#6d7e94" stroke-width="1.2"/>
+                    <ellipse cx="230" cy="184" rx="24" ry="9" fill="#9fb0c4" stroke="#5b6c82" stroke-width="1.5"/>
+
+                    <line x1="254" y1="105" x2="322" y2="74" stroke="#9ecbff" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <rect x="324" y="56" width="118" height="34" rx="6" fill="#202732" stroke="#58a6ff" stroke-width="1.2"/>
+                    <text x="383" y="71" text-anchor="middle" fill="#9ecbff" font-size="11" font-weight="bold">Присоединяемый</text>
+                    <text x="383" y="84" text-anchor="middle" fill="#9ecbff" font-size="11" font-weight="bold">компонент</text>
+                </g>
+
+                <g class="assembly-part" data-part="Сопряжение (ось соосности)" data-info="Зависимость между элементами деталей (например, соосность отверстий и вала или совпадение плоскостей), фиксирующая положение в сборке.">
+                    <line x1="175" y1="130" x2="285" y2="130" stroke="#39d353" stroke-width="2.5" stroke-dasharray="5,3"/>
+                    <circle cx="230" cy="130" r="9" fill="#18261c" stroke="#39d353" stroke-width="2"/>
+                    <circle cx="230" cy="130" r="3" fill="#56e36e"/>
+
+                    <line x1="175" y1="130" x2="128" y2="96" stroke="#39d353" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <rect x="18" y="74" width="112" height="26" rx="6" fill="#1b261f" stroke="#39d353" stroke-width="1.2"/>
+                    <text x="74" y="91" text-anchor="middle" fill="#56e36e" font-size="11.5" font-weight="bold">Сопряжение</text>
+                </g>
+
+                <g class="assembly-part" data-part="Крепёжный элемент" data-info="Стандартное изделие или крепёж (болт, винт, шпилька), устанавливаемый по соосности и опорной плоскости для фиксации узла.">
+                    <polygon points="315,152 332,146 349,152 349,164 332,170 315,164" fill="url(#fastenerGrad)" stroke="#ffbe73" stroke-width="1.4" filter="url(#cadShadow)"/>
+                    <rect x="325" y="166" width="14" height="18" rx="2" fill="#e87a14" stroke="#7d3c00" stroke-width="1.2"/>
+
+                    <line x1="349" y1="158" x2="368" y2="148" stroke="#ff9d3b" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <rect x="364" y="130" width="78" height="26" rx="6" fill="#2b2117" stroke="#ea7600" stroke-width="1.2"/>
+                    <text x="403" y="147" text-anchor="middle" fill="#ffb86c" font-size="11.5" font-weight="bold">Крепёж</text>
+                </g>
+            </svg>
+
             <div class="assembly-tooltip" id="assembly-tooltip">
-                <h4 id="tooltip-title">Наведите на деталь</h4>
-                <p id="tooltip-info">Кликните на любой элемент сборки, чтобы увидеть информацию о нем</p>
+                <h4 id="tooltip-title">Наведите на элемент сборки</h4>
+                <p id="tooltip-info">Наведите курсор на любую деталь или элемент сопряжения на схеме, чтобы увидеть описание.</p>
             </div>
-        </div>
-
-        <div class="info-block">
-            <h4>Как читать схему?</h4>
-            <p>На схеме показано типовое болтовое соединение двух пластин. Обратите внимание на порядок компонентов: болт проходит через обе пластины, снизу устанавливается шайба (для увеличения площади опоры), затем навинчивается гайка. Все сопряжения (соосность отверстия и болта, совпадение граней гайки и шайбы) накладываются автоматически при вставке стандартных изделий.</p>
-        </div>
-
-        <h3>Пошаговое создание сборки</h3>
-        <div class="media-block">
-            <img src="/assets/img/compass3d_assembly_panel.png" alt="Панель управления сборкой" class="content-img">
-            <p class="img-caption">Рис. 17. Дерево построения сборки и панель сопряжений</p>
-        </div>
-        
-        <ol>
-            <li>Создайте новый документ типа "Сборка" (Файл -> Создать -> Сборка).</li>
-            <li>Добавьте первый компонент. Обычно это базовая деталь, которая фиксируется в пространстве (правый клик по компоненту в дереве -> Зафиксировать).</li>
-            <li>Добавьте следующие компоненты через меню "Вставить компонент из файла".</li>
-            <li>Наложите сопряжения. Выберите команду "Сопряжение" на панели инструментов, укажите тип (например, Соосность) и выберите соответствующие цилиндрические грани двух деталей.</li>
-            <li>Повторяйте наложение сопряжений до тех пор, пока деталь не займет нужное положение (не исчезнут лишние степени свободы).</li>
-        </ol>
-
-        <div class="media-block video-block">
-            <h3>Видеоурок: Создание простой сборки</h3>
-            <div class="video-container">
-                <iframe src="https://rutube.ru/play/embed/f42eba53b9f4424a58fa9d1144ce094c/" style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
-            </div>
-            <p class="img-caption">Видео 13. Практика наложения сопряжений в сборке</p>
         </div>
 
         <div class="info-block">
             <h4>Практический совет</h4>
-            <p>При создании сложных сборок всегда начинайте с самой крупной и сложной детали и фиксируйте её. Это предотвратит случайное перемещение всей конструкции при добавлении новых компонентов и наложении сопряжений.</p>
+            <p>Перед добавлением деталей в сборку проверьте их положение относительно начала координат в исходных файлах <code>.m3d</code> – это упростит первичную расстановку и уменьшит число лишних сопряжений.</p>
         </div>
-    
-        <h3>Сравнительная таблица: Типы сопряжений</h3>
-        <table class="hotkeys-table">
-            <thead>
-                <tr>
-                    <th>Тип сопряжения</th>
-                    <th>Что ограничивает</th>
-                    <th>Типичное применение</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>Совпадение</td><td>Совмещает выбранные грани, плоскости или точки</td><td>Стыковка двух плоских поверхностей, установка детали на основание</td></tr>
-                <tr><td>Параллельность</td><td>Делает выбранные грани или оси параллельными</td><td>Ориентация паза относительно края детали, выравнивание осей</td></tr>
-                <tr><td>Перпендикулярность</td><td>Делает выбранные грани или оси перпендикулярными (90 градусов)</td><td>Установка вертикальной стойки на горизонтальное основание</td></tr>
-                <tr><td>Касательность</td><td>Обеспечивает касание цилиндрических или сферических поверхностей</td><td>Установка вала в подшипник, размещение сферы в лунке</td></tr>
-                <tr><td>Соосность</td><td>Совмещает оси цилиндрических поверхностей</td><td>Вставка болта в отверстие, установка вала во втулку</td></tr>
-            </tbody>
-        </table>
     </section>
-    
+
     <section class="content-section">
-        <h3>Мини-тест: Основы работы со сборками</h3>
-        <p>Ответьте на вопросы, чтобы закрепить материал и разблокировать переход к следующей теме:</p>
-        
+        <h3>Мини-тест: Основы сборок</h3>
+        <p>Ответьте на все вопросы, чтобы закрепить материал и разблокировать переход к следующему разделу:</p>
+
         <div class="quiz-block" id="quiz-assemblies">
             <div class="quiz-question">
-                <p><strong>1. Что такое компонент в контексте сборки?</strong></p>
-                <label><input type="radio" name="q1" value="a"> Только отдельная деталь</label>
-                <label><input type="radio" name="q1" value="b"> Деталь или подсборка, входящая в состав сборки</label>
-                <label><input type="radio" name="q1" value="c"> Только стандартное изделие (болт, гайка)</label>
-            </div>
-            
-            <div class="quiz-question">
-                <p><strong>2. Сколько степеней свободы имеет любой компонент в трехмерном пространстве до наложения сопряжений?</strong></p>
-                <label><input type="radio" name="q2" value="a"> 3 (только перемещения)</label>
-                <label><input type="radio" name="q2" value="b"> 6 (3 перемещения и 3 вращения)</label>
-                <label><input type="radio" name="q2" value="c"> 12 (по 6 на каждую ось)</label>
+                <p><strong>1. Какое расширение имеет файл сборочной модели в КОМПАС-3D?</strong></p>
+                <label><input type="radio" name="q1" value="a"> .m3d</label>
+                <label><input type="radio" name="q1" value="b"> .a3d</label>
+                <label><input type="radio" name="q1" value="c"> .cdw</label>
             </div>
 
             <div class="quiz-question">
-                <p><strong>3. Какой тип сопряжения используется для совмещения осей двух цилиндрических поверхностей (например, вала и отверстия)?</strong></p>
-                <label><input type="radio" name="q3" value="a"> Совпадение</label>
-                <label><input type="radio" name="q3" value="b"> Касательность</label>
-                <label><input type="radio" name="q3" value="c"> Соосность</label>
+                <p><strong>2. Для чего используются сопряжения в сборочной модели?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Только для раскрашивания деталей</label>
+                <label><input type="radio" name="q2" value="b"> Для задания взаимного положения и ограничений между компонентами</label>
+                <label><input type="radio" name="q2" value="c"> Для создания текстовых спецификаций без геометрии</label>
             </div>
 
-            <button class="btn quiz-check" onclick="checkAssembliesQuiz()">Проверить ответы</button>
+            <div class="quiz-question">
+                <p><strong>3. Что обычно делают с первым базовым компонентом при создании сборки?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Удаляют его после добавления остальных деталей</label>
+                <label><input type="radio" name="q3" value="b"> Превращают в чертёж</label>
+                <label><input type="radio" name="q3" value="c"> Фиксируют в пространстве как базу для последующих привязок</label>
+            </div>
+
+            <button type="button" class="btn quiz-check" onclick="checkAssembliesQuiz()">Проверить ответы</button>
             <div class="quiz-result" id="quiz-result-assemblies"></div>
         </div>
     </section>
 
     <nav class="section-nav">
         <a href="patterns.php" class="btn">Массивы элементов</a>
-        <a href="#" id="next-btn-assemblies" class="btn disabled">Экспорт и импорт форматов</a>
+        <a href="#" id="next-btn-assemblies" class="btn disabled">Экспорт и импорт</a>
     </nav>
 </div>
 
