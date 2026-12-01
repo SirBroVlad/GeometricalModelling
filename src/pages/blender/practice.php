@@ -307,8 +307,80 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 4</span>
                     <h2>Освещение, камера и рендер сцены</h2>
                 </div>
-                <p>Подберите источники света под задачи сцены, наведите камеру и выставите параметры визуализации.</p>
-                <div id="blender-lighting-mount" class="practice-mount-box"></div>
+                <p>Настройте свет за окном и в комнате: добавьте «Солнце» или «Источник-область» для окна и «Точечный» / «Прожектор» для акцента, наведите камеру на комнату и выберите движок рендера с разумным числом сэмплов и Ambient Occlusion. Не ставьте десятки лишних источников света и не выкручивайте мощность в засвет.</p>
+
+                <div id="blender-lighting-mount" class="practice-mount-box">
+                    <div class="blender-sim-grid">
+                        <div class="blender-sim-controls">
+                            <div class="blender-sim-block">
+                                <h3>Свет и камера</h3>
+                                <div class="blender-param-row">
+                                    <label for="light-window-type">Свет из окна:</label>
+                                    <select id="light-window-type">
+                                        <option value="none">Без источника света (тёмная комната)</option>
+                                        <option value="area_sun">Источник-область / Солнце</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="light-accent-type">Локальный свет (лампа/стол):</label>
+                                    <select id="light-accent-type">
+                                        <option value="spot_point">Точечный или Прожектор</option>
+                                        <option value="spam_lights">15 дублей источников повсюду (лишнее)</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="light-power">Мощность / экспозиция:</label>
+                                    <select id="light-power">
+                                        <option value="blowout">Пересвет (10 000 Вт — белые пятна)</option>
+                                        <option value="balanced">Сбалансированная (уютный свет + мир)</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="camera-framing">Положение камеры (Num0 / Ctrl+Alt+Num0):</label>
+                                    <select id="camera-framing">
+                                        <option value="wall_blocked">Упёрлась в стену / пол (ошибка кадра)</option>
+                                        <option value="room_framed">Обзор комнаты с окном и мебелью</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="blender-sim-block">
+                                <h3>Параметры рендера (F12)</h3>
+                                <div class="blender-param-row">
+                                    <label for="render-engine">Движок и сэмплы:</label>
+                                    <select id="render-engine">
+                                        <option value="cycles_1_sample">Cycles — 1 сэмпл (сильный шум)</option>
+                                        <option value="cycles_64">Cycles — 64 сэмпла + шумоподавление</option>
+                                        <option value="eevee_64">Eevee — 64 сэмпла + Ambient Occlusion</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="render-effects">Эффекты глубины и свечения:</label>
+                                    <select id="render-effects">
+                                        <option value="ao_glow">Ambient Occlusion / Свечение (по задаче)</option>
+                                        <option value="heavy_mist">Сплошной густой туман во всей комнате (лишнее)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="blender-sim-actions">
+                                <button type="button" class="btn btn-primary" id="btn-check-blender-lighting">Проверить свет и рендер</button>
+                                <button type="button" class="btn btn-secondary" id="btn-reset-blender-lighting">Сбросить</button>
+                            </div>
+                        </div>
+
+                        <div class="blender-sim-preview">
+                            <h3>Кадр камеры и световая схема</h3>
+                            <div class="blender-svg-wrapper">
+                                <svg id="blender-lighting-svg" viewBox="0 0 360 220" width="100%" height="220" aria-label="Схема освещения и камеры">
+                                    <rect x="0" y="0" width="360" height="220" rx="8" fill="#1e222a" />
+                                    <text x="180" y="114" text-anchor="middle" fill="#9ca3af" font-size="11">Превью света, камеры и рендера подключим в следующем коммите</text>
+                                </svg>
+                            </div>
+                            <div id="blender-lighting-feedback" class="practice-feedback" role="status" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <div id="blender-practice-completion" class="practice-completion-banner" style="display: none;">
@@ -340,7 +412,7 @@ function syncBlenderPracticeProgress() {
         lightingDone: blenderPracticeState.lightingDone
     }));
 
-    const allCompleted = blenderPracticeState.modsDone && blenderPracticeState.physicsDone && blenderPracticeState.materialsDone;
+    const allCompleted = blenderPracticeState.modsDone && blenderPracticeState.physicsDone && blenderPracticeState.materialsDone && blenderPracticeState.lightingDone;
     const banner = document.getElementById('blender-practice-completion');
 
     if (allCompleted) {
@@ -734,7 +806,6 @@ function renderBlenderMaterialsSvg() {
     svg.innerHTML = '';
     svg.appendChild(el('rect', { x: 0, y: 0, width: 360, height: 220, rx: 8, fill: '#1e222a' }));
 
-    // Ноды
     svg.appendChild(el('rect', { x: 14, y: 26, width: 92, height: 52, rx: 5, fill: '#7f1d1d', stroke: '#f87171' }));
     const t1 = el('text', { x: 60, y: 48, 'text-anchor': 'middle', fill: '#fecaca', 'font-size': 9.5 });
     t1.textContent = 'Tex Coord (UV)';
@@ -759,7 +830,6 @@ function renderBlenderMaterialsSvg() {
     t3Sub.textContent = alphaMode === 'alpha_blend' ? 'Eevee Alpha' : 'Eevee Opaque';
     svg.appendChild(t3Sub);
 
-    // Линии связи нодов
     svg.appendChild(el('line', {
         x1: 106, y1: 52, x2: 132, y2: 52,
         stroke: coordLink === 'uv_vector' ? '#60a5fa' : '#f87171',
@@ -773,7 +843,6 @@ function renderBlenderMaterialsSvg() {
         'stroke-dasharray': bsdfLink === 'color_to_base' ? 'none' : '4 2'
     }));
 
-    // Лишний узел шума
     if (extraNoise === 'noise_mess') {
         svg.appendChild(el('rect', { x: 138, y: 92, width: 84, height: 24, rx: 4, fill: '#450a0a', stroke: '#ef4444' }));
         const tNoise = el('text', { x: 180, y: 107, 'text-anchor': 'middle', fill: '#fca5a5', 'font-size': 8.5 });
@@ -781,7 +850,6 @@ function renderBlenderMaterialsSvg() {
         svg.appendChild(tNoise);
     }
 
-    // UV-сетка и превью прозрачности стекла внизу
     svg.appendChild(el('rect', { x: 24, y: 126, width: 130, height: 76, rx: 4, fill: '#262b36', stroke: '#4b5563' }));
     if (uvSeam === 'seams_unwrapped') {
         svg.appendChild(el('rect', { x: 38, y: 138, width: 44, height: 50, fill: 'none', stroke: '#34d399', 'stroke-width': 1.5 }));
@@ -791,7 +859,6 @@ function renderBlenderMaterialsSvg() {
         svg.appendChild(el('polygon', { points: '48,140 132,148 80,194', fill: 'none', stroke: '#fca5a5', 'stroke-width': 1.2 }));
     }
 
-    // Окно Eevee Alpha
     svg.appendChild(el('rect', {
         x: 206, y: 126, width: 130, height: 76, rx: 4,
         fill: alphaMode === 'alpha_blend' ? '#38bdf8' : '#4b5563',
