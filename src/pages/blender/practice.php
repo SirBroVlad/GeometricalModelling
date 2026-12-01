@@ -157,6 +157,13 @@ require_once __DIR__ . '/../../includes/header.php';
 </main>
 
 <script>
+const blenderPracticeState = {
+    modsDone: false,
+    physicsDone: false,
+    materialsDone: false,
+    lightingDone: false
+};
+
 function getBlenderModState() {
     return {
         boolean: Boolean(document.getElementById('mod-boolean')?.checked),
@@ -187,13 +194,11 @@ function renderBlenderRoomSvg() {
 
     svg.innerHTML = '';
 
-    // Фон и пол/стены комнаты
     svg.appendChild(el('rect', { x: 0, y: 0, width: 360, height: 280, rx: 8, fill: '#1e222a' }));
     svg.appendChild(el('polygon', { points: '30,190 190,130 330,190 170,255', fill: '#323846', stroke: '#4b5563', 'stroke-width': 1.5 }));
     svg.appendChild(el('polygon', { points: '30,190 30,65 190,20 190,130', fill: '#3d4454', stroke: '#525d73', 'stroke-width': 1.5 }));
     svg.appendChild(el('polygon', { points: '190,130 190,20 330,65 330,190', fill: '#475063', stroke: '#5c677d', 'stroke-width': 1.5 }));
 
-    // Оконный проём и стекло
     const winX = 72;
     const winY = 66;
     const winW = 72;
@@ -207,13 +212,11 @@ function renderBlenderRoomSvg() {
         }
     } else {
         svg.appendChild(el('rect', { x: winX, y: winY, width: winW, height: winH, rx: 3, fill: '#525d73', stroke: '#9ca3af', 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }));
-        svg.appendChild(el('text', { x: winX + winW / 2, y: winY + winH / 2 + 4, 'text-anchor': 'middle', fill: '#fca5a5', 'font-size': 10 }));
         const lbl = el('text', { x: winX + winW / 2, y: winY + winH / 2 + 4, 'text-anchor': 'middle', fill: '#fca5a5', 'font-size': 9.5 });
         lbl.textContent = 'Нет проёма';
         svg.appendChild(lbl);
     }
 
-    // Карниз и крепления (Mirror)
     const rodY = winY - 10;
     svg.appendChild(el('line', { x1: winX - 10, y1: rodY, x2: winX + winW + 10, y2: rodY, stroke: '#e5e7eb', 'stroke-width': 2.5 }));
     svg.appendChild(el('rect', { x: winX - 6, y: winY - 14, width: 5, height: 8, fill: '#f97316' }));
@@ -221,7 +224,6 @@ function renderBlenderRoomSvg() {
         svg.appendChild(el('rect', { x: winX + winW + 1, y: winY - 14, width: 5, height: 8, fill: '#fb923c' }));
     }
 
-    // Полка и книги (Array + Loose)
     const shelfX = 212;
     const shelfY = 82;
     svg.appendChild(el('rect', { x: shelfX, y: shelfY, width: 92, height: 6, rx: 1, fill: '#d1d5db' }));
@@ -244,7 +246,6 @@ function renderBlenderRoomSvg() {
         }));
     }
 
-    // Кровать и матрас (Subsurf)
     svg.appendChild(el('rect', { x: 185, y: 162, width: 105, height: 22, rx: 3, fill: '#6b7280' }));
     svg.appendChild(el('rect', {
         x: 190,
@@ -255,6 +256,64 @@ function renderBlenderRoomSvg() {
         fill: st.subsurf ? '#f97316' : '#9ca3af',
         'fill-opacity': st.subsurf ? 0.85 : 0.7
     }));
+}
+
+function checkBlenderMods() {
+    const st = getBlenderModState();
+    const feedback = document.getElementById('blender-mods-feedback');
+    if (!feedback) return;
+
+    const issues = [];
+    if (!st.boolean || st.booleanOp !== 'difference') {
+        issues.push('Для оконного проёма включите «Логический» модификатор с операцией «Разница».');
+    }
+    if (!st.solidify || Math.abs(st.solidifyThick - 0.01) > 0.001) {
+        issues.push('Для стекла включите «Объёмность» и задайте толщину 0.01 м.');
+    }
+    if (!st.array || st.arrayCount !== 7 || st.booksSplit !== 'loose') {
+        issues.push('Для книг на полке включите «Массив» на 7 копий и выберите разделение P -> По несвязанным с пересчётом центра масс.');
+    }
+    if (!st.subsurf) {
+        issues.push('Добавьте «Подразделение поверхности» для сглаживания матраса и подушки.');
+    }
+    if (!st.mirror || st.mirrorAxis !== 'X') {
+        issues.push('Включите «Симметрию» по оси X для парного крепления карниза.');
+    }
+
+    if (issues.length === 0) {
+        blenderPracticeState.modsDone = true;
+        feedback.className = 'practice-feedback success';
+        feedback.textContent = 'Сборка комнаты выполнена верно: проём вырезан, толщина стекла 0.01 м, 7 книг разделены на отдельные объекты, матрас сглажен, а крепления карниза отзеркалены по оси X.';
+    } else {
+        blenderPracticeState.modsDone = false;
+        feedback.className = 'practice-feedback error';
+        feedback.textContent = issues[0];
+    }
+}
+
+function resetBlenderMods() {
+    ['mod-boolean', 'mod-solidify', 'mod-array', 'mod-subsurf', 'mod-mirror'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+    });
+    const op = document.getElementById('param-boolean-op');
+    const thick = document.getElementById('param-solidify-thick');
+    const count = document.getElementById('param-array-count');
+    const split = document.getElementById('param-books-split');
+    const axis = document.getElementById('param-mirror-axis');
+    if (op) op.value = 'intersect';
+    if (thick) thick.value = '0.05';
+    if (count) count.value = '4';
+    if (split) split.value = 'single';
+    if (axis) axis.value = 'X';
+
+    blenderPracticeState.modsDone = false;
+    const feedback = document.getElementById('blender-mods-feedback');
+    if (feedback) {
+        feedback.className = 'practice-feedback';
+        feedback.textContent = '';
+    }
+    renderBlenderRoomSvg();
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -275,6 +334,9 @@ document.addEventListener('DOMContentLoaded', function() {
         input.addEventListener('input', renderBlenderRoomSvg);
         input.addEventListener('change', renderBlenderRoomSvg);
     });
+
+    document.getElementById('btn-check-blender-mods')?.addEventListener('click', checkBlenderMods);
+    document.getElementById('btn-reset-blender-mods')?.addEventListener('click', resetBlenderMods);
 
     renderBlenderRoomSvg();
 });
