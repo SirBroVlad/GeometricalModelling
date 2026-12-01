@@ -122,8 +122,83 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 2</span>
                     <h2>Физика ткани и твёрдых тел</h2>
                 </div>
-                <p>Настройте симуляцию покрывала над кроватью и падение конфет в чашу так, чтобы объекты корректно сталкивались и не проваливались.</p>
-                <div id="blender-physics-mount" class="practice-mount-box"></div>
+                <p>Настройте покрывало над кроватью (свойство «Ткань», столкновение у матраса/подушки/кровати и «Объёмность» для толщины) и чашу с конфетами («Твёрдое тело»: чаша — «Пассивный», конфеты — «Активный», форма столкновения — «Меш», отступ чувствительности — 0.01).</p>
+
+                <div id="blender-physics-mount" class="practice-mount-box">
+                    <div class="blender-sim-grid">
+                        <div class="blender-sim-controls">
+                            <div class="blender-sim-block">
+                                <h3>Покрывало на кровати (Ткань)</h3>
+                                <div class="blender-param-row">
+                                    <label for="phys-blanket-mode">Физика покрывала:</label>
+                                    <select id="phys-blanket-mode">
+                                        <option value="none">Не задана</option>
+                                        <option value="soft">Мягкое тело</option>
+                                        <option value="cloth">Ткань + Столкновение кровати</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="phys-blanket-thick">Придать толщину (модификатор):</label>
+                                    <select id="phys-blanket-thick">
+                                        <option value="off">Без толщины (плоскость)</option>
+                                        <option value="solidify">Объёмность (Solidify)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="blender-sim-block">
+                                <h3>Чаша и конфеты (Твёрдое тело)</h3>
+                                <div class="blender-param-row">
+                                    <label for="phys-bowl-type">Тип чаши:</label>
+                                    <select id="phys-bowl-type">
+                                        <option value="active">Активный</option>
+                                        <option value="passive">Пассивный</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="phys-candy-type">Тип конфет:</label>
+                                    <select id="phys-candy-type">
+                                        <option value="passive">Пассивный</option>
+                                        <option value="active">Активный</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="phys-collision-shape">Форма столкновения:</label>
+                                    <select id="phys-collision-shape">
+                                        <option value="convex_hull">Выпуклая оболочка</option>
+                                        <option value="sphere">Сфера</option>
+                                        <option value="mesh">Меш</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="phys-margin">Чувствительность конфет (м):</label>
+                                    <input type="number" id="phys-margin" min="0" max="0.1" step="0.01" value="0">
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="phys-finalize">Фиксация симуляции:</label>
+                                    <select id="phys-finalize">
+                                        <option value="none">Не зафиксировано</option>
+                                        <option value="apply_join">Применить трансформацию + Ctrl+J</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="blender-sim-actions">
+                                <button type="button" class="btn btn-secondary" id="btn-step-blender-sim">Шаг симуляции (+10 кадров)</button>
+                                <button type="button" class="btn btn-primary" id="btn-check-blender-physics">Проверить физику</button>
+                                <button type="button" class="btn btn-secondary" id="btn-reset-blender-physics">Сбросить</button>
+                            </div>
+                        </div>
+
+                        <div class="blender-sim-preview">
+                            <h3>Предпросмотр симуляции (Кадр <span id="blender-sim-frame">0</span>)</h3>
+                            <div class="blender-svg-wrapper">
+                                <svg id="blender-physics-svg" viewBox="0 0 360 240" width="100%" height="240" aria-label="Симуляция ткани и твёрдых тел"></svg>
+                            </div>
+                            <div id="blender-physics-feedback" class="practice-feedback" role="status" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section class="practice-task-card" id="task-blender-materials">
@@ -161,7 +236,8 @@ const blenderPracticeState = {
     modsDone: false,
     physicsDone: false,
     materialsDone: false,
-    lightingDone: false
+    lightingDone: false,
+    simFrame: 0
 };
 
 function getBlenderModState() {
@@ -316,6 +392,71 @@ function resetBlenderMods() {
     renderBlenderRoomSvg();
 }
 
+function renderBlenderPhysicsSvg() {
+    const svg = document.getElementById('blender-physics-svg');
+    const frameLabel = document.getElementById('blender-sim-frame');
+    if (!svg) return;
+    if (frameLabel) frameLabel.textContent = String(blenderPracticeState.simFrame);
+
+    const ns = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs = {}) {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+        return node;
+    }
+
+    const blanketMode = document.getElementById('phys-blanket-mode')?.value || 'none';
+    const blanketThick = document.getElementById('phys-blanket-thick')?.value || 'off';
+    const bowlType = document.getElementById('phys-bowl-type')?.value || 'active';
+    const candyType = document.getElementById('phys-candy-type')?.value || 'passive';
+    const shape = document.getElementById('phys-collision-shape')?.value || 'convex_hull';
+
+    const progress = Math.min(1, blenderPracticeState.simFrame / 30);
+
+    svg.innerHTML = '';
+    svg.appendChild(el('rect', { x: 0, y: 0, width: 360, height: 240, rx: 8, fill: '#1e222a' }));
+
+    // Левая зона: кровать и покрывало
+    svg.appendChild(el('rect', { x: 24, y: 155, width: 132, height: 34, rx: 4, fill: '#4b5563' }));
+    svg.appendChild(el('rect', { x: 30, y: 138, width: 120, height: 18, rx: 6, fill: '#9ca3af' }));
+
+    const blanketY = blanketMode === 'cloth'
+        ? 92 + progress * 42
+        : 92 + progress * 66;
+    const drape = blanketMode === 'cloth' ? 10 * progress : 0;
+    const strokeW = blanketThick === 'solidify' ? 4 : 2;
+    const dBlanket = `M 24 ${blanketY} Q 90 ${blanketY - 6 + drape * 0.4} 156 ${blanketY} L 156 ${blanketY + drape} M 24 ${blanketY} L 24 ${blanketY + drape}`;
+
+    svg.appendChild(el('path', {
+        d: dBlanket,
+        fill: 'none',
+        stroke: blanketMode === 'cloth' ? '#f97316' : '#94a3b8',
+        'stroke-width': strokeW,
+        'stroke-linecap': 'round'
+    }));
+
+    // Правая зона: чаша и конфеты
+    const bowlY = bowlType === 'active' ? 148 + progress * 22 : 148;
+    svg.appendChild(el('path', {
+        d: `M 205 ${bowlY} L 222 ${bowlY + 34} L 298 ${bowlY + 34} L 315 ${bowlY} Z`,
+        fill: '#374151',
+        stroke: bowlType === 'passive' ? '#38bdf8' : '#f87171',
+        'stroke-width': 2
+    }));
+
+    const candyDrop = candyType === 'active' ? progress * 34 : 0;
+    const candyY = shape === 'mesh' ? Math.min(166, 128 + candyDrop) : Math.min(156, 128 + candyDrop);
+
+    [240, 260, 280].forEach((cx, idx) => {
+        svg.appendChild(el('circle', {
+            cx: cx,
+            cy: candyY - (idx % 2) * 5,
+            r: 7,
+            fill: ['#f97316', '#fbbf24', '#34d399'][idx]
+        }));
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const testPassed = localStorage.getItem('blender_module_completed') === 'true';
     const lockedBox = document.getElementById('blender-practice-locked');
@@ -338,7 +479,19 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('btn-check-blender-mods')?.addEventListener('click', checkBlenderMods);
     document.getElementById('btn-reset-blender-mods')?.addEventListener('click', resetBlenderMods);
 
+    const physInputs = document.querySelectorAll('#task-blender-physics input, #task-blender-physics select');
+    physInputs.forEach(input => {
+        input.addEventListener('input', renderBlenderPhysicsSvg);
+        input.addEventListener('change', renderBlenderPhysicsSvg);
+    });
+
+    document.getElementById('btn-step-blender-sim')?.addEventListener('click', function() {
+        blenderPracticeState.simFrame = Math.min(30, blenderPracticeState.simFrame + 10);
+        renderBlenderPhysicsSvg();
+    });
+
     renderBlenderRoomSvg();
+    renderBlenderPhysicsSvg();
 });
 </script>
 
