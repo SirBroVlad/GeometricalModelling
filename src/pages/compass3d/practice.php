@@ -34,7 +34,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 1</span>
                     <h2>Сборка дерева построения фланца</h2>
                 </div>
-                <p>Соберите модель фланца в логичной последовательности операций САПР и задайте рабочие параметры. Целевые параметры: внешний диаметр 120 мм, толщина выдавливания 16 мм, центральное отверстие Ø36 мм, 4 крепёжных отверстия на окружности Ø84 мм, скругление кромок R3 мм.</p>
+                <p>Соберите модель фланца в правильной последовательности операций САПР и подберите подходящие параметры геометрии.</p>
 
                 <div id="tree-builder-mount" class="practice-mount-box">
                     <div class="cad-sim-grid">
@@ -42,11 +42,11 @@ require_once __DIR__ . '/../../includes/header.php';
                             <div class="cad-sim-block">
                                 <h3>Доступные операции</h3>
                                 <div class="cad-ops-list" id="cad-available-ops">
-                                    <button type="button" class="cad-op-btn" data-op="sketch_base">1. Эскиз фланца (Ø120 мм)</button>
-                                    <button type="button" class="cad-op-btn" data-op="extrude_body">2. Выдавливание тела</button>
-                                    <button type="button" class="cad-op-btn" data-op="center_hole">3. Центральное отверстие</button>
-                                    <button type="button" class="cad-op-btn" data-op="bolt_pattern">4. Массив крепёжных отверстий</button>
-                                    <button type="button" class="cad-op-btn" data-op="edge_fillet">5. Скругление кромок</button>
+                                    <button type="button" class="cad-op-btn" data-op="sketch_base">Эскиз фланца</button>
+                                    <button type="button" class="cad-op-btn" data-op="extrude_body">Выдавливание тела</button>
+                                    <button type="button" class="cad-op-btn" data-op="center_hole">Центральное отверстие</button>
+                                    <button type="button" class="cad-op-btn" data-op="bolt_pattern">Массив крепёжных отверстий</button>
+                                    <button type="button" class="cad-op-btn" data-op="edge_fillet">Скругление кромок</button>
                                 </div>
                             </div>
 
@@ -61,23 +61,23 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <h3>Параметры операций</h3>
                                 <div class="cad-param-row">
                                     <label for="param-extrude-depth">Толщина выдавливания, мм:</label>
-                                    <input type="number" id="param-extrude-depth" min="4" max="50" step="1" value="16">
+                                    <input type="number" id="param-extrude-depth" min="4" max="50" step="1" value="10">
                                 </div>
                                 <div class="cad-param-row">
                                     <label for="param-center-hole">Диаметр центрального отверстия, мм:</label>
-                                    <input type="number" id="param-center-hole" min="10" max="80" step="1" value="36">
+                                    <input type="number" id="param-center-hole" min="10" max="80" step="1" value="24">
                                 </div>
                                 <div class="cad-param-row">
-                                    <label for="param-bolt-count">Количество отверстий по окружности (Ø84 мм):</label>
+                                    <label for="param-bolt-count">Количество отверстий по окружности:</label>
                                     <select id="param-bolt-count">
                                         <option value="3">3 отверстия</option>
-                                        <option value="4" selected>4 отверстия</option>
+                                        <option value="4">4 отверстия</option>
                                         <option value="6">6 отверстий</option>
                                     </select>
                                 </div>
                                 <div class="cad-param-row">
                                     <label for="param-fillet-radius">Радиус скругления кромок, мм:</label>
-                                    <input type="number" id="param-fillet-radius" min="0" max="10" step="0.5" value="3">
+                                    <input type="number" id="param-fillet-radius" min="0" max="10" step="0.5" value="1.5">
                                 </div>
                             </div>
 
@@ -89,7 +89,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         </div>
 
                         <div class="cad-sim-preview">
-                            <h3>Схема детали (вид спереди / торец)</h3>
+                            <h3>Схема детали</h3>
                             <div class="cad-svg-wrapper">
                                 <svg id="flange-preview-svg" viewBox="0 0 320 320" width="100%" height="300" aria-label="Схема фланца">
                                     <circle cx="160" cy="160" r="130" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4" />
@@ -107,7 +107,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 2</span>
                     <h2>Зависимости и размеры в эскизе</h2>
                 </div>
-                <p>Зафиксируйте элементы эскиза кронштейна зависимостями и размерами, чтобы убрать лишние степени свободы. Требуемые значения: горизонтальность базы, параллельность стенок паза, концентричность отверстия, длина основания 100 мм, ширина паза 18 мм, диаметр отверстия 24 мм.</p>
+                <p>Зафиксируйте элементы эскиза зависимостями и размерами, чтобы убрать лишние степени свободы и привести эскиз к определённому состоянию.</p>
 
                 <div id="sketch-constraints-mount" class="practice-mount-box">
                     <div class="cad-sim-grid">
@@ -187,8 +187,8 @@ require_once __DIR__ . '/../../includes/header.php';
 <script>
 const COMPASS_OP_META = {
     sketch_base: {
-        title: 'Эскиз фланца (Ø120 мм)',
-        shortTitle: 'Эскиз фланца Ø120'
+        title: 'Эскиз фланца',
+        shortTitle: 'Эскиз фланца'
     },
     extrude_body: {
         title: 'Выдавливание тела',
@@ -227,10 +227,10 @@ function getCompassParams() {
     const filletRaw = parseFloat(document.getElementById('param-fillet-radius')?.value);
 
     return {
-        depth: Number.isFinite(depthRaw) ? depthRaw : 16,
-        centerHole: Number.isFinite(holeRaw) ? holeRaw : 36,
-        boltCount: Number.isFinite(boltRaw) ? boltRaw : 4,
-        filletRadius: Number.isFinite(filletRaw) ? filletRaw : 3
+        depth: Number.isFinite(depthRaw) ? depthRaw : 10,
+        centerHole: Number.isFinite(holeRaw) ? holeRaw : 24,
+        boltCount: Number.isFinite(boltRaw) ? boltRaw : 3,
+        filletRadius: Number.isFinite(filletRaw) ? filletRaw : 1.5
     };
 }
 
@@ -482,6 +482,31 @@ function renderSketchPreview() {
     updateSketchDofStatus();
 }
 
+function updateCompassPracticeCompletion() {
+    const banner = document.getElementById('practice-completion-banner');
+    if (compassTask1Passed && compassTask2Passed) {
+        localStorage.setItem('compass3d_practice_completed', 'true');
+        if (banner) {
+            banner.style.display = 'block';
+        }
+        if (typeof updateSidebarProgress === 'function') {
+            updateSidebarProgress();
+        }
+    } else if (banner) {
+        banner.style.display = 'none';
+    }
+}
+
+function resetCompassPractice() {
+    localStorage.removeItem('compass3d_practice_completed');
+    resetCompassTree();
+    resetCompassSketch();
+    updateCompassPracticeCompletion();
+    if (typeof updateSidebarProgress === 'function') {
+        updateSidebarProgress();
+    }
+}
+
 function checkCompassTree() {
     if (compassTreeOps.length === 0) {
         setTreeFeedback('Дерево построения пустое. Добавьте операции, начиная с базового эскиза.', 'fail');
@@ -523,27 +548,25 @@ function checkCompassTree() {
 
     const params = getCompassParams();
     if (params.depth !== 16) {
-        setTreeFeedback(`Порядок операций верный, но толщина выдавливания должна быть 16 мм (сейчас ${params.depth} мм).`, 'fail');
+        setTreeFeedback('Порядок операций верный, но толщина выдавливания не соответствует геометрии фланца.', 'fail');
         return;
     }
     if (params.centerHole !== 36) {
-        setTreeFeedback(`Порядок операций верный, но диаметр центрального отверстия должен быть 36 мм (сейчас ${params.centerHole} мм).`, 'fail');
+        setTreeFeedback('Порядок операций верный, но диаметр центрального отверстия не соответствует посадке.', 'fail');
         return;
     }
     if (params.boltCount !== 4) {
-        setTreeFeedback(`Порядок операций верный, но количество крепёжных отверстий должно быть 4 шт (сейчас ${params.boltCount} шт).`, 'fail');
+        setTreeFeedback('Порядок операций верный, но количество крепёжных отверстий выбрано неверно.', 'fail');
         return;
     }
     if (params.filletRadius !== 3) {
-        setTreeFeedback(`Порядок операций верный, но радиус скругления кромок должен быть 3 мм (сейчас ${params.filletRadius} мм).`, 'fail');
+        setTreeFeedback('Порядок операций верный, но радиус скругления кромок выбран неверно.', 'fail');
         return;
     }
 
     compassTask1Passed = true;
-    setTreeFeedback('Отлично! Дерево построения собрано без ошибок, все конструкторские параметры фланца заданы точно.', 'success');
-    if (typeof updateCompassPracticeCompletion === 'function') {
-        updateCompassPracticeCompletion();
-    }
+    setTreeFeedback('Отлично! Дерево построения собрано без ошибок, параметры фланца заданы верно.', 'success');
+    updateCompassPracticeCompletion();
 }
 
 function checkCompassSketch() {
@@ -562,23 +585,21 @@ function checkCompassSketch() {
         return;
     }
     if (st.baseLength !== 100) {
-        setSketchFeedback(`Задайте длину основания ровно 100 мм (сейчас ${st.baseLength} мм).`, 'fail');
+        setSketchFeedback('Длина основания ещё не зафиксирована корректным размером.', 'fail');
         return;
     }
     if (st.slotWidth !== 18) {
-        setSketchFeedback(`Задайте ширину паза ровно 18 мм (сейчас ${st.slotWidth} мм).`, 'fail');
+        setSketchFeedback('Ширина паза ещё не зафиксирована корректным размером.', 'fail');
         return;
     }
     if (st.holeDiam !== 24) {
-        setSketchFeedback(`Задайте диаметр отверстия ровно 24 мм (сейчас ${st.holeDiam} мм).`, 'fail');
+        setSketchFeedback('Диаметр отверстия ещё не зафиксирован корректным размером.', 'fail');
         return;
     }
 
     compassTask2Passed = true;
     setSketchFeedback('Эскиз полностью определён: степеней свободы 0, все зависимости и размеры заданы корректно.', 'success');
-    if (typeof updateCompassPracticeCompletion === 'function') {
-        updateCompassPracticeCompletion();
-    }
+    updateCompassPracticeCompletion();
 }
 
 function resetCompassSketch() {
@@ -639,6 +660,11 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
         if (lockedNotice) lockedNotice.style.display = 'none';
         if (workspace) workspace.style.display = 'block';
+    }
+
+    if (localStorage.getItem('compass3d_practice_completed') === 'true') {
+        const banner = document.getElementById('practice-completion-banner');
+        if (banner) banner.style.display = 'block';
     }
 
     document.querySelectorAll('#cad-available-ops .cad-op-btn').forEach(btn => {
