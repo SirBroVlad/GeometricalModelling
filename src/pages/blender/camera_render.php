@@ -17,7 +17,7 @@ include '../../includes/header.php';
         </ul>
 
         <div class="media-block">
-            <img src="/images/blender/camera_render_setup.png" alt="Настройка камеры и кадрирования в сцене Blender">
+            <img src="/assets/img/blender/camera_render_setup.png" alt="Настройка камеры и кадрирования в сцене Blender">
             <p class="img-caption">Рисунок 1. Работа с камерой, глубиной резкости и кадрированием в Blender</p>
         </div>
 
@@ -42,7 +42,7 @@ include '../../includes/header.php';
         </ul>
 
         <div class="media-block">
-            <img src="/images/blender/render_engines_comparison.png" alt="Сравнение качества и шумоподавления в рендере Blender">
+            <img src="/assets/img/blender/render_engines_comparison.png" alt="Сравнение качества и шумоподавления в рендере Blender">
             <p class="img-caption">Рисунок 2. Настройки рендера, сэмплов, шумоподавления и итогового кадра в Blender</p>
         </div>
 
