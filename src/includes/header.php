@@ -40,7 +40,9 @@ $showSidebar = ($currentPage !== 'index.php');
         </nav>
         <?php else: ?>
         <nav class="sidebar-links">
-            <a href="interface.php" data-href="interface.php" class="nav-link" data-page="interface">Интерфейс</a>
+            <a href="intro.php" data-href="intro.php" class="nav-link" data-page="intro">Знакомство</a>
+            <a href="installation.php" data-href="installation.php" class="nav-link locked" data-page="installation">Установка</a>
+            <a href="interface.php" data-href="interface.php" class="nav-link locked" data-page="interface">Интерфейс</a>
             <a href="sketch-basics.php" data-href="sketch-basics.php" class="nav-link locked" data-page="sketch">Основы эскизов</a>
             <a href="primitives.php" data-href="primitives.php" class="nav-link locked" data-page="primitives">Геометрические примитивы</a>
             <a href="dimensions.php" data-href="dimensions.php" class="nav-link locked" data-page="dimensions">Размеры и допуски</a>
