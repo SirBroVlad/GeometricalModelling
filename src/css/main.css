@@ -629,6 +629,310 @@ button[onclick="checkFinalTest()"]:hover {
     background: #fff5f5;
 }
 
+/* ===== Раздел практики (общий каркас и тренажёры КОМПАС-3D) ===== */
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+    font-size: 0.92rem;
+    color: #7f8c8d;
+}
+
+.breadcrumbs a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.lesson-header {
+    background: #ffffff;
+    padding: 1.75rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.75rem;
+    border-left: 5px solid #3498db;
+}
+
+.lesson-header h1 {
+    color: #2c3e50;
+    font-size: 1.85rem;
+    margin-bottom: 0.4rem;
+}
+
+.lesson-subtitle {
+    color: #555;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.practice-locked-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-left: 5px solid #3498db;
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 1.5rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.practice-locked-card h2 {
+    color: #2c3e50;
+    margin-bottom: 0.75rem;
+}
+
+.practice-locked-card p {
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.practice-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.practice-task-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.practice-task-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.practice-task-header h2 {
+    color: #2c3e50;
+    font-size: 1.35rem;
+    margin: 0;
+}
+
+.practice-step-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #eaf4fb;
+    color: #2c3e50;
+    border: 1px solid #3498db;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.practice-mount-box {
+    margin-top: 1.25rem;
+}
+
+.cad-sim-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 1.15fr) minmax(280px, 0.95fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.cad-sim-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cad-sim-block {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+}
+
+.cad-sim-block h3 {
+    margin: 0 0 0.85rem 0;
+    font-size: 1rem;
+    color: #2c3e50;
+}
+
+.cad-ops-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cad-op-btn {
+    width: 100%;
+    text-align: left;
+    padding: 0.65rem 0.95rem;
+    border-radius: 6px;
+    border: 1px solid #cfd8dc;
+    background: #ffffff;
+    color: #2c3e50;
+    font-size: 0.94rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cad-op-btn:hover:not(:disabled) {
+    background: #eaf4fb;
+    border-color: #3498db;
+    color: #2980b9;
+}
+
+.cad-op-btn:disabled,
+.cad-op-btn.used {
+    background: #eceff1;
+    border-color: #e0e0e0;
+    color: #7f8c8d;
+    cursor: not-allowed;
+}
+
+.cad-tree-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #2c3e50;
+}
+
+.cad-tree-empty {
+    list-style: none;
+    margin-left: -1.25rem;
+    color: #7f8c8d;
+    font-size: 0.92rem;
+}
+
+.cad-tree-item {
+    font-size: 0.93rem;
+    padding: 6px 10px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+}
+
+.cad-tree-num {
+    font-weight: 700;
+    color: #3498db;
+    margin-right: 4px;
+}
+
+.cad-param-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.65rem;
+}
+
+.cad-param-row:last-child {
+    margin-bottom: 0;
+}
+
+.cad-param-row label {
+    font-size: 0.93rem;
+    color: #333;
+    flex: 1;
+}
+
+.cad-param-row input[type="number"],
+.cad-param-row select {
+    width: 130px;
+    padding: 6px 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #2c3e50;
+    font-size: 0.93rem;
+}
+
+.cad-constraints-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.cad-check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.93rem;
+    color: #2c3e50;
+    cursor: pointer;
+}
+
+.cad-check-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #3498db;
+}
+
+.cad-sim-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.8rem 1rem;
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    color: #2c3e50;
+    flex-wrap: wrap;
+}
+
+.cad-dof-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.cad-dof-badge.loose {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.cad-dof-badge.partial {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.cad-dof-badge.defined {
+    background: #d4edda;
+    color: #155724;
+}
+
+.cad-sim-actions,
+.practice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cad-sim-actions .btn,
+.practice-actions .btn {
+    margin-top: 0;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.btn.btn-secondary {
+    background: #ecf0f1;
+    color: #2c3e50;
+    border: 1px solid #cfd8dc;
+}
+
+.btn.btn-secondary:hover {
+    background: #dfe6e9;
+}
+
 /*   Боковая панель навигации  */
 
 .sidebar-nav {
