@@ -107,8 +107,69 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 2</span>
                     <h2>Зависимости и размеры в эскизе</h2>
                 </div>
-                <p>Зафиксируйте геометрии эскиза зависимостями и размерами, чтобы убрать лишние степени свободы.</p>
-                <div id="sketch-constraints-mount" class="practice-mount-box"></div>
+                <p>Зафиксируйте элементы эскиза кронштейна зависимостями и размерами, чтобы убрать лишние степени свободы. Требуемые значения: горизонтальность базы, параллельность стенок паза, концентричность отверстия, длина основания 100 мм, ширина паза 18 мм, диаметр отверстия 24 мм.</p>
+
+                <div id="sketch-constraints-mount" class="practice-mount-box">
+                    <div class="cad-sim-grid">
+                        <div class="cad-sim-controls">
+                            <div class="cad-sim-block">
+                                <h3>Геометрические зависимости</h3>
+                                <div class="cad-constraints-list" id="sketch-constraints-list">
+                                    <label class="cad-check-item">
+                                        <input type="checkbox" id="constraint-horizontal">
+                                        <span>Горизонтальность нижнего ребра базы</span>
+                                    </label>
+                                    <label class="cad-check-item">
+                                        <input type="checkbox" id="constraint-parallel">
+                                        <span>Параллельность стенок паза</span>
+                                    </label>
+                                    <label class="cad-check-item">
+                                        <input type="checkbox" id="constraint-concentric">
+                                        <span>Концентричность отверстия центру бобышки</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="cad-sim-block">
+                                <h3>Размерные ограничения</h3>
+                                <div class="cad-param-row">
+                                    <label for="dim-base-length">Длина основания, мм (цель: 100):</label>
+                                    <input type="number" id="dim-base-length" min="50" max="180" step="1" value="80">
+                                </div>
+                                <div class="cad-param-row">
+                                    <label for="dim-slot-width">Ширина паза, мм (цель: 18):</label>
+                                    <input type="number" id="dim-slot-width" min="6" max="50" step="1" value="12">
+                                </div>
+                                <div class="cad-param-row">
+                                    <label for="dim-hole-diam">Диаметр отверстия, мм (цель: 24):</label>
+                                    <input type="number" id="dim-hole-diam" min="8" max="60" step="1" value="16">
+                                </div>
+                            </div>
+
+                            <div class="cad-sim-status">
+                                <span>Степеней свободы:</span>
+                                <strong id="sketch-dof-count">6</strong>
+                                <span id="sketch-dof-label" class="cad-dof-badge loose">Неопределён</span>
+                            </div>
+
+                            <div class="cad-sim-actions">
+                                <button type="button" class="btn btn-primary" id="btn-check-sketch">Проверить эскиз</button>
+                                <button type="button" class="btn btn-secondary" id="btn-reset-sketch">Сбросить эскиз</button>
+                            </div>
+                        </div>
+
+                        <div class="cad-sim-preview">
+                            <h3>Предпросмотр эскиза</h3>
+                            <div class="cad-svg-wrapper">
+                                <svg id="sketch-preview-svg" viewBox="0 0 320 320" width="100%" height="300" aria-label="Предпросмотр эскиза">
+                                    <rect x="55" y="110" width="210" height="110" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 4" />
+                                    <text x="160" y="168" text-anchor="middle" fill="#64748b" font-size="13">Настройте зависимости и размеры</text>
+                                </svg>
+                            </div>
+                            <div id="sketch-constraints-feedback" class="practice-feedback" role="status" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <div id="practice-completion-banner" class="practice-completion-banner" style="display: none;">
@@ -147,7 +208,17 @@ const COMPASS_OP_META = {
     }
 };
 
+const EXPECTED_TREE_ORDER = [
+    'sketch_base',
+    'extrude_body',
+    'center_hole',
+    'bolt_pattern',
+    'edge_fillet'
+];
+
 let compassTreeOps = [];
+let compassTask1Passed = false;
+let compassTask2Passed = false;
 
 function getCompassParams() {
     const depthRaw = parseFloat(document.getElementById('param-extrude-depth')?.value);
@@ -163,12 +234,36 @@ function getCompassParams() {
     };
 }
 
+function setTreeFeedback(message, type) {
+    const box = document.getElementById('tree-builder-feedback');
+    if (!box) return;
+    box.textContent = message;
+    box.className = 'practice-feedback show ' + type;
+}
+
+function clearTreeFeedback() {
+    const box = document.getElementById('tree-builder-feedback');
+    if (!box) return;
+    box.textContent = '';
+    box.className = 'practice-feedback';
+}
+
+function updateOpButtonsState() {
+    document.querySelectorAll('#cad-available-ops .cad-op-btn').forEach(btn => {
+        const op = btn.getAttribute('data-op');
+        const used = compassTreeOps.includes(op);
+        btn.disabled = used;
+        btn.classList.toggle('used', used);
+    });
+}
+
 function renderBuildTreeList() {
     const listEl = document.getElementById('cad-build-tree');
     if (!listEl) return;
 
     if (compassTreeOps.length === 0) {
         listEl.innerHTML = '<li class="cad-tree-empty">Операции пока не добавлены</li>';
+        updateOpButtonsState();
         return;
     }
 
@@ -176,6 +271,8 @@ function renderBuildTreeList() {
         const meta = COMPASS_OP_META[opKey] || { title: opKey };
         return `<li class="cad-tree-item"><span class="cad-tree-num">${idx + 1}.</span> ${meta.title}</li>`;
     }).join('');
+
+    updateOpButtonsState();
 }
 
 function renderFlangePreview() {
@@ -206,21 +303,18 @@ function renderFlangePreview() {
 
     let parts = [];
 
-    // Осевые линии
     parts.push(`
         <line x1="28" y1="160" x2="292" y2="160" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 3" />
         <line x1="160" y1="28" x2="160" y2="292" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 3" />
     `);
 
     if (hasExtrude) {
-        // Лёгкая тень объёма под толщину выдавливания
         const depthShift = Math.max(3, Math.min(14, Math.round(params.depth * 0.45)));
         parts.push(`
             <circle cx="${160 + depthShift}" cy="${160 + depthShift}" r="${outerRadius}" fill="#cbd5e1" opacity="0.65" />
         `);
     }
 
-    // Основной контур фланца
     const fillColor = hasExtrude ? '#dbeafe' : 'rgba(219, 234, 254, 0.25)';
     const strokeColor = hasExtrude ? '#1d4ed8' : '#2563eb';
     const dashAttr = hasExtrude ? '' : 'stroke-dasharray="6 4"';
@@ -236,7 +330,6 @@ function renderFlangePreview() {
     }
 
     if (hasBoltPattern) {
-        // Окружность центров крепёжных отверстий Ø84 мм
         parts.push(`
             <circle cx="160" cy="160" r="${boltCircleRadius}" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" />
         `);
@@ -258,7 +351,6 @@ function renderFlangePreview() {
         `);
     }
 
-    // Подпись текущих параметров внизу схемы
     parts.push(`
         <text x="160" y="306" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="600">
             S = ${params.depth} мм | Ø отв. = ${params.centerHole} мм | Отв. = ${params.boltCount} шт | R = ${params.filletRadius} мм
@@ -268,10 +360,76 @@ function renderFlangePreview() {
     svg.innerHTML = parts.join('');
 }
 
+function checkCompassTree() {
+    if (compassTreeOps.length === 0) {
+        setTreeFeedback('Дерево построения пустое. Добавьте операции, начиная с базового эскиза.', 'fail');
+        return;
+    }
+
+    if (compassTreeOps[0] !== 'sketch_base') {
+        setTreeFeedback('Ошибка логики САПР: первой операцией должен быть базовый эскиз фланца, на основе которого строится твёрдое тело.', 'fail');
+        return;
+    }
+
+    const extrudeIdx = compassTreeOps.indexOf('extrude_body');
+    if (extrudeIdx === -1) {
+        setTreeFeedback('Не хватает операции выдавливания – без неё модель остаётся плоским эскизом.', 'fail');
+        return;
+    }
+
+    if (extrudeIdx !== 1) {
+        setTreeFeedback('Выдавливание должно идти сразу после базового эскиза, до вырезов, массивов и скруглений.', 'fail');
+        return;
+    }
+
+    const filletIdx = compassTreeOps.indexOf('edge_fillet');
+    if (filletIdx !== -1 && filletIdx !== compassTreeOps.length - 1) {
+        setTreeFeedback('Скругление кромок в САПР выполняют на завершающем этапе построения, после создания отверстий и массивов.', 'fail');
+        return;
+    }
+
+    if (compassTreeOps.length < EXPECTED_TREE_ORDER.length) {
+        setTreeFeedback(`Добавлено ${compassTreeOps.length} из ${EXPECTED_TREE_ORDER.length} операций. Завершите сборку всех элементов фланца.`, 'fail');
+        return;
+    }
+
+    const isOrderExact = EXPECTED_TREE_ORDER.every((op, idx) => compassTreeOps[idx] === op);
+    if (!isOrderExact) {
+        setTreeFeedback('Проверьте порядок элементов: после выдавливания выполните центральное отверстие, затем массив крепёжных отверстий и в конце скругление.', 'fail');
+        return;
+    }
+
+    const params = getCompassParams();
+    if (params.depth !== 16) {
+        setTreeFeedback(`Порядок операций верный, но толщина выдавливания должна быть 16 мм (сейчас ${params.depth} мм).`, 'fail');
+        return;
+    }
+    if (params.centerHole !== 36) {
+        setTreeFeedback(`Порядок операций верный, но диаметр центрального отверстия должен быть 36 мм (сейчас ${params.centerHole} мм).`, 'fail');
+        return;
+    }
+    if (params.boltCount !== 4) {
+        setTreeFeedback(`Порядок операций верный, но количество крепёжных отверстий должно быть 4 шт (сейчас ${params.boltCount} шт).`, 'fail');
+        return;
+    }
+    if (params.filletRadius !== 3) {
+        setTreeFeedback(`Порядок операций верный, но радиус скругления кромок должен быть 3 мм (сейчас ${params.filletRadius} мм).`, 'fail');
+        return;
+    }
+
+    compassTask1Passed = true;
+    setTreeFeedback('Отлично! Дерево построения собрано без ошибок, все конструкторские параметры фланца заданы точно.', 'success');
+    if (typeof updateCompassPracticeCompletion === 'function') {
+        updateCompassPracticeCompletion();
+    }
+}
+
 function addCompassOp(opKey) {
     if (!COMPASS_OP_META[opKey]) return;
     if (compassTreeOps.includes(opKey)) return;
     compassTreeOps.push(opKey);
+    compassTask1Passed = false;
+    clearTreeFeedback();
     renderBuildTreeList();
     renderFlangePreview();
 }
@@ -279,12 +437,16 @@ function addCompassOp(opKey) {
 function undoCompassOp() {
     if (compassTreeOps.length === 0) return;
     compassTreeOps.pop();
+    compassTask1Passed = false;
+    clearTreeFeedback();
     renderBuildTreeList();
     renderFlangePreview();
 }
 
 function resetCompassTree() {
     compassTreeOps = [];
+    compassTask1Passed = false;
+    clearTreeFeedback();
     renderBuildTreeList();
     renderFlangePreview();
 }
@@ -308,14 +470,21 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    document.getElementById('btn-check-tree')?.addEventListener('click', checkCompassTree);
     document.getElementById('btn-undo-op')?.addEventListener('click', undoCompassOp);
     document.getElementById('btn-reset-tree')?.addEventListener('click', resetCompassTree);
 
     ['param-extrude-depth', 'param-center-hole', 'param-bolt-count', 'param-fillet-radius'].forEach(id => {
         const input = document.getElementById(id);
         if (input) {
-            input.addEventListener('input', renderFlangePreview);
-            input.addEventListener('change', renderFlangePreview);
+            input.addEventListener('input', function() {
+                compassTask1Passed = false;
+                renderFlangePreview();
+            });
+            input.addEventListener('change', function() {
+                compassTask1Passed = false;
+                renderFlangePreview();
+            });
         }
     });
 
