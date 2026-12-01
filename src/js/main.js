@@ -952,7 +952,7 @@ function updateSidebarProgress() {
         'collections', 'materials', 'uv_textures', 'geometry_nodes',
         'lighting', 'render', 'final_test'
     ] : [
-        'interface', 'sketch', 'primitives', 'dimensions',
+        'intro', 'installation', 'interface', 'sketch', 'primitives', 'dimensions',
         'constraints', 'extrude', 'revolve', 'cuts',
         'fillets', 'patterns', 'assemblies', 'export', 'final_test'
     ];
@@ -971,6 +971,8 @@ function updateSidebarProgress() {
         'render': 'blender_render_passed',
         'final_test': 'blender_module_completed'
     } : {
+        'intro': 'compass3d_intro_passed',
+        'installation': 'compass3d_installation_passed',
         'interface': 'quiz_interface_passed',
         'sketch': 'quiz_sketch_passed',
         'primitives': 'quiz_primitives_passed',
@@ -998,6 +1000,16 @@ function updateSidebarProgress() {
             link.classList.add('active');
         }
     });
+
+    // Автоматически отмечаем вводные разделы КОМПАС-3D при посещении их или следующих страниц
+    if (!isBlender) {
+        if (currentIndex >= 0) {
+            localStorage.setItem('compass3d_intro_passed', 'true');
+        }
+        if (currentIndex >= 1) {
+            localStorage.setItem('compass3d_installation_passed', 'true');
+        }
+    }
 
     // 2. Разблокируем всё до текущей страницы включительно
     // 3. Блокируем всё после текущей, если предыдущая не пройдена
