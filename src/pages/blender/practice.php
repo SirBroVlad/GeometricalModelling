@@ -34,8 +34,90 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 1</span>
                     <h2>Модификаторы и геометрия комнаты</h2>
                 </div>
-                <p>Соберите цепочку модификаторов и преобразований для элементов комнаты: оконного проёма, стекла с рамой, стопки книг на полке и креплений.</p>
-                <div id="blender-modifiers-mount" class="practice-mount-box"></div>
+                <p>Соберите рабочий набор модификаторов для интерьерной сцены комнаты: вырежьте оконный проём в стене, задайте стеклу толщину 0.01 м, размножьте 7 книг на полке с разделением на отдельные меши и отзеркальте крепление карниза по оси X. Выберите нужные модификаторы и задайте параметры ниже.</p>
+
+                <div id="blender-modifiers-mount" class="practice-mount-box">
+                    <div class="blender-sim-grid">
+                        <div class="blender-sim-controls">
+                            <div class="blender-sim-block">
+                                <h3>Стек модификаторов сцены</h3>
+                                <div class="blender-mod-toggles" id="blender-mod-list">
+                                    <label class="blender-check-item">
+                                        <input type="checkbox" id="mod-boolean">
+                                        <span><strong>Логический (Boolean)</strong> — проём окна в стене</span>
+                                    </label>
+                                    <label class="blender-check-item">
+                                        <input type="checkbox" id="mod-solidify">
+                                        <span><strong>Объёмность (Solidify)</strong> — толщина оконного стекла</span>
+                                    </label>
+                                    <label class="blender-check-item">
+                                        <input type="checkbox" id="mod-array">
+                                        <span><strong>Массив (Array)</strong> — ряд книг на настенной полке</span>
+                                    </label>
+                                    <label class="blender-check-item">
+                                        <input type="checkbox" id="mod-subsurf">
+                                        <span><strong>Подразделение поверхности (Subdivision)</strong> — сглаживание матраса и подушки</span>
+                                    </label>
+                                    <label class="blender-check-item">
+                                        <input type="checkbox" id="mod-mirror">
+                                        <span><strong>Симметрия (Mirror)</strong> — парное крепление карниза к стене</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="blender-sim-block">
+                                <h3>Параметры операций</h3>
+                                <div class="blender-param-row">
+                                    <label for="param-boolean-op">Операция «Логический»:</label>
+                                    <select id="param-boolean-op">
+                                        <option value="intersect">Пересечение</option>
+                                        <option value="union">Объединение</option>
+                                        <option value="difference">Разница</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="param-solidify-thick">Толщина стекла (м):</label>
+                                    <input type="number" id="param-solidify-thick" min="0.005" max="0.2" step="0.005" value="0.05">
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="param-array-count">Книг в массиве (шт):</label>
+                                    <input type="number" id="param-array-count" min="2" max="12" step="1" value="4">
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="param-books-split">Разделение книг после «Применить»:</label>
+                                    <select id="param-books-split">
+                                        <option value="single">Оставить единым мешем</option>
+                                        <option value="loose">P -> По несвязанным + центр масс</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="param-mirror-axis">Ось симметрии креплений:</label>
+                                    <select id="param-mirror-axis">
+                                        <option value="X">Ось X</option>
+                                        <option value="Y">Ось Y</option>
+                                        <option value="Z">Ось Z</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="blender-sim-actions">
+                                <button type="button" class="btn btn-primary" id="btn-check-blender-mods">Проверить сборку комнаты</button>
+                                <button type="button" class="btn btn-secondary" id="btn-reset-blender-mods">Сбросить</button>
+                            </div>
+                        </div>
+
+                        <div class="blender-sim-preview">
+                            <h3>Макет сцены комнаты (3D Viewport)</h3>
+                            <div class="blender-svg-wrapper">
+                                <svg id="blender-room-svg" viewBox="0 0 360 280" width="100%" height="280" aria-label="Схема комнаты в Blender">
+                                    <rect x="20" y="20" width="320" height="240" rx="8" fill="#232730" />
+                                    <text x="180" y="145" text-anchor="middle" fill="#9ca3af" font-size="13">Включите модификаторы для сборки сцены</text>
+                                </svg>
+                            </div>
+                            <div id="blender-mods-feedback" class="practice-feedback" role="status" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section class="practice-task-card" id="task-blender-physics">
