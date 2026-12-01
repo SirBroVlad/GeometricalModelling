@@ -985,7 +985,7 @@ function updateSidebarProgress() {
         'fillets': 'quiz_fillets_passed',
         'patterns': 'quiz_patterns_passed',
         'assemblies': 'quiz_assemblies_passed',
-        'export': null,
+        'export': 'compass3d_export_passed',
         'final_test': 'compass3d_module_completed',
         'practice': 'compass3d_practice_completed'
     };
@@ -1010,6 +1010,10 @@ function updateSidebarProgress() {
         }
         if (currentIndex >= 1) {
             localStorage.setItem('compass3d_installation_passed', 'true');
+        }
+        const exportIndex = pages.indexOf('export');
+        if (exportIndex !== -1 && currentIndex >= exportIndex) {
+            localStorage.setItem('compass3d_export_passed', 'true');
         }
     }
 
