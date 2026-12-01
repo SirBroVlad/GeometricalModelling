@@ -240,7 +240,7 @@ require_once __DIR__ . '/../../includes/header.php';
 
             <div id="blender-practice-completion" class="practice-completion-banner" style="display: none;">
                 <h3>Практикум по Blender выполнен</h3>
-                <p>Все четыре практических этапа пройдены. Прогресс сохранён.</p>
+                <p>Этапы практики пройдены, прогресс сохранён.</p>
                 <div class="practice-actions">
                     <button type="button" class="btn btn-secondary" onclick="resetBlenderPractice()">Пройти заново</button>
                     <a href="../../index.php" class="btn btn-primary">На главную</a>
@@ -258,6 +258,62 @@ const blenderPracticeState = {
     lightingDone: false,
     simFrame: 0
 };
+
+function syncBlenderPracticeProgress() {
+    localStorage.setItem('blender_practice_steps', JSON.stringify({
+        modsDone: blenderPracticeState.modsDone,
+        physicsDone: blenderPracticeState.physicsDone,
+        materialsDone: blenderPracticeState.materialsDone,
+        lightingDone: blenderPracticeState.lightingDone
+    }));
+
+    const allCompleted = blenderPracticeState.modsDone && blenderPracticeState.physicsDone;
+    const banner = document.getElementById('blender-practice-completion');
+
+    if (allCompleted) {
+        localStorage.setItem('blender_practice_completed', 'true');
+        if (banner) banner.style.display = 'block';
+    } else {
+        localStorage.removeItem('blender_practice_completed');
+        if (banner) banner.style.display = 'none';
+    }
+
+    if (typeof updateSidebarProgress === 'function') {
+        updateSidebarProgress();
+    }
+}
+
+function restoreBlenderPracticeProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('blender_practice_steps') || '{}');
+        blenderPracticeState.modsDone = Boolean(saved.modsDone);
+        blenderPracticeState.physicsDone = Boolean(saved.physicsDone);
+        blenderPracticeState.materialsDone = Boolean(saved.materialsDone);
+        blenderPracticeState.lightingDone = Boolean(saved.lightingDone);
+    } catch (e) {
+        blenderPracticeState.modsDone = false;
+        blenderPracticeState.physicsDone = false;
+        blenderPracticeState.materialsDone = false;
+        blenderPracticeState.lightingDone = false;
+    }
+
+    const banner = document.getElementById('blender-practice-completion');
+    if (banner && localStorage.getItem('blender_practice_completed') === 'true') {
+        banner.style.display = 'block';
+    }
+}
+
+function resetBlenderPractice() {
+    blenderPracticeState.modsDone = false;
+    blenderPracticeState.physicsDone = false;
+    blenderPracticeState.materialsDone = false;
+    blenderPracticeState.lightingDone = false;
+    localStorage.removeItem('blender_practice_steps');
+    localStorage.removeItem('blender_practice_completed');
+    resetBlenderMods();
+    resetBlenderPhysics();
+    syncBlenderPracticeProgress();
+}
 
 function getBlenderModState() {
     return {
@@ -408,6 +464,7 @@ function checkBlenderMods() {
         feedback.className = 'practice-feedback error';
         feedback.textContent = issues[0];
     }
+    syncBlenderPracticeProgress();
 }
 
 function resetBlenderMods() {
@@ -435,6 +492,7 @@ function resetBlenderMods() {
         feedback.textContent = '';
     }
     renderBlenderRoomSvg();
+    syncBlenderPracticeProgress();
 }
 
 function renderBlenderPhysicsSvg() {
@@ -541,6 +599,7 @@ function checkBlenderPhysics() {
         feedback.className = 'practice-feedback error';
         feedback.textContent = issues[0];
     }
+    syncBlenderPracticeProgress();
 }
 
 function resetBlenderPhysics() {
@@ -568,6 +627,7 @@ function resetBlenderPhysics() {
         feedback.textContent = '';
     }
     renderBlenderPhysicsSvg();
+    syncBlenderPracticeProgress();
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -582,6 +642,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (lockedBox) lockedBox.style.display = 'none';
         if (workspace) workspace.style.display = 'block';
     }
+
+    restoreBlenderPracticeProgress();
 
     const modInputs = document.querySelectorAll('#task-blender-modifiers input, #task-blender-modifiers select');
     modInputs.forEach(input => {
