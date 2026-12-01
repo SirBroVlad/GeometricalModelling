@@ -42,7 +42,7 @@
 
         <h3>Как экспортировать и импортировать файлы</h3>
         <div class="media-block">
-            <img src="/assets/img/compass3d_export_settings.png" alt="Настройки экспорта в КОМПАС-3D" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_export_settings.png" alt="Настройки экспорта в КОМПАС-3D" class="content-img">
             <p class="img-caption">Рис. 18. Диалоговое окно настроек экспорта в формат STEP</p>
         </div>
 

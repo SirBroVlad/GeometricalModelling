@@ -37,7 +37,7 @@
         </ul>
 
         <div class="media-block">
-            <img src="/assets/img/compass3d_revolve_panel.png" alt="Панель параметров операции вращения" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_revolve_panel.png" alt="Панель параметров операции вращения" class="content-img">
             <p class="img-caption">Рис. 13. Панель свойств операции «Вращение»</p>
         </div>
 

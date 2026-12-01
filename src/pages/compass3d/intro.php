@@ -16,7 +16,7 @@
         </ul>
 
         <div class="media-block">
-            <img src="/assets/img/compass3d_interface.png" alt="Интерфейс КОМПАС-3D" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_interface.png" alt="Интерфейс КОМПАС-3D" class="content-img">
             <p class="img-caption">Рис. 1. Общий вид интерфейса КОМПАС-3D</p>
         </div>
 

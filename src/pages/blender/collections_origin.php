@@ -35,7 +35,7 @@ include '../../includes/header.php';
         </ul>
 
         <div class="media-block">
-            <img src="/images/blender/origin_point_cursor.png" alt="Положение опорной точки Origin и 3D-курсора в Blender">
+            <img src="/assets/img/origin_point_cursor.png" alt="Положение опорной точки Origin и 3D-курсора в Blender">
             <p class="img-caption">Рисунок 2. Опорная точка Origin и работа с 3D-курсором при вращении и привязках</p>
         </div>
 

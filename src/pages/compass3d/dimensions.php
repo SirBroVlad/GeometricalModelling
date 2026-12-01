@@ -22,7 +22,7 @@
         </ul>
         <h3>Простановка размеров в эскизе</h3>
         <div class="media-block">
-            <img src="/assets/img/compass3d_dimensions.png" alt="Простановка размеров в КОМПАС-3D" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_dimensions.png" alt="Простановка размеров в КОМПАС-3D" class="content-img">
             <p class="img-caption">Рис. 9. Пример простановки линейных и диаметральных размеров в эскизе</p>
         </div>
         

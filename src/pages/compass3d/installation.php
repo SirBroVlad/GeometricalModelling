@@ -19,7 +19,7 @@
             <li>Видеокарта: поддержка OpenGL 3.3</li>
         </ul>
         <div class="media-block">
-            <img src="/assets/img/compass3d_download.png" alt="Страница загрузки КОМПАС-3D" class="content-img">
+            <img src="/assets/img/compas3d/compass3d_download.png" alt="Страница загрузки КОМПАС-3D" class="content-img">
             <p class="img-caption">Рис. 2. Официальная страница загрузки КОМПАС-3D</p>
         </div>
 
