@@ -954,7 +954,7 @@ function updateSidebarProgress() {
     ] : [
         'intro', 'installation', 'interface', 'sketch', 'primitives', 'dimensions',
         'constraints', 'extrude', 'revolve', 'cuts',
-        'fillets', 'patterns', 'assemblies', 'export', 'final_test'
+        'fillets', 'patterns', 'assemblies', 'export', 'final_test', 'practice'
     ];
 
     const progressKeys = isBlender ? {
@@ -985,7 +985,8 @@ function updateSidebarProgress() {
         'patterns': 'quiz_patterns_passed',
         'assemblies': 'quiz_assemblies_passed',
         'export': null,
-        'final_test': 'compass3d_module_completed'
+        'final_test': 'compass3d_module_completed',
+        'practice': 'compass3d_practice_completed'
     };
 
     const currentPath = window.location.pathname;
@@ -1011,9 +1012,10 @@ function updateSidebarProgress() {
         }
     }
 
-    // 2. Разблокируем всё до текущей страницы включительно
+    // 2. Разблокируем всё до текущей страницы включительно (кроме практики – она открывается после теста)
     // 3. Блокируем всё после текущей, если предыдущая не пройдена
     let completedCount = 0;
+    const isCompassFinalTestPassed = localStorage.getItem('compass3d_module_completed') === 'true';
 
     pages.forEach((pageKey, index) => {
         const link = document.querySelector(`.nav-link[data-page="${pageKey}"]`);
@@ -1028,7 +1030,17 @@ function updateSidebarProgress() {
             completedCount++;
         }
 
-        if (index <= currentIndex || isPassed) {
+        if (!isBlender && pageKey === 'practice') {
+            if (isCompassFinalTestPassed || isPassed) {
+                link.classList.remove('locked');
+                if (targetHref && targetHref !== '#') {
+                    link.href = targetHref;
+                }
+            } else {
+                link.classList.add('locked');
+                link.href = '#';
+            }
+        } else if (index <= currentIndex || isPassed) {
             link.classList.remove('locked');
             if (targetHref && targetHref !== '#') {
                 link.href = targetHref;
