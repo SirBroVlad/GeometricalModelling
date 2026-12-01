@@ -37,6 +37,7 @@ $showSidebar = ($currentPage !== 'index.php');
             <a href="/pages/blender/lighting_world.php" class="nav-link locked" data-page="lighting" data-href="/pages/blender/lighting_world.php">Освещение и мир</a>
             <a href="/pages/blender/camera_render.php" class="nav-link locked" data-page="render" data-href="/pages/blender/camera_render.php">Камера и рендер</a>
             <a href="/pages/blender/final_test.php" class="nav-link locked" data-page="final_test" data-href="/pages/blender/final_test.php">Итоговое тестирование</a>
+            <a href="practice.php" data-href="practice.php" class="nav-link locked" data-page="practice">Практика</a>
         </nav>
         <?php else: ?>
         <nav class="sidebar-links">
