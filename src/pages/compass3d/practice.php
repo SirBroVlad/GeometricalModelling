@@ -124,6 +124,171 @@ require_once __DIR__ . '/../../includes/header.php';
 </main>
 
 <script>
+const COMPASS_OP_META = {
+    sketch_base: {
+        title: 'Эскиз фланца (Ø120 мм)',
+        shortTitle: 'Эскиз фланца Ø120'
+    },
+    extrude_body: {
+        title: 'Выдавливание тела',
+        shortTitle: 'Выдавливание'
+    },
+    center_hole: {
+        title: 'Центральное отверстие',
+        shortTitle: 'Отверстие центр'
+    },
+    bolt_pattern: {
+        title: 'Массив крепёжных отверстий',
+        shortTitle: 'Массив отверстий'
+    },
+    edge_fillet: {
+        title: 'Скругление кромок',
+        shortTitle: 'Скругление R'
+    }
+};
+
+let compassTreeOps = [];
+
+function getCompassParams() {
+    const depthRaw = parseFloat(document.getElementById('param-extrude-depth')?.value);
+    const holeRaw = parseFloat(document.getElementById('param-center-hole')?.value);
+    const boltRaw = parseInt(document.getElementById('param-bolt-count')?.value, 10);
+    const filletRaw = parseFloat(document.getElementById('param-fillet-radius')?.value);
+
+    return {
+        depth: Number.isFinite(depthRaw) ? depthRaw : 16,
+        centerHole: Number.isFinite(holeRaw) ? holeRaw : 36,
+        boltCount: Number.isFinite(boltRaw) ? boltRaw : 4,
+        filletRadius: Number.isFinite(filletRaw) ? filletRaw : 3
+    };
+}
+
+function renderBuildTreeList() {
+    const listEl = document.getElementById('cad-build-tree');
+    if (!listEl) return;
+
+    if (compassTreeOps.length === 0) {
+        listEl.innerHTML = '<li class="cad-tree-empty">Операции пока не добавлены</li>';
+        return;
+    }
+
+    listEl.innerHTML = compassTreeOps.map((opKey, idx) => {
+        const meta = COMPASS_OP_META[opKey] || { title: opKey };
+        return `<li class="cad-tree-item"><span class="cad-tree-num">${idx + 1}.</span> ${meta.title}</li>`;
+    }).join('');
+}
+
+function renderFlangePreview() {
+    const svg = document.getElementById('flange-preview-svg');
+    if (!svg) return;
+
+    const params = getCompassParams();
+    const hasSketch = compassTreeOps.includes('sketch_base');
+    const hasExtrude = compassTreeOps.includes('extrude_body');
+    const hasCenterHole = compassTreeOps.includes('center_hole');
+    const hasBoltPattern = compassTreeOps.includes('bolt_pattern');
+    const hasFillet = compassTreeOps.includes('edge_fillet');
+
+    if (!hasSketch && !hasExtrude && !hasCenterHole && !hasBoltPattern && !hasFillet) {
+        svg.innerHTML = `
+            <circle cx="160" cy="160" r="105" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="160" y="156" text-anchor="middle" fill="#64748b" font-size="13">Начните с операции «Эскиз фланца»</text>
+            <text x="160" y="176" text-anchor="middle" fill="#94a3b8" font-size="11">Схема обновится автоматически</text>
+        `;
+        return;
+    }
+
+    const outerRadius = 104;
+    const clampedHole = Math.max(8, Math.min(72, params.centerHole));
+    const holeRadius = (clampedHole / 120) * outerRadius;
+    const boltCircleRadius = (84 / 120) * outerRadius;
+    const boltHoleRadius = 6.5;
+
+    let parts = [];
+
+    // Осевые линии
+    parts.push(`
+        <line x1="28" y1="160" x2="292" y2="160" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 3" />
+        <line x1="160" y1="28" x2="160" y2="292" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 3" />
+    `);
+
+    if (hasExtrude) {
+        // Лёгкая тень объёма под толщину выдавливания
+        const depthShift = Math.max(3, Math.min(14, Math.round(params.depth * 0.45)));
+        parts.push(`
+            <circle cx="${160 + depthShift}" cy="${160 + depthShift}" r="${outerRadius}" fill="#cbd5e1" opacity="0.65" />
+        `);
+    }
+
+    // Основной контур фланца
+    const fillColor = hasExtrude ? '#dbeafe' : 'rgba(219, 234, 254, 0.25)';
+    const strokeColor = hasExtrude ? '#1d4ed8' : '#2563eb';
+    const dashAttr = hasExtrude ? '' : 'stroke-dasharray="6 4"';
+    parts.push(`
+        <circle cx="160" cy="160" r="${outerRadius}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="2.5" ${dashAttr} />
+    `);
+
+    if (hasFillet && params.filletRadius > 0) {
+        const innerBevelR = Math.max(20, outerRadius - Math.min(14, params.filletRadius * 2.5));
+        parts.push(`
+            <circle cx="160" cy="160" r="${innerBevelR}" fill="none" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="3 3" />
+        `);
+    }
+
+    if (hasBoltPattern) {
+        // Окружность центров крепёжных отверстий Ø84 мм
+        parts.push(`
+            <circle cx="160" cy="160" r="${boltCircleRadius}" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" />
+        `);
+
+        const count = Math.max(2, params.boltCount);
+        for (let i = 0; i < count; i++) {
+            const angle = (i * 2 * Math.PI) / count - Math.PI / 2;
+            const bx = 160 + boltCircleRadius * Math.cos(angle);
+            const by = 160 + boltCircleRadius * Math.sin(angle);
+            parts.push(`
+                <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${boltHoleRadius}" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+            `);
+        }
+    }
+
+    if (hasCenterHole) {
+        parts.push(`
+            <circle cx="160" cy="160" r="${holeRadius.toFixed(1)}" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
+        `);
+    }
+
+    // Подпись текущих параметров внизу схемы
+    parts.push(`
+        <text x="160" y="306" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="600">
+            S = ${params.depth} мм | Ø отв. = ${params.centerHole} мм | Отв. = ${params.boltCount} шт | R = ${params.filletRadius} мм
+        </text>
+    `);
+
+    svg.innerHTML = parts.join('');
+}
+
+function addCompassOp(opKey) {
+    if (!COMPASS_OP_META[opKey]) return;
+    if (compassTreeOps.includes(opKey)) return;
+    compassTreeOps.push(opKey);
+    renderBuildTreeList();
+    renderFlangePreview();
+}
+
+function undoCompassOp() {
+    if (compassTreeOps.length === 0) return;
+    compassTreeOps.pop();
+    renderBuildTreeList();
+    renderFlangePreview();
+}
+
+function resetCompassTree() {
+    compassTreeOps = [];
+    renderBuildTreeList();
+    renderFlangePreview();
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const isTestPassed = localStorage.getItem('compass3d_module_completed') === 'true';
     const lockedNotice = document.getElementById('practice-locked-notice');
@@ -136,6 +301,26 @@ document.addEventListener('DOMContentLoaded', function() {
         if (lockedNotice) lockedNotice.style.display = 'none';
         if (workspace) workspace.style.display = 'block';
     }
+
+    document.querySelectorAll('#cad-available-ops .cad-op-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            addCompassOp(this.getAttribute('data-op'));
+        });
+    });
+
+    document.getElementById('btn-undo-op')?.addEventListener('click', undoCompassOp);
+    document.getElementById('btn-reset-tree')?.addEventListener('click', resetCompassTree);
+
+    ['param-extrude-depth', 'param-center-hole', 'param-bolt-count', 'param-fillet-radius'].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+            input.addEventListener('input', renderFlangePreview);
+            input.addEventListener('change', renderFlangePreview);
+        }
+    });
+
+    renderBuildTreeList();
+    renderFlangePreview();
 });
 </script>
 
