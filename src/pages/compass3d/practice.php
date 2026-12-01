@@ -133,15 +133,15 @@ require_once __DIR__ . '/../../includes/header.php';
                             <div class="cad-sim-block">
                                 <h3>Размерные ограничения</h3>
                                 <div class="cad-param-row">
-                                    <label for="dim-base-length">Длина основания, мм (цель: 100):</label>
+                                    <label for="dim-base-length">Длина основания, мм:</label>
                                     <input type="number" id="dim-base-length" min="50" max="180" step="1" value="80">
                                 </div>
                                 <div class="cad-param-row">
-                                    <label for="dim-slot-width">Ширина паза, мм (цель: 18):</label>
+                                    <label for="dim-slot-width">Ширина паза, мм:</label>
                                     <input type="number" id="dim-slot-width" min="6" max="50" step="1" value="12">
                                 </div>
                                 <div class="cad-param-row">
-                                    <label for="dim-hole-diam">Диаметр отверстия, мм (цель: 24):</label>
+                                    <label for="dim-hole-diam">Диаметр отверстия, мм:</label>
                                     <input type="number" id="dim-hole-diam" min="8" max="60" step="1" value="16">
                                 </div>
                             </div>
@@ -247,6 +247,43 @@ function getSketchState() {
         slotWidth: Number.isFinite(sVal) ? sVal : 12,
         holeDiam: Number.isFinite(dVal) ? dVal : 16
     };
+}
+
+function calculateSketchDof(st) {
+    let dof = 6;
+    if (st.horizontal) dof--;
+    if (st.parallel) dof--;
+    if (st.concentric) dof--;
+    if (st.baseLength === 100) dof--;
+    if (st.slotWidth === 18) dof--;
+    if (st.holeDiam === 24) dof--;
+    return Math.max(0, dof);
+}
+
+function updateSketchDofStatus() {
+    const st = getSketchState();
+    const dof = calculateSketchDof(st);
+    const countEl = document.getElementById('sketch-dof-count');
+    const labelEl = document.getElementById('sketch-dof-label');
+
+    if (countEl) {
+        countEl.textContent = String(dof);
+    }
+
+    if (labelEl) {
+        if (dof === 0) {
+            labelEl.textContent = 'Определён';
+            labelEl.className = 'cad-dof-badge defined';
+        } else if (dof <= 2) {
+            labelEl.textContent = 'Частично задан';
+            labelEl.className = 'cad-dof-badge partial';
+        } else {
+            labelEl.textContent = 'Неопределён';
+            labelEl.className = 'cad-dof-badge loose';
+        }
+    }
+
+    return dof;
 }
 
 function setTreeFeedback(message, type) {
@@ -441,6 +478,8 @@ function renderSketchPreview() {
             ${st.horizontal ? 'Горизонт ✓' : 'Горизонт —'} · ${st.parallel ? 'Параллельность ✓' : 'Параллельность —'} · ${st.concentric ? 'Концентричность ✓' : 'Концентричность —'}
         </text>
     `;
+
+    updateSketchDofStatus();
 }
 
 function checkCompassTree() {
@@ -507,6 +546,61 @@ function checkCompassTree() {
     }
 }
 
+function checkCompassSketch() {
+    const st = getSketchState();
+
+    if (!st.horizontal) {
+        setSketchFeedback('Включите зависимость горизонтальности нижнего ребра базы, чтобы кронштейн не наклонялся.', 'fail');
+        return;
+    }
+    if (!st.parallel) {
+        setSketchFeedback('Включите параллельность стенок паза – иначе стороны паза могут расходиться.', 'fail');
+        return;
+    }
+    if (!st.concentric) {
+        setSketchFeedback('Включите концентричность отверстия центру бобышки.', 'fail');
+        return;
+    }
+    if (st.baseLength !== 100) {
+        setSketchFeedback(`Задайте длину основания ровно 100 мм (сейчас ${st.baseLength} мм).`, 'fail');
+        return;
+    }
+    if (st.slotWidth !== 18) {
+        setSketchFeedback(`Задайте ширину паза ровно 18 мм (сейчас ${st.slotWidth} мм).`, 'fail');
+        return;
+    }
+    if (st.holeDiam !== 24) {
+        setSketchFeedback(`Задайте диаметр отверстия ровно 24 мм (сейчас ${st.holeDiam} мм).`, 'fail');
+        return;
+    }
+
+    compassTask2Passed = true;
+    setSketchFeedback('Эскиз полностью определён: степеней свободы 0, все зависимости и размеры заданы корректно.', 'success');
+    if (typeof updateCompassPracticeCompletion === 'function') {
+        updateCompassPracticeCompletion();
+    }
+}
+
+function resetCompassSketch() {
+    const hCheck = document.getElementById('constraint-horizontal');
+    const pCheck = document.getElementById('constraint-parallel');
+    const cCheck = document.getElementById('constraint-concentric');
+    const lInput = document.getElementById('dim-base-length');
+    const sInput = document.getElementById('dim-slot-width');
+    const dInput = document.getElementById('dim-hole-diam');
+
+    if (hCheck) hCheck.checked = false;
+    if (pCheck) pCheck.checked = false;
+    if (cCheck) cCheck.checked = false;
+    if (lInput) lInput.value = '80';
+    if (sInput) sInput.value = '12';
+    if (dInput) dInput.value = '16';
+
+    compassTask2Passed = false;
+    clearSketchFeedback();
+    renderSketchPreview();
+}
+
 function addCompassOp(opKey) {
     if (!COMPASS_OP_META[opKey]) return;
     if (compassTreeOps.includes(opKey)) return;
@@ -570,6 +664,9 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     });
+
+    document.getElementById('btn-check-sketch')?.addEventListener('click', checkCompassSketch);
+    document.getElementById('btn-reset-sketch')?.addEventListener('click', resetCompassSketch);
 
     ['constraint-horizontal', 'constraint-parallel', 'constraint-concentric', 'dim-base-length', 'dim-slot-width', 'dim-hole-diam'].forEach(id => {
         const el = document.getElementById(id);
