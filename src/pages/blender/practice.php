@@ -121,7 +121,7 @@ require_once __DIR__ . '/../../includes/header.php';
                                     <label for="param-snap-mode">Привязка мебели к полу и стенам (Shift+Tab):</label>
                                     <select id="param-snap-mode">
                                         <option value="off">Выключена </option>
-                                        <option value="increment">Только по шагу сетки (неточно по высоте)</option>
+                                        <option value="increment">Только по шагу сетки</option>
                                         <option value="face_vertex">К грани / вершине с выравниванием</option>
                                     </select>
                                 </div>
@@ -192,14 +192,14 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="phys-candy-type">Тип конфет:</label>
                                     <select id="phys-candy-type">
-                                        <option value="passive">Пассивный (конфеты зависнут в воздухе)</option>
+                                        <option value="passive">Пассивный</option>
                                         <option value="active">Активный</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="phys-collision-shape">Форма столкновения:</label>
                                     <select id="phys-collision-shape">
-                                        <option value="convex_hull">Выпуклая оболочка (закроет чашу крышкой)</option>
+                                        <option value="convex_hull">Выпуклая оболочка</option>
                                         <option value="sphere">Сфера</option>
                                         <option value="mesh">Меш</option>
                                     </select>
@@ -250,15 +250,15 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="mat-coord-link">Координаты -> Текстура:</label>
                                     <select id="mat-coord-link">
-                                        <option value="broken_shader">Шейдер BSDF -> Вектор (несовместимый тип)</option>
-                                        <option value="generated_only">Сгенерировать (без развёртки)</option>
+                                        <option value="broken_shader">Шейдер BSDF -> Вектор</option>
+                                        <option value="generated_only">Сгенерировать</option>
                                         <option value="uv_vector">Текстурные координаты (UV) -> Вектор</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="mat-bsdf-link">Текстура -> Шейдер:</label>
                                     <select id="mat-bsdf-link">
-                                        <option value="uv_to_color">Вектор (синий) -> Основной цвет (жёлтый, ошибка)</option>
+                                        <option value="uv_to_color">Вектор (синий) -> Основной цвет</option>
                                         <option value="color_to_base">Цвет (жёлтый) -> Основной цвет BSDF</option>
                                     </select>
                                 </div>
@@ -272,14 +272,14 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="mat-eevee-alpha">Прозрачность стекла в Eevee:</label>
                                     <select id="mat-eevee-alpha">
-                                        <option value="opaque">Непрозрачно (оконный вид закрыт)</option>
+                                        <option value="opaque">Непрозрачно</option>
                                         <option value="alpha_blend">Альфа-смешивание / Альфа-хеш</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="mat-extra-noise">Лишний узел шума поверх развёртки:</label>
                                     <select id="mat-extra-noise">
-                                        <option value="noise_mess">Забить шум в шероховатость и нормали (лишнее)</option>
+                                        <option value="noise_mess">Забить шум в шероховатость и нормали</option>
                                         <option value="clean_nodes">Оставить чистую цепочку без лишних узлов</option>
                                     </select>
                                 </div>
@@ -317,7 +317,7 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="light-window-type">Свет из окна:</label>
                                     <select id="light-window-type">
-                                        <option value="none">Без источника света (тёмная комната)</option>
+                                        <option value="none">Без источника света</option>
                                         <option value="area_sun">Источник-область / Солнце</option>
                                     </select>
                                 </div>
@@ -325,20 +325,20 @@ require_once __DIR__ . '/../../includes/header.php';
                                     <label for="light-accent-type">Локальный свет (лампа/стол):</label>
                                     <select id="light-accent-type">
                                         <option value="spot_point">Точечный или Прожектор</option>
-                                        <option value="spam_lights">15 дублей источников повсюду (лишнее)</option>
+                                        <option value="spam_lights">15 дублей источников повсюду</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="light-power">Мощность / экспозиция:</label>
                                     <select id="light-power">
-                                        <option value="blowout">Пересвет (10 000 Вт — белые пятна)</option>
-                                        <option value="balanced">Сбалансированная (уютный свет + мир)</option>
+                                        <option value="blowout">Пересвет</option>
+                                        <option value="balanced">Сбалансированная</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="camera-framing">Положение камеры (Num0 / Ctrl+Alt+Num0):</label>
                                     <select id="camera-framing">
-                                        <option value="wall_blocked">Упёрлась в стену / пол (ошибка кадра)</option>
+                                        <option value="wall_blocked">Упёрлась в стену / пол</option>
                                         <option value="room_framed">Обзор комнаты с окном и мебелью</option>
                                     </select>
                                 </div>
@@ -349,7 +349,7 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="render-engine">Движок и сэмплы:</label>
                                     <select id="render-engine">
-                                        <option value="cycles_1_sample">Cycles — 1 сэмпл (сильный шум)</option>
+                                        <option value="cycles_1_sample">Cycles — 1 сэмпл</option>
                                         <option value="cycles_64">Cycles — 64 сэмпла + шумоподавление</option>
                                         <option value="eevee_64">Eevee — 64 сэмпла + Ambient Occlusion</option>
                                     </select>
@@ -357,8 +357,8 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="render-effects">Эффекты глубины и свечения:</label>
                                     <select id="render-effects">
-                                        <option value="ao_glow">Ambient Occlusion / Свечение (по задаче)</option>
-                                        <option value="heavy_mist">Сплошной густой туман во всей комнате (лишнее)</option>
+                                        <option value="ao_glow">Ambient Occlusion / Свечение</option>
+                                        <option value="heavy_mist">Сплошной густой туман во всей комнате</option>
                                     </select>
                                 </div>
                             </div>
