@@ -883,7 +883,8 @@ function checkFinalTest() {
         const homeBtn = document.getElementById('home-btn-test');
         if (homeBtn) {
             homeBtn.classList.remove('disabled');
-            homeBtn.href = '../../index.php';
+            homeBtn.href = 'practice.php';
+            homeBtn.textContent = 'Перейти к практике';
         }
 
         updateSidebarProgress();
@@ -950,11 +951,11 @@ function updateSidebarProgress() {
     const pages = isBlender ? [
         'intro', 'interface', 'transforms', 'mesh', 'modifiers',
         'collections', 'materials', 'uv_textures', 'geometry_nodes',
-        'lighting', 'render', 'final_test'
+        'lighting', 'render', 'final_test', 'practice'
     ] : [
         'intro', 'installation', 'interface', 'sketch', 'primitives', 'dimensions',
         'constraints', 'extrude', 'revolve', 'cuts',
-        'fillets', 'patterns', 'assemblies', 'export', 'final_test'
+        'fillets', 'patterns', 'assemblies', 'export', 'final_test', 'practice'
     ];
 
     const progressKeys = isBlender ? {
@@ -969,7 +970,8 @@ function updateSidebarProgress() {
         'geometry_nodes': 'blender_geometry_nodes_passed',
         'lighting': 'blender_lighting_passed',
         'render': 'blender_render_passed',
-        'final_test': 'blender_module_completed'
+        'final_test': 'blender_module_completed',
+        'practice': 'blender_practice_completed'
     } : {
         'intro': 'compass3d_intro_passed',
         'installation': 'compass3d_installation_passed',
@@ -984,8 +986,9 @@ function updateSidebarProgress() {
         'fillets': 'quiz_fillets_passed',
         'patterns': 'quiz_patterns_passed',
         'assemblies': 'quiz_assemblies_passed',
-        'export': null,
-        'final_test': 'compass3d_module_completed'
+        'export': 'compass3d_export_passed',
+        'final_test': 'compass3d_module_completed',
+        'practice': 'compass3d_practice_completed'
     };
 
     const currentPath = window.location.pathname;
@@ -1009,11 +1012,17 @@ function updateSidebarProgress() {
         if (currentIndex >= 1) {
             localStorage.setItem('compass3d_installation_passed', 'true');
         }
+        const exportIndex = pages.indexOf('export');
+        if (exportIndex !== -1 && currentIndex >= exportIndex) {
+            localStorage.setItem('compass3d_export_passed', 'true');
+        }
     }
 
-    // 2. Разблокируем всё до текущей страницы включительно
+    // 2. Разблокируем всё до текущей страницы включительно (кроме практики – она открывается после теста)
     // 3. Блокируем всё после текущей, если предыдущая не пройдена
     let completedCount = 0;
+    const isCompassFinalTestPassed = localStorage.getItem('compass3d_module_completed') === 'true';
+    const isBlenderFinalTestPassed = localStorage.getItem('blender_module_completed') === 'true';
 
     pages.forEach((pageKey, index) => {
         const link = document.querySelector(`.nav-link[data-page="${pageKey}"]`);
@@ -1028,7 +1037,27 @@ function updateSidebarProgress() {
             completedCount++;
         }
 
-        if (index <= currentIndex || isPassed) {
+        if (!isBlender && pageKey === 'practice') {
+            if (isCompassFinalTestPassed || isPassed) {
+                link.classList.remove('locked');
+                if (targetHref && targetHref !== '#') {
+                    link.href = targetHref;
+                }
+            } else {
+                link.classList.add('locked');
+                link.href = '#';
+            }
+        } else if (isBlender && pageKey === 'practice') {
+            if (isBlenderFinalTestPassed || isPassed) {
+                link.classList.remove('locked');
+                if (targetHref && targetHref !== '#') {
+                    link.href = targetHref;
+                }
+            } else {
+                link.classList.add('locked');
+                link.href = '#';
+            }
+        } else if (index <= currentIndex || isPassed) {
             link.classList.remove('locked');
             if (targetHref && targetHref !== '#') {
                 link.href = targetHref;
