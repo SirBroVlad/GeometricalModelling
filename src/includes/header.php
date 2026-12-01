@@ -1,18 +1,27 @@
 <?php
-$currentPage = basename($_SERVER['PHP_SELF']);
+$currentScript = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 $requestUri = $_SERVER['REQUEST_URI'] ?? '';
-$isBlenderModule = (strpos($requestUri, '/pages/blender/') !== false) || (isset($moduleName) && $moduleName === 'blender');
-$showSidebar = ($currentPage !== 'index.php');
+
+$isBlenderModule = (strpos($requestUri, '/pages/blender/') !== false)
+    || (isset($moduleName) && $moduleName === 'blender');
+
+$isCompassModule = (strpos($requestUri, '/pages/compass3d/') !== false)
+    || (isset($moduleName) && $moduleName === 'compass3d');
+
+$showSidebar = ($currentScript !== 'index.php');
+$bodyClass = trim((string)($pageClass ?? ''));
+$moduleSlug = $isBlenderModule ? 'blender' : ($isCompassModule ? 'compass3d' : 'home');
+$titleText = htmlspecialchars($pageTitle ?? 'Геометрическое моделирование', ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars($pageTitle ?? 'Геометрическое моделирование'); ?></title>
+    <title><?php echo $titleText; ?></title>
     <link rel="stylesheet" href="/css/main.css">
 </head>
-<body data-module="<?php echo $isBlenderModule ? 'blender' : 'compass3d'; ?>">
+<body<?php if ($bodyClass !== ''): ?> class="<?php echo htmlspecialchars($bodyClass, ENT_QUOTES, 'UTF-8'); ?>"<?php endif; ?> data-module="<?php echo htmlspecialchars($moduleSlug, ENT_QUOTES, 'UTF-8'); ?>">
     <?php if ($showSidebar): ?>
     <aside class="sidebar-nav" id="sidebar-nav">
         <div class="sidebar-header">

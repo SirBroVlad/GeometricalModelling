@@ -1,8 +1,12 @@
-/* Базовые стили */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100vh;
 }
 
 body {
@@ -10,15 +14,24 @@ body {
     line-height: 1.6;
     color: #333;
     background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content-wrapper {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s ease;
 }
 
 .container {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
-/* Шапка */
 .site-header {
     background: #2c3e50;
     color: white;
@@ -55,13 +68,11 @@ body {
     color: #3498db;
 }
 
-/* Основной контент */
 .site-main {
-    min-height: auto;
+    flex: 1 0 auto;
     padding: 2rem 0;
 }
 
-/* Hero секция */
 .hero {
     text-align: center;
     padding: 3rem 0;
@@ -76,11 +87,11 @@ body {
     margin-bottom: 1rem;
 }
 
-/* Разделы (сетка карточек) */
 .sections-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
+    align-items: stretch;
 }
 
 .section-card {
@@ -89,6 +100,10 @@ body {
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-top: 4px solid transparent;
 }
 
 .section-card:hover {
@@ -109,7 +124,19 @@ body {
     margin-bottom: 0.5rem;
 }
 
-/* Кнопки */
+.section-card--compass {
+    border-top-color: #0284c7;
+}
+
+.section-card--blender {
+    border-top-color: #ea580c;
+}
+
+.section-card-actions {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
 .btn {
     display: inline-block;
     background: #3498db;
@@ -125,7 +152,76 @@ body {
     background: #2980b9;
 }
 
-/* Таблица горячих клавиш */
+.btn.disabled {
+    background: #95a5a6 !important;
+    color: #ecf0f1 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    opacity: 0.6 !important;
+    text-decoration: none !important;
+}
+
+.btn.btn-secondary {
+    background: #ecf0f1;
+    color: #2c3e50;
+    border: 1px solid #cfd8dc;
+}
+
+.btn.btn-secondary:hover {
+    background: #dfe6e9;
+}
+
+.btn.btn-compass {
+    background-color: #0284c7;
+    color: #ffffff;
+    border: 1px solid #0369a1;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    font-weight: 600;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.btn.btn-compass:hover {
+    background-color: #075985;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    transform: translateY(-1px);
+}
+
+.btn.btn-blender {
+    background-color: #ea5a0ccc;
+    color: #ffffff;
+    border: 1px solid #9a3412;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+    font-weight: 600;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.btn.btn-blender:hover {
+    background-color: #ea580c;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.38);
+    transform: translateY(-1px);
+}
+
+body.home-page .site-header,
+body[data-module="home"] .site-header,
+body.home-page .site-footer,
+body[data-module="home"] .site-footer {
+    background: #424651;
+    border-color: #2a2e37;
+    color: #f3f4f6;
+}
+
+body.home-page .site-header a,
+body[data-module="home"] .site-header a,
+body.home-page .site-footer a,
+body[data-module="home"] .site-footer a {
+    color: #f3f4f6;
+}
+
+body.home-page .main-nav a:hover,
+body[data-module="home"] .main-nav a:hover {
+    color: #d1d5db;
+}
+
 .hotkeys-table {
     width: 100%;
     border-collapse: collapse;
@@ -166,7 +262,6 @@ body {
     font-size: 0.9em;
 }
 
-/* Блок теста */
 .quiz-block {
     background: white;
     padding: 2rem;
@@ -232,16 +327,6 @@ body {
     border: 1px solid #f5c6cb;
 }
 
-.btn.disabled {
-    background: #95a5a6 !important;
-    color: #ecf0f1 !important;
-    cursor: not-allowed !important;
-    pointer-events: none !important; /* Полностью отключает клики */
-    opacity: 0.6 !important;
-    text-decoration: none !important;
-}
-
-/* Медиа-блоки (картинки и видео) */
 .media-block {
     margin: 2rem 0;
     background: white;
@@ -295,7 +380,6 @@ body {
     margin-bottom: 0.5rem;
 }
 
-/* ===== Стили для контента страниц и навигации ===== */
 .content-section {
     background: white;
     padding: 2rem;
@@ -337,17 +421,16 @@ body {
     border-top: 1px solid #ddd;
 }
 
-
-/* Футер */
 .site-footer {
     background: #2c3e50;
     color: white;
     text-align: center;
     padding: 1.5rem 0;
-    margin-top: 2rem;
+    margin-top: auto;
+    flex-shrink: 0;
+    width: 100%;
 }
 
-/* Аккордеон */
 .accordion {
     margin: 1.5rem 0;
     border: 1px solid #e0e0e0;
@@ -408,7 +491,6 @@ body {
     line-height: 1.6;
 }
 
-/* Интерактивная схема сборки */
 .assembly-diagram {
     margin: 2rem 0;
     padding: 2rem;
@@ -475,8 +557,6 @@ body {
     border-radius: 8px;
 }
 
-/* Стили для итогового тестирования */
-
 .final-quiz-question {
     background: white;
     padding: 1.5rem;
@@ -519,7 +599,6 @@ body {
     font-weight: 600;
 }
 
-/* Стили для результатов */
 #final-test-result {
     padding: 2rem;
     border-radius: 12px;
@@ -556,7 +635,6 @@ body {
     margin-top: 1rem;
 }
 
-/* Разбор ошибок */
 .error-review {
     margin-top: 2rem;
     padding: 1.5rem;
@@ -595,7 +673,6 @@ body {
     font-size: 0.95rem;
 }
 
-/* Анимация появления результата */
 @keyframes slideIn {
     from {
         opacity: 0;
@@ -607,7 +684,6 @@ body {
     }
 }
 
-/* Кнопка завершения теста */
 .final-quiz-question button[type="submit"],
 button[onclick="checkFinalTest()"] {
     transition: all 0.3s ease;
@@ -618,7 +694,6 @@ button[onclick="checkFinalTest()"]:hover {
     box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
 }
 
-/* Подсветка правильных/неправильных ответов после проверки */
 .final-quiz-question.correct {
     border-color: #28a745;
     background: #f0fff4;
@@ -629,7 +704,6 @@ button[onclick="checkFinalTest()"]:hover {
     background: #fff5f5;
 }
 
-/* ===== Раздел практики (общий каркас и тренажёры КОМПАС-3D) ===== */
 .breadcrumbs {
     display: flex;
     align-items: center;
@@ -693,44 +767,54 @@ button[onclick="checkFinalTest()"]:hover {
 .practice-workspace {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 28px;
 }
 
 .practice-task-card {
     background: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 10px;
-    padding: 2rem;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
 }
 
 .practice-task-header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 0.85rem;
+    gap: 14px;
+    margin-bottom: 12px;
     flex-wrap: wrap;
 }
 
 .practice-task-header h2 {
-    color: #2c3e50;
-    font-size: 1.35rem;
     margin: 0;
+    font-size: 1.35rem;
+    color: #0f172a;
 }
 
 .practice-step-badge {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     padding: 4px 12px;
-    border-radius: 20px;
-    background: #eaf4fb;
-    color: #2c3e50;
-    border: 1px solid #3498db;
+    border-radius: 999px;
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: 600;
+    color: #0284c7;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+}
+
+.practice-task-card > p {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 22px;
 }
 
 .practice-mount-box {
-    margin-top: 1.25rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
 }
 
 .cad-sim-grid {
@@ -913,6 +997,7 @@ button[onclick="checkFinalTest()"]:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    justify-content: center;
 }
 
 .cad-sim-actions .btn,
@@ -923,17 +1008,251 @@ button[onclick="checkFinalTest()"]:hover {
     font-size: 0.95rem;
 }
 
-.btn.btn-secondary {
-    background: #ecf0f1;
+.cad-sim-preview {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+}
+
+.cad-sim-preview h3 {
+    margin: 0 0 0.85rem 0;
+    font-size: 1rem;
     color: #2c3e50;
-    border: 1px solid #cfd8dc;
 }
 
-.btn.btn-secondary:hover {
-    background: #dfe6e9;
+.cad-svg-wrapper {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
 }
 
-/*   Боковая панель навигации  */
+.cad-svg-wrapper svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.blender-sim-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.blender-sim-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.blender-sim-block {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+.blender-sim-block h3,
+.blender-sim-preview h3 {
+    margin: 0 0 14px 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.blender-mod-toggles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.blender-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #334155;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.blender-check-item:hover {
+    border-color: #94a3b8;
+    background: #f1f5f9;
+}
+
+.blender-check-item:has(input:checked) {
+    background: #fff7ed;
+    border-color: #fb923c;
+    color: #0f172a;
+}
+
+.blender-check-item input[type="checkbox"] {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    accent-color: #ea580c;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.blender-param-row {
+    display: grid;
+    grid-template-columns: minmax(170px, 1fr) minmax(180px, 1.15fr);
+    gap: 12px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.blender-param-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.blender-param-row label {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #334155;
+}
+
+.blender-param-row select,
+.blender-param-row input[type="number"] {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    color: #0f172a;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.blender-param-row select:hover,
+.blender-param-row input[type="number"]:hover {
+    border-color: #94a3b8;
+    background-color: #ffffff;
+}
+
+.blender-param-row select:focus,
+.blender-param-row input[type="number"]:focus {
+    border-color: #ea580c;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+}
+
+.blender-sim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.blender-sim-actions .btn-secondary {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.blender-sim-actions .btn-secondary:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.blender-sim-preview {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: sticky;
+    top: 20px;
+}
+
+.blender-svg-wrapper {
+    background: #1e222a;
+    border-radius: 10px;
+    padding: 8px;
+    border: 1px solid #334155;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.blender-svg-wrapper svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.practice-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    display: none;
+}
+
+.practice-feedback.show,
+.practice-feedback.success,
+.practice-feedback.error,
+.practice-feedback.fail {
+    display: block;
+}
+
+.practice-feedback.success {
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+}
+
+.practice-feedback.error,
+.practice-feedback.fail {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+}
+
+.practice-completion-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 28px 32px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+}
+
+.practice-completion-banner h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.4rem;
+    color: #ffffff;
+}
+
+.practice-completion-banner p {
+    margin: 0 0 20px 0;
+    color: #cbd5e1;
+}
 
 .sidebar-nav {
     position: fixed;
@@ -1067,36 +1386,10 @@ button[onclick="checkFinalTest()"]:hover {
     transform: rotate(180deg);
 }
 
-/* Обертка для основного контента */
-.main-content-wrapper {
-    transition: margin-left 0.3s ease;
-}
-
 .sidebar-nav.collapsed + .main-content-wrapper {
     margin-left: 0;
 }
 
-/* Адаптивность для мобильных */
-@media (max-width: 768px) {
-    .sidebar-nav {
-        transform: translateX(-280px);
-    }
-    
-    .sidebar-nav.mobile-open {
-        transform: translateX(0);
-    }
-    
-    .main-content-wrapper {
-        margin-left: 280px;
-        max-width: calc(100% - 320px);
-    }
-    
-    .sidebar-toggle {
-        right: -40px;
-    }
-}
-
-/* ===== Дополнения под модуль Blender (палитра: графит + оранжевый акцент модуля) ===== */
 body[data-module="blender"] {
     background: #f2f3f5;
     color: #1f242d;
@@ -1202,87 +1495,14 @@ body[data-module="blender"] .final-quiz-question:hover {
     box-shadow: 0 2px 8px rgba(234, 118, 0, 0.14);
 }
 
-@media (max-width: 768px) {
-    body[data-module="blender"] .main-content-wrapper {
-        margin-left: 0;
-        max-width: 100%;
+@media (max-width: 960px) {
+    .blender-sim-grid {
+        grid-template-columns: 1fr;
     }
-}
 
-/* Превью со схемами, плашки обратной связи, завершение и адаптив */
-.cad-sim-preview {
-    background: #f8f9fa;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 1.15rem 1.25rem;
-}
-
-.cad-sim-preview h3 {
-    margin: 0 0 0.85rem 0;
-    font-size: 1rem;
-    color: #2c3e50;
-}
-
-.cad-svg-wrapper {
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 0.5rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 300px;
-}
-
-.cad-svg-wrapper svg {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-.practice-feedback {
-    margin-top: 1rem;
-    padding: 0.85rem 1.1rem;
-    border-radius: 8px;
-    font-size: 0.94rem;
-    font-weight: 500;
-    line-height: 1.45;
-    display: none;
-}
-
-.practice-feedback.show {
-    display: block;
-}
-
-.practice-feedback.success {
-    background: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
-}
-
-.practice-feedback.fail {
-    background: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
-}
-
-.practice-completion-banner {
-    background: #ffffff;
-    border: 2px solid #28a745;
-    border-radius: 10px;
-    padding: 1.75rem 2rem;
-    box-shadow: 0 2px 10px rgba(40, 167, 69, 0.1);
-}
-
-.practice-completion-banner h3 {
-    color: #155724;
-    margin-bottom: 0.5rem;
-    font-size: 1.3rem;
-}
-
-.practice-completion-banner p {
-    color: #2c3e50;
-    margin-bottom: 1.15rem;
+    .blender-sim-preview {
+        position: static;
+    }
 }
 
 @media (max-width: 900px) {
@@ -1291,9 +1511,49 @@ body[data-module="blender"] .final-quiz-question:hover {
     }
 }
 
+@media (max-width: 768px) {
+    .sections-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-nav {
+        transform: translateX(-280px);
+    }
+
+    .sidebar-nav.mobile-open {
+        transform: translateX(0);
+    }
+
+    .main-content-wrapper {
+        margin-left: 280px;
+        max-width: calc(100% - 320px);
+    }
+
+    .sidebar-toggle {
+        right: -40px;
+    }
+
+    body[data-module="blender"] .main-content-wrapper {
+        margin-left: 0;
+        max-width: 100%;
+    }
+}
+
 @media (max-width: 600px) {
+    .practice-task-card {
+        padding: 20px 16px;
+    }
+
+    .practice-mount-box {
+        padding: 14px;
+    }
+
+    .blender-param-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
     .lesson-header,
-    .practice-task-card,
     .practice-locked-card,
     .practice-completion-banner {
         padding: 1.25rem;
@@ -1308,545 +1568,5 @@ body[data-module="blender"] .final-quiz-question:hover {
     .cad-param-row input[type="number"],
     .cad-param-row select {
         width: 100%;
-    }
-}
-
-/* ==========================================================================
-   Практикум по Blender: каркас сетки, карточки заданий и превью
-   ========================================================================== */
-
-.practice-workspace {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-}
-
-.practice-task-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 28px 32px;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-}
-
-.practice-task-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-}
-
-.practice-task-header h2 {
-    margin: 0;
-    font-size: 1.35rem;
-    color: #0f172a;
-}
-
-.practice-step-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: #0284c7;
-    background: #e0f2fe;
-    border: 1px solid #bae6fd;
-}
-
-.practice-task-card > p {
-    color: #475569;
-    line-height: 1.6;
-    margin-bottom: 22px;
-}
-
-.practice-mount-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 22px;
-}
-
-.blender-sim-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
-    gap: 24px;
-    align-items: start;
-}
-
-.blender-sim-controls {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.blender-sim-block {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 18px 20px;
-}
-
-.blender-sim-block h3,
-.blender-sim-preview h3 {
-    margin: 0 0 14px 0;
-    font-size: 1rem;
-    font-weight: 700;
-    color: #1e293b;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #f1f5f9;
-}
-
-.blender-sim-preview {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 18px 20px;
-    position: sticky;
-    top: 20px;
-}
-
-.blender-svg-wrapper {
-    background: #1e222a;
-    border-radius: 10px;
-    padding: 8px;
-    border: 1px solid #334155;
-    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
-}
-
-.blender-svg-wrapper svg {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.practice-locked-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 36px 28px;
-    text-align: center;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-}
-
-@media (max-width: 960px) {
-    .blender-sim-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .blender-sim-preview {
-        position: static;
-    }
-}
-
-@media (max-width: 600px) {
-    .practice-task-card {
-        padding: 20px 16px;
-    }
-
-    .practice-mount-box {
-        padding: 14px;
-    }
-}
-
-/* ==========================================================================
-   Практикум по Blender: контролы, кнопки, статусы и баннер завершения
-   ========================================================================== */
-
-.blender-mod-toggles {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-}
-
-.blender-check-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    color: #334155;
-    transition: border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.blender-check-item:hover {
-    border-color: #94a3b8;
-    background: #f1f5f9;
-}
-
-.blender-check-item:has(input:checked) {
-    background: #fff7ed;
-    border-color: #fb923c;
-    color: #0f172a;
-}
-
-.blender-check-item input[type="checkbox"] {
-    margin-top: 2px;
-    width: 16px;
-    height: 16px;
-    accent-color: #ea580c;
-    flex-shrink: 0;
-    cursor: pointer;
-}
-
-.blender-param-row {
-    display: grid;
-    grid-template-columns: minmax(170px, 1fr) minmax(180px, 1.15fr);
-    gap: 12px;
-    align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px dashed #e2e8f0;
-}
-
-.blender-param-row:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-}
-
-.blender-param-row label {
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: #334155;
-}
-
-.blender-param-row select,
-.blender-param-row input[type="number"] {
-    width: 100%;
-    padding: 8px 12px;
-    font-size: 0.88rem;
-    font-family: inherit;
-    color: #0f172a;
-    background-color: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    outline: none;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-}
-
-.blender-param-row select:hover,
-.blender-param-row input[type="number"]:hover {
-    border-color: #94a3b8;
-    background-color: #ffffff;
-}
-
-.blender-param-row select:focus,
-.blender-param-row input[type="number"]:focus {
-    border-color: #ea580c;
-    background-color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
-}
-
-.blender-sim-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-}
-
-.blender-sim-actions .btn-secondary {
-    background: #ffffff;
-    color: #334155;
-    border: 1px solid #cbd5e1;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-
-.blender-sim-actions .btn-secondary:hover {
-    background: #f1f5f9;
-    border-color: #94a3b8;
-    color: #0f172a;
-}
-
-.practice-feedback {
-    margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    line-height: 1.45;
-    display: none;
-}
-
-.practice-feedback.success {
-    display: block;
-    background: #ecfdf5;
-    border: 1px solid #6ee7b7;
-    color: #065f46;
-}
-
-.practice-feedback.error {
-    display: block;
-    background: #fef2f2;
-    border: 1px solid #fca5a5;
-    color: #991b1b;
-}
-
-.practice-completion-banner {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    color: #f8fafc;
-    border: 1px solid #334155;
-    border-radius: 16px;
-    padding: 28px 32px;
-    text-align: center;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
-}
-
-.practice-completion-banner h3 {
-    margin: 0 0 8px 0;
-    font-size: 1.4rem;
-    color: #ffffff;
-}
-
-.practice-completion-banner p {
-    margin: 0 0 20px 0;
-    color: #cbd5e1;
-}
-
-.practice-actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-@media (max-width: 600px) {
-    .blender-param-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
-    }
-}
-
-/* ==========================================================================
-   Главная страница и общая раскладка по высоте/ширине экрана
-   ========================================================================== */
-
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-html,
-body {
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-}
-
-body {
-    display: flex;
-    flex-direction: column;
-}
-
-.main-content {
-    flex: 1 0 auto;
-    width: 100%;
-    padding: 28px 0 40px;
-}
-
-.container {
-    width: 100%;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 20px;
-    padding-right: 20px;
-}
-
-.welcome-card,
-.hero-section {
-    width: 100%;
-    text-align: center;
-}
-
-.modules-grid,
-.sections-grid,
-.cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
-    width: 100%;
-    align-items: stretch;
-}
-
-.modules-grid > *,
-.sections-grid > *,
-.cards-grid > * {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.modules-grid .btn,
-.modules-grid a.btn,
-.sections-grid .btn,
-.sections-grid a.btn,
-.cards-grid .btn,
-.cards-grid a.btn {
-    margin-top: auto;
-    align-self: flex-start;
-}
-
-.site-footer,
-footer {
-    flex-shrink: 0;
-    width: 100%;
-}
-
-@media (max-width: 640px) {
-    .main-content {
-        padding: 18px 0 28px;
-    }
-
-    .container {
-        padding-left: 14px;
-        padding-right: 14px;
-    }
-
-    .modules-grid,
-    .sections-grid,
-    .cards-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-}
-
-html,
-body {
-    min-height: 100vh;
-}
-
-body {
-    display: flex;
-    flex-direction: column;
-}
-
-.main-content-wrapper {
-    flex: 1 0 auto;
-    display: flex;
-    flex-direction: column;
-}
-
-.site-main,
-.main-content {
-    flex: 1 0 auto;
-}
-
-.site-footer {
-    margin-top: auto;
-    flex-shrink: 0;
-}
-
-/* ==========================================================================
-   Главная страница: адаптивность, прижатие футера и тематические кнопки
-   ========================================================================== */
-
-html,
-body {
-    min-height: 100vh;
-}
-
-body {
-    display: flex;
-    flex-direction: column;
-}
-
-.main-content-wrapper {
-    flex: 1 0 auto;
-    display: flex;
-    flex-direction: column;
-}
-
-.site-main {
-    flex: 1 0 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 32px 0;
-}
-
-.site-footer {
-    margin-top: auto;
-    flex-shrink: 0;
-}
-
-.sections-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    align-items: stretch;
-}
-
-.section-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    border-top: 4px solid transparent;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.section-card:hover {
-    transform: translateY(-2px);
-}
-
-.section-card--compass {
-    border-top-color: #0284c7;
-}
-
-.section-card--blender {
-    border-top-color: #ea580c;
-}
-
-.section-card-actions {
-    margin-top: auto;
-    padding-top: 16px;
-}
-
-.btn.btn-compass {
-    background-color: #0284c7;
-    color: #ffffff;
-    border: 1px solid #0369a1;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
-    font-weight: 600;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-}
-
-.btn.btn-compass:hover {
-    background-color: #075985;
-    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
-    transform: translateY(-1px);
-}
-
-.btn.btn-blender {
-    background-color: #ea5a0ccc;
-    color: #ffffff;
-    border: 1px solid #9a3412;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
-    font-weight: 600;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-}
-
-.btn.btn-blender:hover {
-    background-color:#ea580c;
-    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.38);
-    transform: translateY(-1px);
-}
-
-@media (max-width: 768px) {
-    .sections-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .site-main {
-        padding: 20px 0;
     }
 }
