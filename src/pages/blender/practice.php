@@ -34,7 +34,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 1</span>
                     <h2>Модификаторы и геометрия комнаты</h2>
                 </div>
-                <p>Соберите рабочий набор модификаторов для интерьерной сцены комнаты: вырежьте оконный проём в стене, задайте стеклу толщину 0.01 м, размножьте 7 книг на полке с разделением на отдельные меши и отзеркальте крепление карниза по оси X. Выберите нужные модификаторы и задайте параметры ниже.</p>
+                <p>Соберите рабочий набор модификаторов для интерьерной сцены комнаты: вырежьте оконный проём через «Логический» («Разница»), задайте стеклу толщину 0.01 м через «Объёмность», размножьте 7 книг через «Массив» с разделением (P -> По несвязанным + центр масс), сгладьте матрас и подушку («Подразделение поверхности») и отзеркальте крепление карниза по оси X («Симметрия»). Лишние и разрушающие сетку модификаторы (триангуляция, упрощение, remesh) в комнате не нужны — они портят геометрию.</p>
 
                 <div id="blender-modifiers-mount" class="practice-mount-box">
                     <div class="blender-sim-grid">
@@ -62,6 +62,18 @@ require_once __DIR__ . '/../../includes/header.php';
                                         <input type="checkbox" id="mod-mirror">
                                         <span><strong>Симметрия (Mirror)</strong> — парное крепление карниза к стене</span>
                                     </label>
+                                    <label class="blender-check-item">
+                                        <input type="checkbox" id="mod-triangulate">
+                                        <span><strong>Триангуляция</strong> — разбить полигоны комнаты на треугольники (лишнее)</span>
+                                    </label>
+                                    <label class="blender-check-item">
+                                        <input type="checkbox" id="mod-decimate">
+                                        <span><strong>Упрощение (Decimate)</strong> — грубо урезать сетку мебели (лишнее)</span>
+                                    </label>
+                                    <label class="blender-check-item">
+                                        <input type="checkbox" id="mod-remesh">
+                                        <span><strong>Remesh</strong> — перестроить сетку стены в жёсткий воксельный блок (лишнее)</span>
+                                    </label>
                                 </div>
                             </div>
 
@@ -70,8 +82,8 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="param-boolean-op">Операция «Логический»:</label>
                                     <select id="param-boolean-op">
-                                        <option value="intersect">Пересечение</option>
-                                        <option value="union">Объединение</option>
+                                        <option value="intersect">Пересечение (съест стену)</option>
+                                        <option value="union">Объединение (не вырежет проём)</option>
                                         <option value="difference">Разница</option>
                                     </select>
                                 </div>
@@ -81,7 +93,7 @@ require_once __DIR__ . '/../../includes/header.php';
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="param-array-count">Книг в массиве (шт):</label>
-                                    <input type="number" id="param-array-count" min="2" max="12" step="1" value="4">
+                                    <input type="number" id="param-array-count" min="1" max="12" step="1" value="4">
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="param-books-split">Разделение книг после «Применить»:</label>
@@ -96,6 +108,13 @@ require_once __DIR__ . '/../../includes/header.php';
                                         <option value="X">Ось X</option>
                                         <option value="Y">Ось Y</option>
                                         <option value="Z">Ось Z</option>
+                                    </select>
+                                </div>
+                                <div class="blender-param-row">
+                                    <label for="param-apply-mode">Порядок применения перед правкой меша:</label>
+                                    <select id="param-apply-mode">
+                                        <option value="skip_apply">Не применять перед P / правкой (ошибка)</option>
+                                        <option value="apply_clean">Применить нужные модификаторы</option>
                                     </select>
                                 </div>
                             </div>
@@ -122,7 +141,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="practice-step-badge">Задание 2</span>
                     <h2>Физика ткани и твёрдых тел</h2>
                 </div>
-                <p>Настройте покрывало над кроватью (свойство «Ткань», столкновение у матраса/подушки/кровати и «Объёмность» для толщины) и чашу с конфетами («Твёрдое тело»: чаша — «Пассивный», конфеты — «Активный», форма столкновения — «Меш», отступ чувствительности — 0.01).</p>
+                <p>Настройте покрывало над кроватью (свойство «Ткань», столкновение у матраса/подушки/кровати и «Объёмность» для толщины) и чашу с конфетами («Твёрдое тело»: чаша — «Пассивный», конфеты — «Активный», форма столкновения — «Меш», отступ чувствительности — 0.01, затем фиксация трансформации и объединение).</p>
 
                 <div id="blender-physics-mount" class="practice-mount-box">
                     <div class="blender-sim-grid">
@@ -132,8 +151,8 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="phys-blanket-mode">Физика покрывала:</label>
                                     <select id="phys-blanket-mode">
-                                        <option value="none">Не задана</option>
-                                        <option value="soft">Мягкое тело</option>
+                                        <option value="none">Не задана (пролетит сквозь кровать)</option>
+                                        <option value="soft">Мягкое тело без столкновений</option>
                                         <option value="cloth">Ткань + Столкновение кровати</option>
                                     </select>
                                 </div>
@@ -151,21 +170,21 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <div class="blender-param-row">
                                     <label for="phys-bowl-type">Тип чаши:</label>
                                     <select id="phys-bowl-type">
-                                        <option value="active">Активный</option>
+                                        <option value="active">Активный (чаша упадёт)</option>
                                         <option value="passive">Пассивный</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="phys-candy-type">Тип конфет:</label>
                                     <select id="phys-candy-type">
-                                        <option value="passive">Пассивный</option>
+                                        <option value="passive">Пассивный (конфеты зависнут в воздухе)</option>
                                         <option value="active">Активный</option>
                                     </select>
                                 </div>
                                 <div class="blender-param-row">
                                     <label for="phys-collision-shape">Форма столкновения:</label>
                                     <select id="phys-collision-shape">
-                                        <option value="convex_hull">Выпуклая оболочка</option>
+                                        <option value="convex_hull">Выпуклая оболочка (закроет чашу крышкой)</option>
                                         <option value="sphere">Сфера</option>
                                         <option value="mesh">Меш</option>
                                     </select>
@@ -247,11 +266,15 @@ function getBlenderModState() {
         array: Boolean(document.getElementById('mod-array')?.checked),
         subsurf: Boolean(document.getElementById('mod-subsurf')?.checked),
         mirror: Boolean(document.getElementById('mod-mirror')?.checked),
+        triangulate: Boolean(document.getElementById('mod-triangulate')?.checked),
+        decimate: Boolean(document.getElementById('mod-decimate')?.checked),
+        remesh: Boolean(document.getElementById('mod-remesh')?.checked),
         booleanOp: document.getElementById('param-boolean-op')?.value || 'intersect',
         solidifyThick: parseFloat(document.getElementById('param-solidify-thick')?.value || '0.05'),
         arrayCount: Math.max(1, Math.min(12, parseInt(document.getElementById('param-array-count')?.value || '1', 10))),
         booksSplit: document.getElementById('param-books-split')?.value || 'single',
-        mirrorAxis: document.getElementById('param-mirror-axis')?.value || 'X'
+        mirrorAxis: document.getElementById('param-mirror-axis')?.value || 'X',
+        applyMode: document.getElementById('param-apply-mode')?.value || 'skip_apply'
     };
 }
 
@@ -272,8 +295,17 @@ function renderBlenderRoomSvg() {
 
     svg.appendChild(el('rect', { x: 0, y: 0, width: 360, height: 280, rx: 8, fill: '#1e222a' }));
     svg.appendChild(el('polygon', { points: '30,190 190,130 330,190 170,255', fill: '#323846', stroke: '#4b5563', 'stroke-width': 1.5 }));
-    svg.appendChild(el('polygon', { points: '30,190 30,65 190,20 190,130', fill: '#3d4454', stroke: '#525d73', 'stroke-width': 1.5 }));
+    svg.appendChild(el('polygon', { points: '30,190 30,65 190,20 190,130', fill: st.remesh ? '#7f1d1d' : '#3d4454', stroke: st.remesh ? '#f87171' : '#525d73', 'stroke-width': 1.5 }));
     svg.appendChild(el('polygon', { points: '190,130 190,20 330,65 330,190', fill: '#475063', stroke: '#5c677d', 'stroke-width': 1.5 }));
+
+    if (st.remesh) {
+        for (let gx = 42; gx < 180; gx += 16) {
+            svg.appendChild(el('line', { x1: gx, y1: 35, x2: gx, y2: 180, stroke: '#fca5a5', 'stroke-opacity': 0.35, 'stroke-width': 1 }));
+        }
+        for (let gy = 45; gy < 175; gy += 16) {
+            svg.appendChild(el('line', { x1: 32, y1: gy, x2: 188, y2: gy, stroke: '#fca5a5', 'stroke-opacity': 0.35, 'stroke-width': 1 }));
+        }
+    }
 
     const winX = 72;
     const winY = 66;
@@ -289,7 +321,7 @@ function renderBlenderRoomSvg() {
     } else {
         svg.appendChild(el('rect', { x: winX, y: winY, width: winW, height: winH, rx: 3, fill: '#525d73', stroke: '#9ca3af', 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }));
         const lbl = el('text', { x: winX + winW / 2, y: winY + winH / 2 + 4, 'text-anchor': 'middle', fill: '#fca5a5', 'font-size': 9.5 });
-        lbl.textContent = 'Нет проёма';
+        lbl.textContent = st.booleanOp === 'intersect' ? 'Стена срезана' : 'Нет проёма';
         svg.appendChild(lbl);
     }
 
@@ -322,16 +354,21 @@ function renderBlenderRoomSvg() {
         }));
     }
 
-    svg.appendChild(el('rect', { x: 185, y: 162, width: 105, height: 22, rx: 3, fill: '#6b7280' }));
+    svg.appendChild(el('rect', { x: 185, y: 162, width: 105, height: 22, rx: st.decimate ? 0 : 3, fill: '#6b7280' }));
     svg.appendChild(el('rect', {
         x: 190,
         y: 152,
         width: 95,
         height: 14,
-        rx: st.subsurf ? 7 : 1,
-        fill: st.subsurf ? '#f97316' : '#9ca3af',
+        rx: st.subsurf && !st.decimate ? 7 : 1,
+        fill: st.decimate ? '#ef4444' : (st.subsurf ? '#f97316' : '#9ca3af'),
         'fill-opacity': st.subsurf ? 0.85 : 0.7
     }));
+
+    if (st.triangulate) {
+        svg.appendChild(el('line', { x1: 185, y1: 152, x2: 290, y2: 184, stroke: '#fca5a5', 'stroke-width': 1, 'stroke-dasharray': '2 2' }));
+        svg.appendChild(el('line', { x1: 290, y1: 152, x2: 185, y2: 184, stroke: '#fca5a5', 'stroke-width': 1, 'stroke-dasharray': '2 2' }));
+    }
 }
 
 function checkBlenderMods() {
@@ -340,6 +377,9 @@ function checkBlenderMods() {
     if (!feedback) return;
 
     const issues = [];
+    if (st.triangulate || st.decimate || st.remesh) {
+        issues.push('Уберите лишние модификаторы (Триангуляция, Упрощение, Remesh) — они искажают сетку комнаты и мебели.');
+    }
     if (!st.boolean || st.booleanOp !== 'difference') {
         issues.push('Для оконного проёма включите «Логический» модификатор с операцией «Разница».');
     }
@@ -348,6 +388,9 @@ function checkBlenderMods() {
     }
     if (!st.array || st.arrayCount !== 7 || st.booksSplit !== 'loose') {
         issues.push('Для книг на полке включите «Массив» на 7 копий и выберите разделение P -> По несвязанным с пересчётом центра масс.');
+    }
+    if (st.applyMode !== 'apply_clean') {
+        issues.push('Не забудьте применить модификаторы перед отделением мешей и дальнейшей правкой.');
     }
     if (!st.subsurf) {
         issues.push('Добавьте «Подразделение поверхности» для сглаживания матраса и подушки.');
@@ -359,7 +402,7 @@ function checkBlenderMods() {
     if (issues.length === 0) {
         blenderPracticeState.modsDone = true;
         feedback.className = 'practice-feedback success';
-        feedback.textContent = 'Сборка комнаты выполнена верно: проём вырезан, толщина стекла 0.01 м, 7 книг разделены на отдельные объекты, матрас сглажен, а крепления карниза отзеркалены по оси X.';
+        feedback.textContent = 'Сборка комнаты выполнена верно: без лишних модификаторов, проём вырезан («Разница»), толщина стекла 0.01 м, 7 книг разделены на отдельные меши, матрас сглажен, крепления отзеркалены по X.';
     } else {
         blenderPracticeState.modsDone = false;
         feedback.className = 'practice-feedback error';
@@ -368,7 +411,7 @@ function checkBlenderMods() {
 }
 
 function resetBlenderMods() {
-    ['mod-boolean', 'mod-solidify', 'mod-array', 'mod-subsurf', 'mod-mirror'].forEach(id => {
+    ['mod-boolean', 'mod-solidify', 'mod-array', 'mod-subsurf', 'mod-mirror', 'mod-triangulate', 'mod-decimate', 'mod-remesh'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.checked = false;
     });
@@ -377,11 +420,13 @@ function resetBlenderMods() {
     const count = document.getElementById('param-array-count');
     const split = document.getElementById('param-books-split');
     const axis = document.getElementById('param-mirror-axis');
+    const applyMode = document.getElementById('param-apply-mode');
     if (op) op.value = 'intersect';
     if (thick) thick.value = '0.05';
     if (count) count.value = '4';
     if (split) split.value = 'single';
     if (axis) axis.value = 'X';
+    if (applyMode) applyMode.value = 'skip_apply';
 
     blenderPracticeState.modsDone = false;
     const feedback = document.getElementById('blender-mods-feedback');
@@ -416,7 +461,6 @@ function renderBlenderPhysicsSvg() {
     svg.innerHTML = '';
     svg.appendChild(el('rect', { x: 0, y: 0, width: 360, height: 240, rx: 8, fill: '#1e222a' }));
 
-    // Левая зона: кровать и покрывало
     svg.appendChild(el('rect', { x: 24, y: 155, width: 132, height: 34, rx: 4, fill: '#4b5563' }));
     svg.appendChild(el('rect', { x: 30, y: 138, width: 120, height: 18, rx: 6, fill: '#9ca3af' }));
 
@@ -435,7 +479,6 @@ function renderBlenderPhysicsSvg() {
         'stroke-linecap': 'round'
     }));
 
-    // Правая зона: чаша и конфеты
     const bowlY = bowlType === 'active' ? 148 + progress * 22 : 148;
     svg.appendChild(el('path', {
         d: `M 205 ${bowlY} L 222 ${bowlY + 34} L 298 ${bowlY + 34} L 315 ${bowlY} Z`,
@@ -455,6 +498,76 @@ function renderBlenderPhysicsSvg() {
             fill: ['#f97316', '#fbbf24', '#34d399'][idx]
         }));
     });
+}
+
+function checkBlenderPhysics() {
+    const feedback = document.getElementById('blender-physics-feedback');
+    if (!feedback) return;
+
+    const blanketMode = document.getElementById('phys-blanket-mode')?.value || 'none';
+    const blanketThick = document.getElementById('phys-blanket-thick')?.value || 'off';
+    const bowlType = document.getElementById('phys-bowl-type')?.value || 'active';
+    const candyType = document.getElementById('phys-candy-type')?.value || 'passive';
+    const shape = document.getElementById('phys-collision-shape')?.value || 'convex_hull';
+    const margin = parseFloat(document.getElementById('phys-margin')?.value || '0');
+    const finalize = document.getElementById('phys-finalize')?.value || 'none';
+
+    const issues = [];
+    if (blanketMode !== 'cloth') {
+        issues.push('Для покрывала выберите «Ткань + Столкновение кровати», чтобы оно легло по форме матраса и подушки.');
+    }
+    if (blanketThick !== 'solidify') {
+        issues.push('Добавьте модификатор «Объёмность» на покрывало, чтобы задать ткани толщину.');
+    }
+    if (bowlType !== 'passive' || candyType !== 'active') {
+        issues.push('Для твёрдых тел чаша должна быть «Пассивный», а конфеты — «Активный».');
+    }
+    if (shape !== 'mesh') {
+        issues.push('Переключите форму столкновения на «Меш», чтобы конфеты проваливались внутрь чаши, а не застревали на выпуклой оболочке.');
+    }
+    if (Math.abs(margin - 0.01) > 0.001) {
+        issues.push('Задайте отступ чувствительности конфет равный 0.01 м.');
+    }
+    if (finalize !== 'apply_join') {
+        issues.push('Зафиксируйте результат: примените трансформацию твёрдых тел и объедините объекты.');
+    }
+
+    if (issues.length === 0) {
+        blenderPracticeState.physicsDone = true;
+        feedback.className = 'practice-feedback success';
+        feedback.textContent = 'Физика настроена верно: покрывало облегает кровать с толщиной, конфеты легли внутрь чаши с формой «Меш» и отступом 0.01, трансформации применены.';
+    } else {
+        blenderPracticeState.physicsDone = false;
+        feedback.className = 'practice-feedback error';
+        feedback.textContent = issues[0];
+    }
+}
+
+function resetBlenderPhysics() {
+    const bMode = document.getElementById('phys-blanket-mode');
+    const bThick = document.getElementById('phys-blanket-thick');
+    const bowl = document.getElementById('phys-bowl-type');
+    const candy = document.getElementById('phys-candy-type');
+    const shape = document.getElementById('phys-collision-shape');
+    const margin = document.getElementById('phys-margin');
+    const finalize = document.getElementById('phys-finalize');
+
+    if (bMode) bMode.value = 'none';
+    if (bThick) bThick.value = 'off';
+    if (bowl) bowl.value = 'active';
+    if (candy) candy.value = 'passive';
+    if (shape) shape.value = 'convex_hull';
+    if (margin) margin.value = '0';
+    if (finalize) finalize.value = 'none';
+
+    blenderPracticeState.simFrame = 0;
+    blenderPracticeState.physicsDone = false;
+    const feedback = document.getElementById('blender-physics-feedback');
+    if (feedback) {
+        feedback.className = 'practice-feedback';
+        feedback.textContent = '';
+    }
+    renderBlenderPhysicsSvg();
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -489,6 +602,8 @@ document.addEventListener('DOMContentLoaded', function() {
         blenderPracticeState.simFrame = Math.min(30, blenderPracticeState.simFrame + 10);
         renderBlenderPhysicsSvg();
     });
+    document.getElementById('btn-check-blender-physics')?.addEventListener('click', checkBlenderPhysics);
+    document.getElementById('btn-reset-blender-physics')?.addEventListener('click', resetBlenderPhysics);
 
     renderBlenderRoomSvg();
     renderBlenderPhysicsSvg();
