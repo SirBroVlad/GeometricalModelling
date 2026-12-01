@@ -1745,3 +1745,110 @@ body {
     margin-top: auto;
     flex-shrink: 0;
 }
+
+/* ==========================================================================
+   Главная страница: адаптивность, прижатие футера и тематические кнопки
+   ========================================================================== */
+
+html,
+body {
+    min-height: 100vh;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content-wrapper {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-main {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 0;
+}
+
+.site-footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.section-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-top: 4px solid transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section-card:hover {
+    transform: translateY(-2px);
+}
+
+.section-card--compass {
+    border-top-color: #0284c7;
+}
+
+.section-card--blender {
+    border-top-color: #ea580c;
+}
+
+.section-card-actions {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+/* Фирменная кнопка в стиле КОМПАС-3D (инженерный синий / бирюзовый акцент) */
+.btn.btn-compass {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    border: 1px solid #0369a1;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    font-weight: 600;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.btn.btn-compass:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    transform: translateY(-1px);
+}
+
+/* Фирменная кнопка в стиле Blender (фирменный оранжевый + тёмный графит) */
+.btn.btn-blender {
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    color: #ffffff;
+    border: 1px solid #9a3412;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+    font-weight: 600;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.btn.btn-blender:hover {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.38);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .sections-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-main {
+        padding: 20px 0;
+    }
+}
