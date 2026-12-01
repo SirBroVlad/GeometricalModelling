@@ -109,10 +109,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <div class="blender-sim-preview">
                             <h3>Макет сцены комнаты (3D Viewport)</h3>
                             <div class="blender-svg-wrapper">
-                                <svg id="blender-room-svg" viewBox="0 0 360 280" width="100%" height="280" aria-label="Схема комнаты в Blender">
-                                    <rect x="20" y="20" width="320" height="240" rx="8" fill="#232730" />
-                                    <text x="180" y="145" text-anchor="middle" fill="#9ca3af" font-size="13">Включите модификаторы для сборки сцены</text>
-                                </svg>
+                                <svg id="blender-room-svg" viewBox="0 0 360 280" width="100%" height="280" aria-label="Схема комнаты в Blender"></svg>
                             </div>
                             <div id="blender-mods-feedback" class="practice-feedback" role="status" aria-live="polite"></div>
                         </div>
@@ -160,6 +157,106 @@ require_once __DIR__ . '/../../includes/header.php';
 </main>
 
 <script>
+function getBlenderModState() {
+    return {
+        boolean: Boolean(document.getElementById('mod-boolean')?.checked),
+        solidify: Boolean(document.getElementById('mod-solidify')?.checked),
+        array: Boolean(document.getElementById('mod-array')?.checked),
+        subsurf: Boolean(document.getElementById('mod-subsurf')?.checked),
+        mirror: Boolean(document.getElementById('mod-mirror')?.checked),
+        booleanOp: document.getElementById('param-boolean-op')?.value || 'intersect',
+        solidifyThick: parseFloat(document.getElementById('param-solidify-thick')?.value || '0.05'),
+        arrayCount: Math.max(1, Math.min(12, parseInt(document.getElementById('param-array-count')?.value || '1', 10))),
+        booksSplit: document.getElementById('param-books-split')?.value || 'single',
+        mirrorAxis: document.getElementById('param-mirror-axis')?.value || 'X'
+    };
+}
+
+function renderBlenderRoomSvg() {
+    const svg = document.getElementById('blender-room-svg');
+    if (!svg) return;
+
+    const st = getBlenderModState();
+    const ns = 'http://www.w3.org/2000/svg';
+
+    function el(tag, attrs = {}) {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+        return node;
+    }
+
+    svg.innerHTML = '';
+
+    // Фон и пол/стены комнаты
+    svg.appendChild(el('rect', { x: 0, y: 0, width: 360, height: 280, rx: 8, fill: '#1e222a' }));
+    svg.appendChild(el('polygon', { points: '30,190 190,130 330,190 170,255', fill: '#323846', stroke: '#4b5563', 'stroke-width': 1.5 }));
+    svg.appendChild(el('polygon', { points: '30,190 30,65 190,20 190,130', fill: '#3d4454', stroke: '#525d73', 'stroke-width': 1.5 }));
+    svg.appendChild(el('polygon', { points: '190,130 190,20 330,65 330,190', fill: '#475063', stroke: '#5c677d', 'stroke-width': 1.5 }));
+
+    // Оконный проём и стекло
+    const winX = 72;
+    const winY = 66;
+    const winW = 72;
+    const winH = 54;
+
+    if (st.boolean && st.booleanOp === 'difference') {
+        svg.appendChild(el('rect', { x: winX, y: winY, width: winW, height: winH, rx: 3, fill: '#60a5fa', 'fill-opacity': 0.35, stroke: '#93c5fd', 'stroke-width': 2 }));
+        if (st.solidify) {
+            const frameStroke = Math.max(1.5, Math.min(6, st.solidifyThick * 180));
+            svg.appendChild(el('rect', { x: winX + 3, y: winY + 3, width: winW - 6, height: winH - 6, rx: 2, fill: 'none', stroke: '#e5e7eb', 'stroke-width': frameStroke }));
+        }
+    } else {
+        svg.appendChild(el('rect', { x: winX, y: winY, width: winW, height: winH, rx: 3, fill: '#525d73', stroke: '#9ca3af', 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }));
+        svg.appendChild(el('text', { x: winX + winW / 2, y: winY + winH / 2 + 4, 'text-anchor': 'middle', fill: '#fca5a5', 'font-size': 10 }));
+        const lbl = el('text', { x: winX + winW / 2, y: winY + winH / 2 + 4, 'text-anchor': 'middle', fill: '#fca5a5', 'font-size': 9.5 });
+        lbl.textContent = 'Нет проёма';
+        svg.appendChild(lbl);
+    }
+
+    // Карниз и крепления (Mirror)
+    const rodY = winY - 10;
+    svg.appendChild(el('line', { x1: winX - 10, y1: rodY, x2: winX + winW + 10, y2: rodY, stroke: '#e5e7eb', 'stroke-width': 2.5 }));
+    svg.appendChild(el('rect', { x: winX - 6, y: winY - 14, width: 5, height: 8, fill: '#f97316' }));
+    if (st.mirror && st.mirrorAxis === 'X') {
+        svg.appendChild(el('rect', { x: winX + winW + 1, y: winY - 14, width: 5, height: 8, fill: '#fb923c' }));
+    }
+
+    // Полка и книги (Array + Loose)
+    const shelfX = 212;
+    const shelfY = 82;
+    svg.appendChild(el('rect', { x: shelfX, y: shelfY, width: 92, height: 6, rx: 1, fill: '#d1d5db' }));
+
+    const booksShown = st.array ? st.arrayCount : 1;
+    const palette = ['#f97316', '#38bdf8', '#a78bfa', '#34d399', '#fbbf24', '#f472b6', '#60a5fa'];
+    for (let i = 0; i < booksShown; i++) {
+        const shiftX = st.booksSplit === 'loose' && i % 2 === 1 ? 1.5 : 0;
+        const bx = shelfX + 6 + i * 10 + shiftX;
+        const by = shelfY - 16;
+        svg.appendChild(el('rect', {
+            x: bx,
+            y: by,
+            width: 7,
+            height: 16,
+            rx: 1,
+            fill: palette[i % palette.length],
+            stroke: st.booksSplit === 'loose' ? '#fef08a' : 'none',
+            'stroke-width': st.booksSplit === 'loose' ? 0.8 : 0
+        }));
+    }
+
+    // Кровать и матрас (Subsurf)
+    svg.appendChild(el('rect', { x: 185, y: 162, width: 105, height: 22, rx: 3, fill: '#6b7280' }));
+    svg.appendChild(el('rect', {
+        x: 190,
+        y: 152,
+        width: 95,
+        height: 14,
+        rx: st.subsurf ? 7 : 1,
+        fill: st.subsurf ? '#f97316' : '#9ca3af',
+        'fill-opacity': st.subsurf ? 0.85 : 0.7
+    }));
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const testPassed = localStorage.getItem('blender_module_completed') === 'true';
     const lockedBox = document.getElementById('blender-practice-locked');
@@ -172,6 +269,14 @@ document.addEventListener('DOMContentLoaded', function() {
         if (lockedBox) lockedBox.style.display = 'none';
         if (workspace) workspace.style.display = 'block';
     }
+
+    const modInputs = document.querySelectorAll('#task-blender-modifiers input, #task-blender-modifiers select');
+    modInputs.forEach(input => {
+        input.addEventListener('input', renderBlenderRoomSvg);
+        input.addEventListener('change', renderBlenderRoomSvg);
+    });
+
+    renderBlenderRoomSvg();
 });
 </script>
 
